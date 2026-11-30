@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796031856;
-	b=BcMSiFlIEv6YpVHu32P2YWwyA+pCxYFPSRfwLq+l1bON3CHV3glN+FKvUX7oHPg1dkeW
-	 wSoRR0/c/PVvPr4tni//KMNWRcGJwPk110yhkZ+K6Pv6erC7He5RkZuFeIw4BYDR//RFR
-	 l2lDOtax1LRiKIM2tyfrpZ/XaUDrZt+Uto6VOZV6MR6dh5o2fIf3WjnZ6LD4MLsGti09H
-	 wo2X4y5WocdP3CSTqKi6F9StCqU9RmCiPLqD4S1OveaFccBQ2iryEu9IdZWK5h4RuTS0h
-	 PMZHjsM23oZ5blxevsnuhc1pxbbmZBmmCYXl9T9+T4rD+1apNkhfCK200wUFv5XJnuw==
+	t=1796031857;
+	b=h/7QbOCNgW70lUTFEYi5xwCueOQf4Sl8BObyx9g+MDSK715RKiPrs1Pp27mogU/43HvS
+	 yNSK/mdYT2SshxftNvqLxz92syC2QBBGOvKuJfql13mXqS/u+tcZ4ReXnDogAJB+Nf9Lk
+	 6p6znsI3av+ojeA1hkbyQAyCOcq4LMB6UsYv2u6aI+L0HCHP8QTWrYNgoi6rpD/OpU4aK
+	 VtkCbw3bNUWZ0XRZMyXdyBgyS0f+VH8nrsNypUKH+Z9tAuRZ5I2ddVQmRvTM0htJ3A95Y
+	 e/M64tF9FMbdci8YINJO0jOP/3erXs1MHqPsVPDx9GK1nusYzgGlx1PFsTEkVFLCCIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796031856;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796031857;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=NgofwjeJ4ryG00y5OaPNUbT5brS33lq4SwdyUpuUrXA=;
-	b=o4W7Tb6/hELqBiK/kLYPubuVM4aDnBimAE1z2sd04PSJrCJNgPFTVOF5zl+JXiTOX4fG
-	 Fiy6lx4DapzP4Q2ZglQfHKuFJNA/xbackj+Y1Y9WZhsseQqnATrDVAXb+SmGg+mp9TYhI
-	 N4J0h0olUghQw0JfvfXCKu4+MOHCr3SGjVarpmExlUlvY7BHLIHpR8mpfbFCpNAkcQOQ4
-	 X7dUqmQALzGf8qmtwsi+hovJzZRZqeC4VIcFZyrGaldDoZPl3RUqB+EUA7I32GDyBqg5S
-	 htIzsdiyJGl9mVlZkRJThspWMmz+DJowsUovBMT5Fi/C1s93EZc/Uo3vy753lnAq+Qw==
+	bh=2yX5hmA7aBjbXAfY2UXz9SZtljDVxLPmBmlLrwtOa6A=;
+	b=lzvbe4RG98qOXvZC7rQu2OjWSQ35zq1vV6fwe2xOzUq8JQwrPgAWiTDETa5hFjQIbpN1
+	 L+KqWbjpAC5D8r4Fo3zU1Pk+WnTLtETFCKGViNbzXFeqMP4wDf/UNdyUTD4/vCZigWMTU
+	 lZumlL1Gov+4YzgZSXkLtBtoc2Uxgvf5q+KD/Clxw1927c8Ps7y7HZJ2u9Eo62jsJCKZA
+	 NomXhvI9Xl+WUB+tuU8zX7Gx7KgbCdBhZSdJrjrnFgFh8ZL9yWH24FzYvKN7NECnPgWJY
+	 /sQZv0s8trlEMN6SBT9sHhb5KVXgwF9oCXuCUmD4HLn6NN0B1VBQrulONwibrQbgXmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=googlemail.com;
 	spf=pass smtp.mailfrom=googlemail.com;
-	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=ctm6kifn;
-	arc=none smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=mCX8ctWA;
+	arc=none smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4743F606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2AE4606A32C
 	for <xenomai@lists.linux.dev>; Mon, 30 Nov 2026 09:44:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4743F606A31C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2AE4606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=googlemail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=googlemail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=ctm6kifn
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c4cac7a7d3cso1512154366b.3
+	dkim=pass (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=mCX8ctWA
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c4d2b741ed9so1641627566b.2
         for <xenomai@lists.linux.dev>; Mon, 30 Nov 2026 01:44:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=googlemail.com; s=20260707; t=1796031855; x=1796636655; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NgofwjeJ4ryG00y5OaPNUbT5brS33lq4SwdyUpuUrXA=;
-        b=ctm6kifnW1bLyPFND+SEULy9aHryD5cReU0+BtNDd4pUCwGgGQXwYmZKA8ekzJLTu/
-         /yJPGyeHqNXh9qpe4eIhpNrc3dL5TcIM6PXq745xUmah8c91Y34SubmuRYsgXNHzSIlQ
-         3R1IuPY3NvDYLdOmn422NM8OT0KgQ9+SojakpyvC4TQswMCLvdFhQY7kFevsyYGXwrpF
-         bltZlteKsWYLZH6NNgQDoOVtXbYfeQJRTJN96+zDcg4KTsEki0Alo3SwcDmSOtxQmqt2
-         mUbnz0nSajYfofupzWBoxHduyfSoBGDO+d5ftiYMLka7afS/FsKTVk/G8zouKlQw9fpN
-         uTCA==
+        bh=2yX5hmA7aBjbXAfY2UXz9SZtljDVxLPmBmlLrwtOa6A=;
+        b=mCX8ctWA9ho291BW33lgS4JJNe2NKIS79Uhynb1m4lZ/wM0r/hDYFumIPeGlRiRpXv
+         aEbZM7yqPWo4uCN2yqCBl8vM5aKsFprfUgQrC/q6Oueq/lOQWAEnm71wUf3dkfialqGF
+         CuSOb7jAQdBr0XXFUHQze7GMW+cx4m9fdBegIwTfX1/iKVVHRZ2v46d/yFcxGU3nfv0N
+         RLsYiQYk5EWLjwx5Up2krLYBUKShplhGLfQvc9QwMFb5MvJj4DodFoNPWpJ0QXy+DWiD
+         /DjRxfMf8t3ovlNP6fSCuQonCckyvjR3FJTYRVu8y5I45fJ+fYxyoknMGCp5QgfGDKZb
+         AhGg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796031855; x=1796636655;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NgofwjeJ4ryG00y5OaPNUbT5brS33lq4SwdyUpuUrXA=;
-        b=dQcx75rnUIyAQnNE73F8N1+1zhyk3LpEt2eE1amWd551ZcU6xF6/O+cJzuB5wNX763
-         DnEeyOf+blwG1gRrOZoM9H76AgO1hsOgFRd+Trnd1e3d9nnhU0HhSd6q03b5niPc0Tg1
-         cp+7YtbTavVvZq2THmYImhku9T5Vgqwm/8bqxZqbonHY1IKPyt8Zj0YAHH25Rv2fOINU
-         VlJt/xUN1PBzbU3R03+aWb/G7Lyc+Z2LBfpIFjeMxmfpDOwYqeOTkTDXDuxOEatJj1l5
-         vk0KWzpkz0KTomYxd+cTOG8T0HUN7Qs1bWSnUpWONnwxAOD3lQTOXoa3IC+CglSbLJHY
-         VZ3Q==
-X-Gm-Message-State: APuU4Z8x9xkGpE/oNFxQiJTFABlv3bIOinTv8Psu6WldUtuxP9BEUTJ2
-	z0ZzekpV0+EG29MLHek53S+Ky/dBhUyToH3dDu2WnRnmvvPMKZAVlKVPi0z0Qw==
-X-Gm-Gg: AZFdTZfbDWJjySVIXvxMWTeH73avEYx/zYpa/tz67lc48OD6mL/ZymikkrGRwfLQMhq
-	o8nwH5mkOgtV7T5Xai59NYXhmmKuWHHZNO/fRONny9S+hUoathU72HX6Y+iRK9SLiRMCDhiqE5l
-	4jFfkeqC2G7DigcVy+4AXIRIdYHFCk9froTOzKtu4AHZfgDoTEhmZAx+YUz1m8ksyGUMhf3HFPa
-	n1ChSLD0XU37dceXmPYq6L8HgEUgK5GMA6QEWmcqC7uWQ1LI9bCzWogIYMfl74sgERszAQ+s8u1
-	FaaPAM1z/txbXd3mOCJE49QaujeoQ+LT8Is5AThDOosE8GsbjbHnr/J9mF8iGbTb0XGRM4xr+dy
-	ey7Wv3fWH+G+KMo//O+LyyYMtYiEAhB4W6OmPHUrZwnsMvLZSlvg00qptOl2dtMXyJeyxwOzjYy
-	Vh5xsXA0zoiDScFBTE2VGFEGzsi69OYPGaf6qfbxTlERnzWD60sZV7eLT+e6JkeSzm+aFwve6NL
-	GYfS06gnc8F+iptJjBmkcR8fu+Ap/FFLfinJa5tWegs6F0UaiUf8UhMjLEK2o00t3fgfGQ62KhD
-	HXx66nPNOwzAokBEdPKGp+FuflFKI5NWsEwiI9jzfCz3K3AJiKCq1M571Yrpf1YxMyYaZ2kS5M5
-	TLiiS9nkt
-X-Received: by 2002:a17:906:7d4d:b0:c40:80eb:c54e with SMTP id a640c23a62f3a-c513a47e0c1mr2055081966b.4.1796031854387;
-        Mon, 30 Nov 2026 01:44:14 -0800 (PST)
+        bh=2yX5hmA7aBjbXAfY2UXz9SZtljDVxLPmBmlLrwtOa6A=;
+        b=pi8udHt6voh6rSTDZ7B04jmqYC9q0W6kDUSUJ6qVqebCyKNEppvRBWLD3dpYbXIVg4
+         FBkXf2rJWKy6J1HvXQ4ObfDQPnTgaSQs68ggxcBs+SVo5uzTnkmCKqC+cDjWtm3IQwr0
+         DW28MV6fxNP/99RpOJ9k+MzxkrwxKOShJzBVeiwf8ViVnOzus0tPcztsn2Lw1Hy2V73p
+         DIiaNvj/OzGm/mYr9hOzcQXiFTBOrScszEh1b1iKmzb/8HoXYYN/hpvYwceXhXsJes3I
+         Ry6oUJXSKuPu1hgqOJlR1d0R8C7SRNamBTDp4bPf0JzPfagXZiGr6/AUAzJ6L3JUjsby
+         pSVg==
+X-Gm-Message-State: APuU4Z9xmVjKY2QJOcz2GRlo7BwHo7+GG8KjtDD985e96pHr9VIv3VRO
+	njMCl+EkgZ0Ke2kU5QY+6PCe37cQ48BzwdNfGGfykQTuk/BQMZe2Nh50T2j9HQ==
+X-Gm-Gg: AZFdTZfHC4M94KiKafK99jIO4jLr3Q7nq6pbrBNzpr3wDX69azBK3EmbKPgefmCtW/m
+	zIWwRxB3QDoX9jU3keRcKzKdgAL4Qex4/JQ8r9qcgjaDYOYv1h73DhTvDQXyMArBaxGWfsfTEn/
+	1dnaq7wReNUErqnHlxoyOHww0NiXnKoHTTzZCOLuhcH5dafjUbERrYjkZza5KoQ4WxvieR+5iCF
+	Lx6yiDeC1bT4YFSDz6l/KkXDhfNfQpgCpGnfyeHWP8r4AjpHJ4kVzhbw0b36vXl4W49uuUp2LZC
+	wMH7a4uAbJpP8ao6wf7yIwU/eK7jkpBA36zxiK/qdCQrQOBsRPlBE0fWIInYOcSAmiC7eMuYqR6
+	hGUIwpjq6acj9t9Rmow3V2BGTFi4/bA5cb/y5EsDk9KFIxrr0Hfaa/XOUkRF/xMMtXTcuA3TZX9
+	H0XV4AvKAPweTIyVBPPJ0TBr9WuAS1c1QDLocq/PoaTY3bfW2rPp1hZfQB3E3rrkBXLzu+XIQHj
+	EPsgg6u9nKv1ohRvhMg8z6ZQA7zdcporHp6aS8W/IcE6NYrFMJZdGt6l6xqZSV34yMRLPoGYS0Z
+	B3XlHiH/USOXJfqF2mN7DTc1RdeGcZyhl4UPUD0/mYDz/5nts3eKVcxltVXKloGGkDfVBS8KmVu
+	6quXcCURe
+X-Received: by 2002:a17:907:9283:b0:c51:b3bf:14da with SMTP id a640c23a62f3a-c51b3bf1f93mr1253068666b.39.1796031855014;
+        Mon, 30 Nov 2026 01:44:15 -0800 (PST)
 Received: from development2.visionsystems.local (mail.visionsystems.de. [213.209.99.202])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513acfe25asm1137439566b.11.2026.11.30.01.44.13
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513acfe25asm1137439566b.11.2026.11.30.01.44.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 01:44:13 -0800 (PST)
+        Mon, 30 Nov 2026 01:44:14 -0800 (PST)
 From: Yegor Yefremov <yegorslists@googlemail.com>
 To: xenomai@lists.linux.dev
 Cc: Jan Kiszka <jan.kiszka@siemens.com>,
 	Florian Bezdeka <florian.bezdeka@siemens.com>,
 	Yegor Yefremov <yegorslists@googlemail.com>
-Subject: [PATCH v3 1/5] lib/cobalt: Don't rely on glibc's __OPEN_NEEDS_MODE
-Date: Mon, 30 Nov 2026 10:44:08 +0100
-Message-Id: <20261130094412.1802041-2-yegorslists@googlemail.com>
+Subject: [PATCH v3 2/5] lib/cobalt: Select the time64 vDSO call without __TIMESIZE
+Date: Mon, 30 Nov 2026 10:44:09 +0100
+Message-Id: <20261130094412.1802041-3-yegorslists@googlemail.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261130094412.1802041-1-yegorslists@googlemail.com>
 References: <20261130094412.1802041-1-yegorslists@googlemail.com>
@@ -100,75 +100,105 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-__OPEN_NEEDS_MODE() is an internal helper of glibc's <fcntl.h>, so
-libcobalt fails to build with other C libraries such as uClibc-ng and
-musl:
+The clock_gettime() vcall is chosen by checking for __TIMESIZE == 32,
+which only glibc defines. uClibc-ng built with time64 support
+(__UCLIBC_USE_TIME64__, as e.g. Buildroot builds it) and musl >= 1.2
+define __USE_TIME_BITS64 and use a 64-bit time_t on 32-bit targets, but
+have no __TIMESIZE. libcobalt then picks __vdso_clock_gettime, which
+fills in a 32-bit struct timespec: the seconds and nanoseconds both end
+up in the 64-bit tv_sec of the caller, and tv_nsec is left untouched.
 
-  rtdm.c:94:13: error: implicit declaration of function '__OPEN_NEEDS_MODE'
+Add XN_TIME64_ON_32BIT for the places that have to pick the time64
+variant of a kernel interface, falling back to the size of long if
+__TIMESIZE is not defined, and use it for the vDSO selection. Nothing
+changes for glibc, and on 64-bit targets.
 
-Factor out the check open() and open64() already do into a local
-helper and use it in __open_2() and __open64_2() as well.
-
-Fixes: 89f00a2e5458 ("lib/cobalt: Wrap __open_2/__open64_2 to support _FORTIFY_SOURCE")
+Fixes: fb112c2fdc69 ("y2038: lib/cobalt: Switch vdso to gettime64")
 Assisted-by: Claude:claude-opus-5-5
 Signed-off-by: Yegor Yefremov <yegorslists@googlemail.com>
 ---
- lib/cobalt/rtdm.c | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ include/cobalt/wrappers.h                        | 14 ++++++++++++++
+ lib/cobalt/arch/arm/include/asm/xenomai/time.h   |  4 +++-
+ lib/cobalt/arch/arm64/include/asm/xenomai/time.h |  4 +++-
+ lib/cobalt/arch/x86/include/asm/xenomai/time.h   |  4 +++-
+ 4 files changed, 23 insertions(+), 3 deletions(-)
 
-diff --git a/lib/cobalt/rtdm.c b/lib/cobalt/rtdm.c
-index df7aa7eb6..58d943804 100644
---- a/lib/cobalt/rtdm.c
-+++ b/lib/cobalt/rtdm.c
-@@ -36,6 +36,12 @@
- #define O_TMPFILE (020000000 | 0200000)
- #endif
+diff --git a/include/cobalt/wrappers.h b/include/cobalt/wrappers.h
+index 9dd022a75..4a7e075e9 100644
+--- a/include/cobalt/wrappers.h
++++ b/include/cobalt/wrappers.h
+@@ -29,6 +29,20 @@
+ 	__typeof__(T) __STD(FN) I;                                             \
+ 	__typeof__(T) __WRAP(FN) I
  
-+/* like __OPEN_NEEDS_MODE(), which only glibc provides */
-+static inline int open_needs_mode(int oflag)
-+{
-+	return (oflag & O_CREAT) || (oflag & O_TMPFILE) == O_TMPFILE;
-+}
++/*
++ * XN_TIME64_ON_32BIT is defined if time_t is 64-bit on a 32-bit target,
++ * i.e. the time64 variants of the kernel interfaces (syscalls, vDSO) have
++ * to be used. Only glibc defines __TIMESIZE, other C libraries (e.g.
++ * uClibc-ng and musl) fall back to the size of long.
++ */
++#ifdef __TIMESIZE
++#if __USE_TIME_BITS64 && __TIMESIZE == 32
++#define XN_TIME64_ON_32BIT
++#endif
++#elif __USE_TIME_BITS64 && __SIZEOF_LONG__ == 4
++#define XN_TIME64_ON_32BIT
++#endif
 +
- static int do_open(const char *path, int oflag, mode_t mode)
- {
- 	int fd, oldtype;
-@@ -62,7 +68,7 @@ COBALT_IMPL(int, open, (const char *path, int oflag, ...))
- 	mode_t mode = 0;
- 	va_list ap;
+ #if __USE_TIME_BITS64 && __TIMESIZE == 32
+ /*
+  * Make __RT() and __STD() usable in combination with time64_t related services.
+diff --git a/lib/cobalt/arch/arm/include/asm/xenomai/time.h b/lib/cobalt/arch/arm/include/asm/xenomai/time.h
+index c260acf46..886afb957 100644
+--- a/lib/cobalt/arch/arm/include/asm/xenomai/time.h
++++ b/lib/cobalt/arch/arm/include/asm/xenomai/time.h
+@@ -10,9 +10,11 @@
+ #ifndef _LIB_COBALT_ARM_TIME_H
+ #define _LIB_COBALT_ARM_TIME_H
  
--	if ((oflag & O_CREAT)  || (oflag & O_TMPFILE) == O_TMPFILE) {
-+	if (open_needs_mode(oflag)) {
- 		va_start(ap, oflag);
- 		mode = va_arg(ap, int);
- 		va_end(ap);
-@@ -76,7 +82,7 @@ COBALT_IMPL(int, open64, (const char *path, int oflag, ...))
- 	mode_t mode = 0;
- 	va_list ap;
++#include <time.h>
++
+ #define COBALT_VDSO_VERSION	"LINUX_2.6"
  
--	if ((oflag & O_CREAT)  || (oflag & O_TMPFILE) == O_TMPFILE) {
-+	if (open_needs_mode(oflag)) {
- 		va_start(ap, oflag);
- 		mode = va_arg(ap, int);
- 		va_end(ap);
-@@ -91,7 +97,7 @@ COBALT_IMPL(int, __open_2, (const char *path, int oflag))
- 	 * parameter to the functionality of open(). It may be used when the macro
- 	 * _FORTIFY_SOURCE is defined when compiling the application code.
- 	 */
--	if (__OPEN_NEEDS_MODE(oflag)) {
-+	if (open_needs_mode(oflag)) {
- 		const char *msg =
- 			"invalid open call: O_CREAT or O_TMPFILE without mode\n";
- 		ssize_t n = __STD(write(STDERR_FILENO, msg, strlen(msg)));
-@@ -105,7 +111,7 @@ COBALT_IMPL(int, __open_2, (const char *path, int oflag))
- COBALT_IMPL(int, __open64_2, (const char *path, int oflag))
- {
- 	/* just like __open_2() and open64() */
--	if (__OPEN_NEEDS_MODE(oflag)) {
-+	if (open_needs_mode(oflag)) {
- 		const char *msg =
- 			"invalid open64 call: O_CREAT or O_TMPFILE without mode\n";
- 		ssize_t n = __STD(write(STDERR_FILENO, msg, strlen(msg)));
+-#if __USE_TIME_BITS64 && __TIMESIZE == 32
++#ifdef XN_TIME64_ON_32BIT
+ #define COBALT_VDSO_GETTIME	"__vdso_clock_gettime64"
+ #else
+ #define COBALT_VDSO_GETTIME	"__vdso_clock_gettime"
+diff --git a/lib/cobalt/arch/arm64/include/asm/xenomai/time.h b/lib/cobalt/arch/arm64/include/asm/xenomai/time.h
+index 06992e709..3ea0568eb 100644
+--- a/lib/cobalt/arch/arm64/include/asm/xenomai/time.h
++++ b/lib/cobalt/arch/arm64/include/asm/xenomai/time.h
+@@ -10,9 +10,11 @@
+ #ifndef _LIB_COBALT_ARM64_TIME_H
+ #define _LIB_COBALT_ARM64_TIME_H
+ 
++#include <time.h>
++
+ #define COBALT_VDSO_VERSION	"LINUX_2.6.39"
+ 
+-#if __USE_TIME_BITS64 && __TIMESIZE == 32
++#ifdef XN_TIME64_ON_32BIT
+ #define COBALT_VDSO_GETTIME	"__vdso_clock_gettime64"
+ #else
+ #define COBALT_VDSO_GETTIME	"__kernel_clock_gettime"
+diff --git a/lib/cobalt/arch/x86/include/asm/xenomai/time.h b/lib/cobalt/arch/x86/include/asm/xenomai/time.h
+index 36e027329..538992d79 100644
+--- a/lib/cobalt/arch/x86/include/asm/xenomai/time.h
++++ b/lib/cobalt/arch/x86/include/asm/xenomai/time.h
+@@ -10,9 +10,11 @@
+ #ifndef _LIB_COBALT_X86_TIME_H
+ #define _LIB_COBALT_X86_TIME_H
+ 
++#include <time.h>
++
+ #define COBALT_VDSO_VERSION	"LINUX_2.6"
+ 
+-#if __USE_TIME_BITS64 && __TIMESIZE == 32
++#ifdef XN_TIME64_ON_32BIT
+ #define COBALT_VDSO_GETTIME	"__vdso_clock_gettime64"
+ #else
+ #define COBALT_VDSO_GETTIME	"__vdso_clock_gettime"
 -- 
 2.34.1
 
