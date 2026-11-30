@@ -1,62 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.183.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.65.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796054439;
-	b=QjsFgLG1pCPdBX2o3uboDzuKxJPK7WlTl5ddFa/adywIpvFfLMD6kGKx0qP3UBS6hXJk
-	 ET6reEMZeanzADsAVfjAy241M+zSA5N4EV6TtlY74ZTHEmpQfh+QLOj+vgNChAYU7DYip
-	 EdIBtauCaoSyaeJDUvSi6XtrOefg9NepoWCTD49p1bvG/+HWD4NBlDY2+aaaOudW042BS
-	 m8BJc0CTmAImrLWHzf6sst2+xqsYVFG2su/A8GXMQsai3G1oR3tRDGQhE6UTKkQ6qRlnW
-	 fm/Tit6BvQMYbpSO/Yv2cGzlaUiZpd0gyudHwjSHWjO6BHMzlJ8g603CueaL2fFCahA==
+	t=1796059828;
+	b=jAnjSr96AxTnv5rx4MlycTP2Et/2yCsvOlbqDuhKGOQVwLIoOK/NLsgRcRA+g4BvXEiD
+	 czQRnJMk3tauXztFi2iZmc2KyNqGjEFs+2sgRUqMIGzJgFUglUrr6C5a/5JYnFXC9Wg0v
+	 TQ3ddBmtUnsXc8kh+2zvCgp36eI6Z4L5SynkABrwUHKYkKnFghFzNnw1paw4Os+Uk2m7b
+	 /c2fy8Md7gdx/YBJM7iLIIskoprmCPFNFjVTxq73uyh57Jhov9CD72Y7H6U2BezbNlR78
+	 w5pSWPKX/+nqtazSZtLmo3of9bD5r3TfwfgLILiZULjbnnNrEW+JUTGj8UFQKFRqYqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054439;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
-	 References:User-Agent:Date:Message-ID:MIME-Version:Content-Type:
-	 X-GND-Sasl:X-GND-Score:X-GND-Cause:X-GND-State;
-	bh=RCpSvyoHqzin/0CqyhUgLxa4MiOg2iX6BwKcWawMV18=;
-	b=1E3UYkAh07r625utHgrd3pFYFJvbD5vEs2xBKPg32pStvruLu4M4wW/VzqEt1dFRLNAx
-	 73fvcrfHbMHHRxaGgEIH+WdVvR3QJjMLd6Wu14q1RXQxGwTkzbNzuQ1LnF0kEknvNl8t9
-	 bZdwfIR7kA0+HiYhu8elj2ZmzVo37p0crxYGgUXdqFGChKGucm+m02nciaNb4Er7KAlaF
-	 ICDWKhtns4Mv2ZYOaTyJHDWn+Tt78q5OQVy4gMbGe8Es84vyDZ9Df5+Sf/DZrZrmJOIEq
-	 rdlP1z9hQfNT8T0HjwKpxXdmAQ37OYxAnNn4BPSxXg8fHageF31Spk6/p8BRlohAXZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796059828;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:X-Flowmailer-Platform:Feedback-ID;
+	bh=rcE2cQ6stxRH0Oo4bdfGWlC+JgqqxQOSs+NjJVa+5vk=;
+	b=OcYxjrrVqHtpk0gB4Cc2BnYVaLHBCcZt8k8s7u29X5VcaUpa5z6FgIYBfgtq6E3PzWcE
+	 5U9GhMcc6Ny2LUFH/6dZIGE+7FsFymtnoxkXrSMHKW7Sxm3Jmt0uMomheQDv6JCMtR8Qc
+	 o2cBvI5w4gRZ1fuJkWrg+pE9FKfqfVNjjhMtOYe/IsFe5XAXQL0445b5+KvC/UKWPa7xe
+	 Bj7LlVdfxPZcql7W18MjXeoSRQ3eRx7qnAXEpxHXRMUKT+j+hPgVHL9PQcVQCIdGW5V9v
+	 KBuBIX1SlzTkJo7YkOzrsif/E3hm/pjTYQ6vg54PCAYgiwrn8AA98xafRPaZYzv09jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=xenomai.org;
-	spf=pass smtp.mailfrom=xenomai.org;
-	dkim=pass header.d=xenomai.org header.i=@xenomai.org header.a=rsa-sha256 header.s=gm1 header.b=PaHsaG88;
-	arc=none smtp.remote-ip=217.70.183.198
-Received: from relay6-d.mail.gandi.net (relay6-d.mail.gandi.net [217.70.183.198])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=siemens.com;
+	spf=pass smtp.mailfrom=rts-flowmailer.siemens.com;
+	dkim=pass header.d=siemens.com header.i=florian.bezdeka@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=CwcxZdiL;
+	arc=none smtp.remote-ip=185.136.65.226
+Received: from mta-65-226.siemens.flowmailer.net (mta-65-226.siemens.flowmailer.net [185.136.65.226])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9FB1606A31C
-	for <xenomai@lists.linux.dev>; Mon, 30 Nov 2026 16:00:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9FB1606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=xenomai.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xenomai.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CED0B606A329
+	for <xenomai@lists.linux.dev>; Mon, 30 Nov 2026 17:30:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CED0B606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rts-flowmailer.siemens.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=xenomai.org header.i=@xenomai.org header.a=rsa-sha256 header.s=gm1 header.b=PaHsaG88
-Received: by mail.gandi.net (Postfix) with ESMTPSA id 16E1F3EC10;
-	Mon, 30 Nov 2026 16:00:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=xenomai.org; s=gm1;
-	t=1796054430;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=RCpSvyoHqzin/0CqyhUgLxa4MiOg2iX6BwKcWawMV18=;
-	b=PaHsaG88dW91+rPSfIZwr4Sy605C6HjWWfXXsNMwhc5UHejMEquqFbfT77dUTfcoZ6tneJ
-	Z9iX3FiPodMif5zBpHliRu//T8pFOSwaHf/Eei/KReS1wfnQOUD8X/T3nttsCiIAiHBYip
-	yNA1dVAlZOTEzQyYYuwzIUIq3XIVGdzpX03MHictuvMBENKeUjtcSBt9rAY9kSrs+Lhphd
-	3ID2XGrvV8I74Lu2LVLQsxgCWsctIENxFbmsTP0yfDEl+MfrcMmO1lgMjIxehJexkoPDwL
-	HJ/Jtgp9I25iHbvgKRaU+6eOg4tY4JmP2DOJXq8gJlQOIC9UN7CYzoZNAbt5bA==
-From: Philippe Gerum <rpm@xenomai.org>
-To: Tobias Schaffner <tobias.schaffner@siemens.com>
-Cc: xenomai@lists.linux.dev,  jan.kiszka@siemens.com
-Subject: Re: [PATCH libevl] lib/ring_ptr: riscv: do not swap entry half of a
- cell alone
-In-Reply-To: <20261128210852.1175429-1-tobias.schaffner@siemens.com> (Tobias
-	Schaffner's message of "Sat, 28 Nov 2026 22:08:52 +0100")
-References: <20261128210852.1175429-1-tobias.schaffner@siemens.com>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Mon, 30 Nov 2026 17:00:28 +0100
-Message-ID: <87cxrmmhr7.fsf@xenomai.org>
+	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=florian.bezdeka@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=CwcxZdiL
+Received: by mta-65-226.siemens.flowmailer.net with ESMTPSA id 20261130173017b66a7ac40e00020780
+        for <xenomai@lists.linux.dev>;
+        Mon, 30 Nov 2026 18:30:17 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
+ d=siemens.com; i=florian.bezdeka@siemens.com;
+ h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
+ bh=rcE2cQ6stxRH0Oo4bdfGWlC+JgqqxQOSs+NjJVa+5vk=;
+ b=CwcxZdiLJHjbE1wRlwnEW6duIagSDmPg3JZI6kBF0WCT1OUXMb6CVPyee1QCC2f71N3ZMi
+ yXtrjpK+v5ggBQ1oJsF2vjkyvKl/VDMZdGv7HHCCi/IQRfclfj5uhVW7CWaHLZhu/ZUYWvn/
+ q1c8nnxpta5FyJc+3YVF2TBwN/3owZ+a/a8yctVBDN+mK087VJj9gIlF0eCHgW8kj0IEycdQ
+ Ydoq/XDamrNMuU0yR74eRCBAaFoBPiA/MrBl2bPz4ufSh9cXFsI9UBCwe9xL5OXObK2cS10E
+ wiQ4woU27dMaGLyBTxgVXdk4PQoL7mfkS+Imp4xLreUmpTGzkFWGtDDg==;
+Message-ID: <cc65c4621aea999eaa795c657e9c82266a1e88d7.camel@siemens.com>
+Subject: Re: [PATCH] arm64: dovetail: Allow for fixed-up undef user traps
+From: Florian Bezdeka <florian.bezdeka@siemens.com>
+To: Jan Kiszka <jan.kiszka@siemens.com>, Philippe Gerum <rpm@xenomai.org>, 
+ Xenomai <xenomai@lists.linux.dev>
+Cc: "Kowalsky, Clara" <clara.kowalsky@siemens.com>
+Date: Mon, 30 Nov 2026 18:30:16 +0100
+In-Reply-To: <5e9c444b-2c99-478f-9340-a7a19369168d@siemens.com>
+References: <5e9c444b-2c99-478f-9340-a7a19369168d@siemens.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: xenomai@lists.linux.dev
 List-Id: <xenomai.lists.linux.dev>
 List-Post: <mailto:xenomai@lists.linux.dev>
@@ -66,88 +64,60 @@ List-Unsubscribe: <mailto:xenomai+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:xenomai+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-GND-Sasl: rpm@xenomai.org
-X-GND-Score: -100
-X-GND-Cause: dmFkZTG2+16n2wyMcHKmWEReANVRJ2wpxty1ebZNWsZ+0KcRwGc226rQQFVDTySLTgnSlSJsflho6tnBPHa2+SA6u89eZhjPMvNAOveAVL0rXDuuEYwyD+6ulZfXOywffbWRhPihsnklIwFTzvOvsu+zPCt5WIR25lwI3aDmryeOal8fMani4hnmsdIajdIIZB0iQQPJuE9B0P3Y1dt7MBYTG01A9B4OCaVCctwgCLVS0J4uQdP3OvW8X5MUVc1rIqABE8UsFHmWqr4H3qCydgYm0dwOTg+zdVPpXJbC6XICumAunZvFC+/GLfFrmXPgxQ4SY846rLeBft3uu6p/EbMdm8aYsdxocRV2T1D/m2K5Y/uZ5ElQTKpn/taWn50ZiMfrV+NjGBjqv2j3oYq5g9LGu16Uykd+40zxI9Uj/Kq9u1eSa/1WPD9enJsOFdNRWn0vQfAbUBCz34lzZW++TKucsaDRNJ4Z2HQNbSmM1k8Js6JI8zBRxyHw7sFZm0Z+D+3QoZNBvXgogjhiXKSk6fnpECqX58oYlAQJlYms3E1siYZTFjvnitbsFkzdf4yALdAUsSHG5H4HwHTVk8N/vvlSKZoGfFKFDPgYux3nirZi3Cr0OC8oT3sllyV/y+A1fWCaN+mxHpyRgat2xDkoBDBzi+87KymQb2UWTm2I5pUtLUoR7w
-X-GND-State: clean
+X-Flowmailer-Platform: Siemens
+Feedback-ID: 519:519-68982:519-21489:flowmailer
 
-Tobias Schaffner <tobias.schaffner@siemens.com> writes:
+On Mon, 2026-11-30 at 16:22 +0100, Jan Kiszka wrote:
+> From: Jan Kiszka <jan.kiszka@siemens.com>
 
-> Each ring cell is a 16-byte pair of entry and pointer. Enqueue updates
-> the whole pair with a 16-byte copy and swap operation. Dequeue only the
-> swaps entry half. The SiFive U74 does not have the zacas extension and
-> therefore has no 16-byte copy and swap operation. As a result libatomic
-> emulates it under a lock.
->
-> Still the 8-byte deque is running native on the U74 as 8byte copy and
-> swap operations are supported and therefore do not need a lock. The
-> libatomic 16byte operations lock but that lock is not used on the
-> dequeue side.
->
-> Thats why the dequeue can slip between the two libatomic operations on
-> enque. Items get lost and ring-stress livelocks.
->
-> Update the entry with a 16-byte copy and swap of the whole pair instead,
-> also for the dequeue so all writers of a cell take the same lock.
->
-> x86 and arm64 have a native 16-byte CAS and their generated code is
-> unchanged.
->
-> Signed-off-by: Tobias Schaffner <tobias.schaffner@siemens.com>
+Nit: Missing Dovetail tag
+
+>=20
+> a26701e265e51 added an early return from the arm64 do_undefinstr while
+> the actual interception happened only later in the function. The LLM
+> suspects that this hunk was actually meant for 32-bit ARM, but there is
+> no prove. ca33f993e tried to complete/correct the arm64 trap handling,
+> but missed this wrong pattern:
+>=20
+> mark_trap_entry assumes that there is no fix-up possible and actually
+> BUGs if it is attempted. That makes running_oob is pointless. To permit
+> a fixup, we have to use mark_cond_trap_entry, and we must return
+> immediately, skipping the mark_trap_exit call.
+>=20
+> Signed-off-by: Jan Kiszka <jan.kiszka@siemens.com>
 > ---
->  evl/include/evl/ring_ptr.h | 26 +++++++++++++++++++++++---
->  1 file changed, 23 insertions(+), 3 deletions(-)
->
-> diff --git a/evl/include/evl/ring_ptr.h b/evl/include/evl/ring_ptr.h
-> index d938b8f..76262b0 100644
-> --- a/evl/include/evl/ring_ptr.h
-> +++ b/evl/include/evl/ring_ptr.h
-> @@ -108,6 +108,27 @@ static inline lfatomic_big_t __evl_ringptr_load(_Atomic(lfatomic_big_t) *cell)
->  	return pair;
->  }
->  
-> +static __always_inline
-> +bool __evl_ringptr_cmpxchg_entry(_Atomic(lfatomic_big_t) *cell,
-> +				lfatomic_t *entry, lfatomic_t entry_new)
-> +{
-> +#ifdef __riscv
-> +	lfatomic_t ptr = __evl_ringptr_pointer(__evl_ringptr_load(cell));
-> +	lfatomic_big_t pair = __evl_ringptr_pair(*entry, ptr);
-> +
-> +	if (atomic_try_cmpxchg_weak(cell, &pair,
-> +				__evl_ringptr_pair(entry_new, ptr)))
-> +		return true;
-> +
-> +	*entry = __evl_ringptr_entry(pair);
-> +
-> +	return false;
-> +#else
-> +	return atomic_try_cmpxchg_weak(__evl_ringptr_array_entry(cell),
-> +				entry, entry_new);
-> +#endif
-> +}
-> +
->  static inline size_t __evl_ringptr_map(lfatomic_t idx, size_t order, size_t n)
+>=20
+> The LLM noted that 5.10 and 5.15 are inconsistent here and said that=20
+> 5.10 was bad but the actual issue was mark_trap -> mark_cond_trap.
+
+Which version are we targeting now? 5.10 or 7.3 with backports
+afterwards?
+
+>=20
+>  arch/arm64/kernel/traps.c | 10 ++--------
+>  1 file changed, 2 insertions(+), 8 deletions(-)
+>=20
+> diff --git a/arch/arm64/kernel/traps.c b/arch/arm64/kernel/traps.c
+> index c4b29129022fa..306907ece8e33 100644
+> --- a/arch/arm64/kernel/traps.c
+> +++ b/arch/arm64/kernel/traps.c
+> @@ -457,14 +457,8 @@ void do_el0_undef(struct pt_regs *regs, unsigned lon=
+g esr)
 >  {
->  	return __evl_ring_map(idx, order, n, EVL_RINGPTR_MINORDER);
-> @@ -206,9 +227,8 @@ bool __evl_ringptr_dequeue(struct __evl_ringptr *ring, size_t order,
->  				entry_new = hcycle | (entry & 0x2);
->  			}
->  		} while (__evl_ring_cmp(ecycle, <, hcycle) &&
-> -			!atomic_try_cmpxchg_weak(
-> -				__evl_ringptr_array_entry(&ring->array[hidx]),
-> -				&entry, entry_new));
-> +			!__evl_ringptr_cmpxchg_entry(&ring->array[hidx],
-> +						&entry, entry_new));
->  
->  		tail = atomic_read(&ring->base.tail);
->  		if (__evl_ring_cmp(tail, <=, head + 1)) {
-
-Nitpicking: I would rather provide a riscv-specific definition of
-__evl_ringptr_cmpxchg_entry in
-lib/arch/riscv/include/asm/evl/ring_ptr.h, and a generic fallback if not
-defined by the architecture.
-
---
-Philippe.
+>  =09u32 insn;
+> =20
+> -=09mark_trap_entry(ARM64_TRAP_UNDI, regs);
+> -
+> -=09/*
+> -=09 * If the companion core did not switched us to in-band
+> -=09 * context, we may assume that it has handled the trap.
+> -=09 */
+> -=09if (running_oob())
+> -=09=09goto out_exit;
+> +=09if (!mark_cond_trap_entry(ARM64_TRAP_UNDI, regs))
+> +=09=09return;
+> =20
+>  =09/* check for AArch32 breakpoint instructions */
+>  =09if (try_handle_aarch32_break(regs))
+> --=20
+> 2.47.3
