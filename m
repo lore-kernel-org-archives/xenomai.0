@@ -1,60 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.64.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.183.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796052589;
-	b=BgkB5S41U7Gsa9gA0idbWdup/Ks53c1+5qXnYQ+Y5DnOM/eGhrUOYY7DDBlSy7/8Hnyb
-	 Jm1dTuQGhJ63sDAx2yBcCD34PRuIT9FpS8MXUqpCd/MmfMvcFqKDym4HL+PLogdoEanft
-	 RNo5KaCen8cgfs9cGfX+ohRfhW4pWFfHhkhyoNyr347mY8Fbl+e1s4De7Vdz0KBwHEgpW
-	 p4J2D15WBAGIAhPQK87C8I0Wnxzv0w38lbB6m4CiUs2g9pwS+zFLzlFOFwcn2cMjL1Ehj
-	 vapDKOyLE7+ZU717FXmLhR2PZG2JF8Wvkth9cdmUbHPYp0gikYvEJjxHOypIbmeDyzA==
+	t=1796054439;
+	b=QjsFgLG1pCPdBX2o3uboDzuKxJPK7WlTl5ddFa/adywIpvFfLMD6kGKx0qP3UBS6hXJk
+	 ET6reEMZeanzADsAVfjAy241M+zSA5N4EV6TtlY74ZTHEmpQfh+QLOj+vgNChAYU7DYip
+	 EdIBtauCaoSyaeJDUvSi6XtrOefg9NepoWCTD49p1bvG/+HWD4NBlDY2+aaaOudW042BS
+	 m8BJc0CTmAImrLWHzf6sst2+xqsYVFG2su/A8GXMQsai3G1oR3tRDGQhE6UTKkQ6qRlnW
+	 fm/Tit6BvQMYbpSO/Yv2cGzlaUiZpd0gyudHwjSHWjO6BHMzlJ8g603CueaL2fFCahA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796052589;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Flowmailer-Platform:Feedback-ID;
-	bh=31KhzmQ+kq/EpigKX44TOZMiz8+SxgN0pgo9b2UGdNE=;
-	b=pMtAC7DPm9EDBllnVCp0bYPNLSjEwhVaqPSf5c0+/xaukUpNgZ17AA/012D0l/H6zXVb
-	 kVReFy0stltQD1zgmfeG4tJvtN+xq+aNBjcBybtMhLcUXY8ikal10H2hJ5EFbFl0fk2JI
-	 EV2OxuXmyHcEdvH+BHeZki05vzhWTk7cboIbl+zZNYkvlj5+PTyQCw/hFKmaQkH9kqcNp
-	 hI00tsVbKhHy+qAF4vtQZvcC4kD2OHjJdhFcculZLtq2End7ijc4X47ZrP1OmIqG60Erf
-	 4eVJDC4dJ+wl2attWmWgyc/wB2KZuf2TQ+45iN1GMl7OO01vFk/ZmQThwerKn5ckmoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054439;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
+	 References:User-Agent:Date:Message-ID:MIME-Version:Content-Type:
+	 X-GND-Sasl:X-GND-Score:X-GND-Cause:X-GND-State;
+	bh=RCpSvyoHqzin/0CqyhUgLxa4MiOg2iX6BwKcWawMV18=;
+	b=1E3UYkAh07r625utHgrd3pFYFJvbD5vEs2xBKPg32pStvruLu4M4wW/VzqEt1dFRLNAx
+	 73fvcrfHbMHHRxaGgEIH+WdVvR3QJjMLd6Wu14q1RXQxGwTkzbNzuQ1LnF0kEknvNl8t9
+	 bZdwfIR7kA0+HiYhu8elj2ZmzVo37p0crxYGgUXdqFGChKGucm+m02nciaNb4Er7KAlaF
+	 ICDWKhtns4Mv2ZYOaTyJHDWn+Tt78q5OQVy4gMbGe8Es84vyDZ9Df5+Sf/DZrZrmJOIEq
+	 rdlP1z9hQfNT8T0HjwKpxXdmAQ37OYxAnNn4BPSxXg8fHageF31Spk6/p8BRlohAXZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=siemens.com;
-	spf=pass smtp.mailfrom=rts-flowmailer.siemens.com;
-	dkim=pass header.d=siemens.com header.i=florian.bezdeka@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=iIECyOMp;
-	arc=none smtp.remote-ip=185.136.64.226
-Received: from mta-64-226.siemens.flowmailer.net (mta-64-226.siemens.flowmailer.net [185.136.64.226])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=xenomai.org;
+	spf=pass smtp.mailfrom=xenomai.org;
+	dkim=pass header.d=xenomai.org header.i=@xenomai.org header.a=rsa-sha256 header.s=gm1 header.b=PaHsaG88;
+	arc=none smtp.remote-ip=217.70.183.198
+Received: from relay6-d.mail.gandi.net (relay6-d.mail.gandi.net [217.70.183.198])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D50A606A31C
-	for <xenomai@lists.linux.dev>; Mon, 30 Nov 2026 15:29:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D50A606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rts-flowmailer.siemens.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9FB1606A31C
+	for <xenomai@lists.linux.dev>; Mon, 30 Nov 2026 16:00:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9FB1606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=xenomai.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xenomai.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=florian.bezdeka@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=iIECyOMp
-Received: by mta-64-226.siemens.flowmailer.net with ESMTPSA id 202611301529401332220d260002075b
-        for <xenomai@lists.linux.dev>;
-        Mon, 30 Nov 2026 16:29:40 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
- d=siemens.com; i=florian.bezdeka@siemens.com;
- h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
- bh=31KhzmQ+kq/EpigKX44TOZMiz8+SxgN0pgo9b2UGdNE=;
- b=iIECyOMpgpOljXQ1VxmII/PxSDmwm0pNMRONJ3bi4rZIvj+OfKJ4k0RuponYzfg2lxaSo6
- Es+Yf43nrayKM6EPe2cyd9uCvyh/uw3/GOylpiRH5bT2EyYPLMT8jdv3ABHJr4Flr/ipfJv0
- tIYEXvWWleEy3r8wecyJSrm51X5XUHKGnSvRKTpKyYsQFfNGKS36HFYk2fPjiIoMh46uzcMx
- s5DTCwer86Y+/Y2hW9AeaX9pYapsFBruw/tFSutRRg/29nrnwwaYLM5e7DKCdrU8IgqiQh3v
- GdxzMv0mWLpeuIBHCMYBP2+1nyPRaOcJ23aR8vk0b6NfkKSu0788pGYw==;
-Message-ID: <86836b8ccc06aaa8784ac7e481225e7a14dc7a8d.camel@siemens.com>
+	dkim=pass (2048-bit key, unprotected) header.d=xenomai.org header.i=@xenomai.org header.a=rsa-sha256 header.s=gm1 header.b=PaHsaG88
+Received: by mail.gandi.net (Postfix) with ESMTPSA id 16E1F3EC10;
+	Mon, 30 Nov 2026 16:00:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=xenomai.org; s=gm1;
+	t=1796054430;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=RCpSvyoHqzin/0CqyhUgLxa4MiOg2iX6BwKcWawMV18=;
+	b=PaHsaG88dW91+rPSfIZwr4Sy605C6HjWWfXXsNMwhc5UHejMEquqFbfT77dUTfcoZ6tneJ
+	Z9iX3FiPodMif5zBpHliRu//T8pFOSwaHf/Eei/KReS1wfnQOUD8X/T3nttsCiIAiHBYip
+	yNA1dVAlZOTEzQyYYuwzIUIq3XIVGdzpX03MHictuvMBENKeUjtcSBt9rAY9kSrs+Lhphd
+	3ID2XGrvV8I74Lu2LVLQsxgCWsctIENxFbmsTP0yfDEl+MfrcMmO1lgMjIxehJexkoPDwL
+	HJ/Jtgp9I25iHbvgKRaU+6eOg4tY4JmP2DOJXq8gJlQOIC9UN7CYzoZNAbt5bA==
+From: Philippe Gerum <rpm@xenomai.org>
+To: Tobias Schaffner <tobias.schaffner@siemens.com>
+Cc: xenomai@lists.linux.dev,  jan.kiszka@siemens.com
 Subject: Re: [PATCH libevl] lib/ring_ptr: riscv: do not swap entry half of a
  cell alone
-From: Florian Bezdeka <florian.bezdeka@siemens.com>
-To: Tobias Schaffner <tobias.schaffner@siemens.com>, xenomai@lists.linux.dev
-Cc: rpm@xenomai.org, jan.kiszka@siemens.com
-Date: Mon, 30 Nov 2026 16:29:39 +0100
-In-Reply-To: <20261128210852.1175429-1-tobias.schaffner@siemens.com>
+In-Reply-To: <20261128210852.1175429-1-tobias.schaffner@siemens.com> (Tobias
+	Schaffner's message of "Sat, 28 Nov 2026 22:08:52 +0100")
 References: <20261128210852.1175429-1-tobias.schaffner@siemens.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Mon, 30 Nov 2026 17:00:28 +0100
+Message-ID: <87cxrmmhr7.fsf@xenomai.org>
 X-Mailing-List: xenomai@lists.linux.dev
 List-Id: <xenomai.lists.linux.dev>
 List-Post: <mailto:xenomai@lists.linux.dev>
@@ -64,88 +66,88 @@ List-Unsubscribe: <mailto:xenomai+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:xenomai+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Flowmailer-Platform: Siemens
-Feedback-ID: 519:519-68982:519-21489:flowmailer
+Content-Type: text/plain
+X-GND-Sasl: rpm@xenomai.org
+X-GND-Score: -100
+X-GND-Cause: dmFkZTG2+16n2wyMcHKmWEReANVRJ2wpxty1ebZNWsZ+0KcRwGc226rQQFVDTySLTgnSlSJsflho6tnBPHa2+SA6u89eZhjPMvNAOveAVL0rXDuuEYwyD+6ulZfXOywffbWRhPihsnklIwFTzvOvsu+zPCt5WIR25lwI3aDmryeOal8fMani4hnmsdIajdIIZB0iQQPJuE9B0P3Y1dt7MBYTG01A9B4OCaVCctwgCLVS0J4uQdP3OvW8X5MUVc1rIqABE8UsFHmWqr4H3qCydgYm0dwOTg+zdVPpXJbC6XICumAunZvFC+/GLfFrmXPgxQ4SY846rLeBft3uu6p/EbMdm8aYsdxocRV2T1D/m2K5Y/uZ5ElQTKpn/taWn50ZiMfrV+NjGBjqv2j3oYq5g9LGu16Uykd+40zxI9Uj/Kq9u1eSa/1WPD9enJsOFdNRWn0vQfAbUBCz34lzZW++TKucsaDRNJ4Z2HQNbSmM1k8Js6JI8zBRxyHw7sFZm0Z+D+3QoZNBvXgogjhiXKSk6fnpECqX58oYlAQJlYms3E1siYZTFjvnitbsFkzdf4yALdAUsSHG5H4HwHTVk8N/vvlSKZoGfFKFDPgYux3nirZi3Cr0OC8oT3sllyV/y+A1fWCaN+mxHpyRgat2xDkoBDBzi+87KymQb2UWTm2I5pUtLUoR7w
+X-GND-State: clean
 
-On Sat, 2026-11-28 at 22:08 +0100, Tobias Schaffner wrote:
+Tobias Schaffner <tobias.schaffner@siemens.com> writes:
+
 > Each ring cell is a 16-byte pair of entry and pointer. Enqueue updates
 > the whole pair with a 16-byte copy and swap operation. Dequeue only the
 > swaps entry half. The SiFive U74 does not have the zacas extension and
 > therefore has no 16-byte copy and swap operation. As a result libatomic
 > emulates it under a lock.
->=20
+>
 > Still the 8-byte deque is running native on the U74 as 8byte copy and
 > swap operations are supported and therefore do not need a lock. The
 > libatomic 16byte operations lock but that lock is not used on the
 > dequeue side.
->=20
+>
 > Thats why the dequeue can slip between the two libatomic operations on
 > enque. Items get lost and ring-stress livelocks.
->=20
+>
 > Update the entry with a 16-byte copy and swap of the whole pair instead,
 > also for the dequeue so all writers of a cell take the same lock.
->=20
+>
 > x86 and arm64 have a native 16-byte CAS and their generated code is
 > unchanged.
->=20
+>
 > Signed-off-by: Tobias Schaffner <tobias.schaffner@siemens.com>
 > ---
 >  evl/include/evl/ring_ptr.h | 26 +++++++++++++++++++++++---
 >  1 file changed, 23 insertions(+), 3 deletions(-)
->=20
+>
 > diff --git a/evl/include/evl/ring_ptr.h b/evl/include/evl/ring_ptr.h
 > index d938b8f..76262b0 100644
 > --- a/evl/include/evl/ring_ptr.h
 > +++ b/evl/include/evl/ring_ptr.h
-> @@ -108,6 +108,27 @@ static inline lfatomic_big_t __evl_ringptr_load(_Ato=
-mic(lfatomic_big_t) *cell)
->  =09return pair;
+> @@ -108,6 +108,27 @@ static inline lfatomic_big_t __evl_ringptr_load(_Atomic(lfatomic_big_t) *cell)
+>  	return pair;
 >  }
-> =20
+>  
 > +static __always_inline
 > +bool __evl_ringptr_cmpxchg_entry(_Atomic(lfatomic_big_t) *cell,
-> +=09=09=09=09lfatomic_t *entry, lfatomic_t entry_new)
+> +				lfatomic_t *entry, lfatomic_t entry_new)
 > +{
 > +#ifdef __riscv
-
-This is true for all riscv systems, not only for those without zacas
-extension.
-
-This likely needs a build configuration setting - assumption: compiler
-does not know about available extensions.
-
-> +=09lfatomic_t ptr =3D __evl_ringptr_pointer(__evl_ringptr_load(cell));
-> +=09lfatomic_big_t pair =3D __evl_ringptr_pair(*entry, ptr);
+> +	lfatomic_t ptr = __evl_ringptr_pointer(__evl_ringptr_load(cell));
+> +	lfatomic_big_t pair = __evl_ringptr_pair(*entry, ptr);
 > +
-> +=09if (atomic_try_cmpxchg_weak(cell, &pair,
-> +=09=09=09=09__evl_ringptr_pair(entry_new, ptr)))
-> +=09=09return true;
+> +	if (atomic_try_cmpxchg_weak(cell, &pair,
+> +				__evl_ringptr_pair(entry_new, ptr)))
+> +		return true;
 > +
-> +=09*entry =3D __evl_ringptr_entry(pair);
+> +	*entry = __evl_ringptr_entry(pair);
 > +
-> +=09return false;
+> +	return false;
 > +#else
-> +=09return atomic_try_cmpxchg_weak(__evl_ringptr_array_entry(cell),
-> +=09=09=09=09entry, entry_new);
+> +	return atomic_try_cmpxchg_weak(__evl_ringptr_array_entry(cell),
+> +				entry, entry_new);
 > +#endif
 > +}
 > +
->  static inline size_t __evl_ringptr_map(lfatomic_t idx, size_t order, siz=
-e_t n)
+>  static inline size_t __evl_ringptr_map(lfatomic_t idx, size_t order, size_t n)
 >  {
->  =09return __evl_ring_map(idx, order, n, EVL_RINGPTR_MINORDER);
-> @@ -206,9 +227,8 @@ bool __evl_ringptr_dequeue(struct __evl_ringptr *ring=
-, size_t order,
->  =09=09=09=09entry_new =3D hcycle | (entry & 0x2);
->  =09=09=09}
->  =09=09} while (__evl_ring_cmp(ecycle, <, hcycle) &&
-> -=09=09=09!atomic_try_cmpxchg_weak(
-> -=09=09=09=09__evl_ringptr_array_entry(&ring->array[hidx]),
-> -=09=09=09=09&entry, entry_new));
-> +=09=09=09!__evl_ringptr_cmpxchg_entry(&ring->array[hidx],
-> +=09=09=09=09=09=09&entry, entry_new));
-> =20
->  =09=09tail =3D atomic_read(&ring->base.tail);
->  =09=09if (__evl_ring_cmp(tail, <=3D, head + 1)) {
-> --=20
-> 2.53.0
+>  	return __evl_ring_map(idx, order, n, EVL_RINGPTR_MINORDER);
+> @@ -206,9 +227,8 @@ bool __evl_ringptr_dequeue(struct __evl_ringptr *ring, size_t order,
+>  				entry_new = hcycle | (entry & 0x2);
+>  			}
+>  		} while (__evl_ring_cmp(ecycle, <, hcycle) &&
+> -			!atomic_try_cmpxchg_weak(
+> -				__evl_ringptr_array_entry(&ring->array[hidx]),
+> -				&entry, entry_new));
+> +			!__evl_ringptr_cmpxchg_entry(&ring->array[hidx],
+> +						&entry, entry_new));
+>  
+>  		tail = atomic_read(&ring->base.tail);
+>  		if (__evl_ring_cmp(tail, <=, head + 1)) {
+
+Nitpicking: I would rather provide a riscv-specific definition of
+__evl_ringptr_cmpxchg_entry in
+lib/arch/riscv/include/asm/evl/ring_ptr.h, and a generic fallback if not
+defined by the architecture.
+
+--
+Philippe.
