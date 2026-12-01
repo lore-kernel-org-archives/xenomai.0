@@ -1,17 +1,17 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.53
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.32
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796112471;
-	b=rIueOy+5AnTZ2vmPE1suPrxq2z0LcUMttHiWz6ira2fYYXrMCd+9WLMnt4sZawl+YV2v
-	 7N5/RgNSWZS6RHtvR5b8KEyLlCfQ/POCAaJ1tDrupxa3SEb9bNbkE33y54EKilV9CCX2m
-	 GqKm4vwcHuJ+KL1BW285HVvbp4Ii8nX1TCLSTqNWgmBqmivLVNQZgcuM1A6ULpbNYVuIo
-	 YhiYKRlAx3NE7R2TO4R1xipH0feOxZ2BI/q6pdr2EQfNaZe2xNeLeVeCVQuJ2h2p4TWMP
-	 m9wK9A2fH3Wi6vri4l++YzAfML7Kw1Y5DayU59U0w2jPPuUCVK0UU1O0ZvixBuuNluQ==
+	t=1796112610;
+	b=mnMTyBdiNtCRLhCn05r2As9LZlQ6swVQMPqWGR9LdbNfRhMgmNOzWS/zZCmZC0srQwWG
+	 13kJNr6tMX21xBJwgyaqK9ONV5sfLFZX6TQYfTvhCf71O9YOASPi46nHRXlErMbr4zNCe
+	 OGKmBPx1p69OqbmpaDR6HPoYh1X/kpCXLnwfkL1PfpJ2uKDw07m7j/w7HvFl71pRlXJHr
+	 6OGoUUGgB2hj5gZkdz2gq11tFT5QEDPmjWlwYR37bWLINz/dPJ3K2qZztegMs+nyP4g3f
+	 qMdPAHTzMogpxv57m9wEqOJS6QtmkeSl8PrPeEqy3nvVYsPy5XWWj8FDR9G7wdwDtDA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796112471;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796112610;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 User-Agent:From:To:Subject:Content-Language:Cc:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
 	 X-MS-Office365-Filtering-Correlation-Id:
 	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
 	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
@@ -25,65 +25,63 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Clynl8bqv0vVsEXZ6QRIswferkjQFQLvYtnSLU4Bkcs=;
-	b=l3uYowzL5od8tvcbVnwvMtRfxuTh0KVpqaqxLZzV/c1wsXH8MfykKNyMfvdmReYytfIj
-	 CWCxJjmKm0oEerBim1xinu5MbtfnChYZEJfLx00nA3g+1tX5ey0jJVbXDR+BPEe64thay
-	 XZxPb9hQP1xtKfKQZ3la3LqSQuZe6y25UjjIewxPt0vgnhj1Ph4K83c1XPavY7f4rRNfu
-	 9VltbSOKpFEp0wc/OUTw8ahskqAPg+QlO2dhgJLJn2cFg1/okgJ3o/XF/S/2QI5gKvrNu
-	 r9xUpp5RXus1RdKRhN6PlqWqpr8ia/Efe78lLyE6MFdra6fAyZ5g9hN/YDvfNq64D3Q==
+	bh=QCjE4XKrvWBFSxqqxuuBWVjfeaAZtcYlx1VV1brnyU4=;
+	b=mZ11Z/UgnEjPzaXEAuG9kI0E6MQf652xkBxDjdyRpftN870D3bLXA8sZUUZGhfl69qei
+	 cZX0tQmKOHE/Zca9i8dlXKTlSTQBg5vtyNdaJ1z3g9HkKFhNQ6TIkKuiIzvxBLtO9D8gy
+	 ARaq1GSwsOwTxInnwtBBEz81Q2G8ocueDEBQNC1vnPVtwFoSVQYQwgUrgyYzyVw6H8u3H
+	 DxqlGBB2RCbdcMrJ/PgmD7XO8mvIbbhSd5RLiBGTd9bI/gWhUyuBacSA6JiBvEDbyNee1
+	 EjXJZgdUCwmbP/49mM7NPgahx40zvoSqg2bFCqNk2poxoYYzBEp+ooyro6sDcIfXyVg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=siemens.com;
 	spf=pass smtp.mailfrom=siemens.com;
-	dkim=pass header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=Mk2Xnwl+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.53
-Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013053.outbound.protection.outlook.com [40.107.162.53])
+	dkim=pass header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=leEuCV7A;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.32
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010032.outbound.protection.outlook.com [52.101.84.32])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 957FB606A336
-	for <xenomai@lists.linux.dev>; Tue,  1 Dec 2026 08:07:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 957FB606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E770B606A320
+	for <xenomai@lists.linux.dev>; Tue,  1 Dec 2026 08:10:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E770B606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=siemens.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=Mk2Xnwl+
+	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=leEuCV7A
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=TccxGHbO7IcNcX8Rec2cNestauFrozCDHsFn1B7taW13cxFTu2+yxAMRup1FemCfQVghYHnhglxoBu1J62kWBAWX/tLKxxHVI/VgQmMeKtUmITvp6r4ipDr8keNfnawInELvKZAlWNncoPWtU8L2sMLAfp0fPDWUZCIjxkQgilRrOWQt3aIIvzKli02sgljt4hTvXK+1Gn89Sywk0kyNHc3D3WxS1EZ8B/W2iaJMlnbTRs8sXgIQPQ3LzwLIHMP+55aTQtmXRUEVcFdiMcB4T0PDoZciwFzECelB45pyhjqhfX4FXJaUgkXTi2RUwWujaZv7IS3rHMkw4Z3/C1qbHA==
+ b=brAtC+Cwa50N9DzcgMIVk1wEzDi30QCfaOr/5U+HuamIPLXQ0is4iX8x3B0Bn5NEbQjIKPGTh8i3g0o+m6bF/eqjnR2/C4l0R1hbs7t7LUuK0S7n61AJ8sBNjhqcfmdXm3iaezYKmzo3yp9+sd2/6EUw1t6ijQq4EPOYRRoVTtNABs60bKl5kv5NXWfsuL5NFlEKTeFSUjGxGr9XRtDghfgINtssJZCojBUJZ9KGW++iPBBvD40bAxLVOPdAtVQ641MlkC2cJ6h5l7OkgCqm2XVZ46E4GBPR887Xjn38Eo5OVYNJ6v7wbvln8Q6m0IJFZd5vQt1Eq9DEoZYLxRlXlw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Clynl8bqv0vVsEXZ6QRIswferkjQFQLvYtnSLU4Bkcs=;
- b=ysWVsy47eB4RJqdy3syFWFRYtw/xeszxPDue/nQYE0Nzecg6E1TDnfGyQ+3IpENC3F5zdgDRMWT/4mX6inr7RgKlQCAUo4osn5fQkqRQaHalje0WLkPGwZ15d/BmvWGjAh3m/aCKhbkl1SPgXgpD4zKe7qpRComDUd8amkd9377HY1u+iW4hiYgcxeaj2kTDyFWJAcapmqUOt0sZCr5xRyQDkGK2avTX48KF36jcETEFWZ7ZaC+0nRZdyiJnPA0rVbbuRMk3Md1G64JsGDZ1YkqR4Bz6Mk0C6cXRGSwkg2rTWzg5rPDM3qSar+bFtbiXKnMISnDQfNusgUxSAkWKEg==
+ bh=QCjE4XKrvWBFSxqqxuuBWVjfeaAZtcYlx1VV1brnyU4=;
+ b=IBmVEwgZsyDIiy5HMdWFqd/o8o7jyJMGNEDYg9o9EtgRzl4uX4/+aWxufI4acFVEie/okqANYaaVN7HqO1BP0V3+cDW30nHOc5EQ46a2+4FqT03XDvGR61tZ/KjaEd+NePcPznw60et4scqIGlQobNk1e/8SjVOLt5bfxeiwa1nb7VHVwRgUk3GnsCBVphOmJOP/KMI5xpIQVDfFOwqqo8LcHMGWcd2/BBXIuJbeJl93hwT6KbH4MbpPOJQtx63KEe6ndb0h9nTnJYqbYEHkP2DXOYyrFB62ZStpUq4pHjIyw/SpaLS+Ss+vdXyeL8SG6CeBrdz2aAHJ7dsfNqB59Q==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=siemens.com; dmarc=pass action=none header.from=siemens.com;
  dkim=pass header.d=siemens.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=siemens.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Clynl8bqv0vVsEXZ6QRIswferkjQFQLvYtnSLU4Bkcs=;
- b=Mk2Xnwl+26KgoeLWpleUdTiL1U3DCQHxgJeyUBS9hFXK3ZZq18FTnf+rZJ6DuccZMlYnnhwdPV3rwSZW4iYucI3tUCX5UixFwp/2VB84IkmMXC8/HAvRkZxwHoxv6FP+KsRDxvaTETEvCRs0QVOVaWpqjvtHxDx6mPLEsio1dlV8/oj9mWb8y0juFA4N72tpquEG8jc0xCLolQGFFdZHNPPs/Hjl+yfybbjarW3zBUUtsBkQ3mWpbNVRx7/Ks7U2MsyBEicqtKcsx3o4blS0cFbGuZa8nOIojuYa6EyUdXf/kmRGYBTrhArVuZVHcBSy+nPuZF4nwoqWON7AnVDTGg==
+ bh=QCjE4XKrvWBFSxqqxuuBWVjfeaAZtcYlx1VV1brnyU4=;
+ b=leEuCV7ANZX+y1f93mNCehUTilyp2OJpc70aay4Jd1zEUNMfJYxUUHzvY+Xx0xxIPZ9sfT4D0UocEzU3eYPnsUpJrLtb5Lgq11fCX100j+vgZHasa1650V5qw1UqtEePghuUhsZQk/wbDTyOTJB1SWHa60q5Be8pwoGKB0bhkHTQ3S4clz0sd/dgWAel0lCxrD6YZdXH1ewfxmXCQESktAvHaDGnc7Lz01kwKJibJVAcrdtUi0SvKyS0vmOx6ZW/HMjO6aUjDWLgby3S5gETSICfw8V04ct65/u1yWquXp6qSPTpukkK+6UxXjLKkf0jFbBUa7/IlJzzIapv8rUolQ==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=siemens.com;
 Received: from AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:20b:785::10) by PAVPR10MB7404.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:102:2f8::7) with Microsoft SMTP Server (version=TLS1_2,
+ (2603:10a6:20b:785::10) by PAXPR10MB5160.EURPRD10.PROD.OUTLOOK.COM
+ (2603:10a6:102:288::9) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.9; Tue, 1 Dec 2026
- 08:07:37 +0000
+ 08:09:53 +0000
 Received: from AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
  ([fe80::fbce:789a:27cf:d1e]) by AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
  ([fe80::fbce:789a:27cf:d1e%5]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
- 08:07:37 +0000
-Message-ID: <6017b069-9519-47ca-887f-602b7ccc612b@siemens.com>
-Date: Tue, 1 Dec 2026 09:07:36 +0100
+ 08:09:53 +0000
+Message-ID: <a4d72697-2731-4ac7-94c2-7f8538218fbb@siemens.com>
+Date: Tue, 1 Dec 2026 09:09:52 +0100
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] arm64: dovetail: Allow for fixed-up undef user traps
-To: Florian Bezdeka <florian.bezdeka@siemens.com>,
- Philippe Gerum <rpm@xenomai.org>, Xenomai <xenomai@lists.linux.dev>
-Cc: "Kowalsky, Clara" <clara.kowalsky@siemens.com>
-References: <5e9c444b-2c99-478f-9340-a7a19369168d@siemens.com>
- <7a8b3975d327d77b63c59669d1a1c2e9040ca7bf.camel@siemens.com>
 From: Jan Kiszka <jan.kiszka@siemens.com>
+To: Xenomai <xenomai@lists.linux.dev>
+Subject: [PATCH v2] smokey: y2038: Fix up error codes
 Content-Language: en-US
+Cc: Guangfeng Wang <guang_feng_wang@163.com>,
+ Florian Bezdeka <florian.bezdeka@siemens.com>
 Autocrypt: addr=jan.kiszka@siemens.com; keydata=
  xsFNBGZY+hkBEACkdtFD81AUVtTVX+UEiUFs7ZQPQsdFpzVmr6R3D059f+lzr4Mlg6KKAcNZ
  uNUqthIkgLGWzKugodvkcCK8Wbyw+1vxcl4Lw56WezLsOTfu7oi7Z0vp1XkrLcM0tofTbClW
@@ -127,11 +125,10 @@ Autocrypt: addr=jan.kiszka@siemens.com; keydata=
  qH4kDzsqKX8zzTzfAWFxrkXA/kFpR3JsMzNmvextkN2kOLCCHkym0zz5Y3vxaYtbXG2wTrqJ
  8WpkWIE8STUhQa9AkezgucXN7r6uSrzW8IQXxBInZwFIyBgM0f/fzyNqzThFT15QMrYUqhhW
  ZffO4PeNJOUYfXdH13A6rbU0y6xE7Okuoa01EqNi9yqyLA8gPgg/DhOpGtK8KokCsdYsTbk=
-In-Reply-To: <7a8b3975d327d77b63c59669d1a1c2e9040ca7bf.camel@siemens.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR4P281CA0114.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:bb::15) To AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
+X-ClientProxiedBy: FR4P281CA0116.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:bb::16) To AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
  (2603:10a6:20b:785::10)
 X-Mailing-List: xenomai@lists.linux.dev
 List-Id: <xenomai.lists.linux.dev>
@@ -143,129 +140,116 @@ List-Owner: <mailto:xenomai+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AMCPR10MB992291:EE_|PAVPR10MB7404:EE_
-X-MS-Office365-Filtering-Correlation-Id: a16cf502-29fc-487b-3959-08df4f822980
+X-MS-TrafficTypeDiagnostic: AMCPR10MB992291:EE_|PAXPR10MB5160:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4d252f82-110b-417e-3608-08df4f827a87
 X-MS-Exchange-AtpMessageProperties: SA
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|366016|1800799024|23010399003|55112099003|10067099003|56012099006|261102123227099003|11063799006|261028144727099003|261009223027099003|261021123027099003|261021121427099003|261026121527099003|261022105027099003|261026140227099003|18002099003|22082099003|4143699003|6133799003;
+	BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|55112099003|56012099006|261028144727099003|10067099003|261021121427099003|261022105027099003|261021123027099003|261026140227099003|261102123227099003|261009223027099003|18002099003|11063799006;
 X-Microsoft-Antispam-Message-Info:
-	IP656uvkTTr9Y+uN4uGGpze3PJqUj+6rQd9bHdjyIMFGob3G0Yzgjh53SCyDSHsH6oGItGxGbliQFCatqW6QGgtYyBdp79o+ODAbUlVCb9ufJJr5sFl6HeJL+wWPZO3pZLvjK4JwnRzNja9di6whtzYE5BJTwOqXg3xLtEe07tyLpssALjzRMbC5pk6/+I6sMFMxW8NIASBrdYP7mBFBdd5gy1pLAFfVTtx2utT6x+vVLINFmyIoCX8fRe+wP/qdLrDbOtURjo7hvGAHqNPKvHXcA00gJgAKW+4u5R/fB/Z6T8hzz7+mvIUDyIrSHbRmCv3C81dP3M3G13+ZnGuMu8e3XzOXZzCAiGNOAvkSWunvyhVoNZeLDQo4WGyytq3e4LjKQllNx8uBXJpTMpw3S/PoKGQD5MqGGryeyUZNO5a59bJoMplK03GKL/47BXKEVv9dWxVRK6TXDTfMIkYTi3mly6wee7SDQPQhmEWiZiGaQZhtKwvTW85mI0ALsBWpkbAawYLX3wps92dnZXcK9TO7AnEzcIfJiKxvO078sdpH73wp84S3PtSw2qQXe3Kk+nTIxZiD+YabTfW0HFyZB0ppnpGSMA8L7eVKZfwSY7p7WOUKLf9HaNa2Yodmyxq8lOMw+rGof+dubJb05AcjVuJFDQw/UxtXsIcu4E92E80=
+	IxjF2h+mg7mmMNRnIBtmEEo7KJT2qLJ30yUK04G1TQQgyfeYeTAWOQZt86ssLY9Rv8vLvUsWvtqvjPPP4hqY4pMraaAo3CZ1OlNfJMCJoi82U9dC9xT8+ybPJvryaoLyGyFDPdY9qj/H4ycD2ZrrrPknSJ4Nm1+sK2M+/WPIwUEoxsAxAvJsGOQO8quAUlKZ7V/MtkLi2sOWgoiiEMSBhRgZVYYtiE72NCgHuFkIBJW0fCZYYfAcyQFPA6ZzHsjCem7SsqDN5ju3rv2N7blaxcStFXhJHVwCu9zOLjJyvPEJIOarSxUFZZIKHHvWsVhmq7n5QI9CotMsZcGk42EyHB6DrLRAI0aquvxFfNMJ968hryXg23HYnz3SXlli5jdbw68joYQLrmfGRvekkwaqy0v0rl9tezldX+VTPEzGw21vn5z1Y7zk9IuXh1ZMp3VTrQw9o6V/16tjTTw27MYsiL67z9M+F8j0RQuEK/6k3+IH2vr9jETn3eic8WN6glMYwcPldtzWQe8Q4c/adMJCPEoep3VAsk5sXhvPiJZ4eze3WjsY8rs5h2eIO28jEADywXBYpoiviWsyFKWOsCsf53Pq6qstO2HA6zA+1bzDxPTaDER9DZbJeEVBgrKUBjuddxS8M0RM1Q0swvgrhHWtfh3Y0aOoDzqLn7eS37TJbLg=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(1800799024)(23010399003)(55112099003)(10067099003)(56012099006)(261102123227099003)(11063799006)(261028144727099003)(261009223027099003)(261021123027099003)(261021121427099003)(261026121527099003)(261022105027099003)(261026140227099003)(18002099003)(22082099003)(4143699003)(6133799003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(55112099003)(56012099006)(261028144727099003)(10067099003)(261021121427099003)(261022105027099003)(261021123027099003)(261026140227099003)(261102123227099003)(261009223027099003)(18002099003)(11063799006);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?cDh3U1dtRDlUd28zMXAyRllZRnpacStjQzZHYmZNTWNiV2YwZG8zM0Fhd1VJ?=
- =?utf-8?B?R3NzTmJoanFoKzRUaWt5RnRYOUlOMUt2bXlzdThISUlaQTZlUkIyRlIyV3Jh?=
- =?utf-8?B?K1NxTEorcktTWjFMTkJRbjM4NUYyZW5wdjlvb2ZPQ2I0WjlFNDJYM3ZKUTdk?=
- =?utf-8?B?bDVQOVRjdG5lb1pKNGdBVmk3cllKeUFGckNXWW9ET0F1VnVqWDJXZFIyUjZT?=
- =?utf-8?B?YW9DVHFvYUk2WG96ckVNVzNUTEdWM1dEdlY5VHhzb2hJMnJBSkVNZXlIRm9T?=
- =?utf-8?B?SDJ0eGZUS3k2ZFE0WldScGh2aHdMUDVQQ1FHOXA0ZitTT2F4RHcvVFVxL2NB?=
- =?utf-8?B?NjI4ckJ2L0EwaDhMMHB1aHpaRkxCY2RMTXJvUzdaSXRVcE80RVYrbjJsV1Vn?=
- =?utf-8?B?WHdKcjVlcDNyRUdlWERJNVRaNWtyRWVBS3FuSDVmOTVCMSswT1hnd25qL3Rw?=
- =?utf-8?B?SWpHT25VSzNwN0k0eElVUUxrV2I2R0kvNHlvTk1DRy9QYi9hU3FKVEtsTkxB?=
- =?utf-8?B?SUJNVllCK3Z3YmZrSm5Ld2VYWkR3cGIwczVTK0hMRzRrT0lCbXo0RlB6d3l2?=
- =?utf-8?B?Wk55VEc1d015cXpESlZ1OGxibW1zWkcrOHV5OVNGMnVDeVRXUzdNY0l5a2FJ?=
- =?utf-8?B?N2lHVkNaTFJhclMwWU8yd3kyM01JKzVpL05tVm9mV1NKeXB0L2NuU0RVdDE4?=
- =?utf-8?B?NnFBRWhjTTU3bWtOeThRbGJ2TFh5bytTYWczRDkxN0ZkQ0k4SUhYZTlzaFVm?=
- =?utf-8?B?RHFXS2RKQTFNSm5PZG1ieHVZNUJvRnVmOExPR01NYzFmT0hzN1ZXWi9MS1B3?=
- =?utf-8?B?WCt4UHFBVHRBejY2TXo2QXJyb1RyeC9CVU1UNVpxWnhOQUlISExQWHAyRDJw?=
- =?utf-8?B?SzFUc20xb1p4RHdPdTRhUENvc0h3TmY0bHhmNXJPOGtKbmZJZE5oTGg5S1pv?=
- =?utf-8?B?aStSUW5Na0NNeGhrc3BHZW9qcTdZc1MwdlpEcnlGRC9zTVltSGxDMHVWeXVJ?=
- =?utf-8?B?R2F2LzkzZUlDWTZXR09yNDZzZjlJcndQWmJYWllYMnM4ZjRIT1pqRkhKUys0?=
- =?utf-8?B?dC82S09tOWVlRmlZL0pzVVY2ajkwekhCY3VNUng3eHFpRUNwTG41N3RuZk9p?=
- =?utf-8?B?ZytJczVVaFRKOXVZR21PM1FnZWQ2c3RNejdoMGpxWG42dVhrRjVuV3dHOElK?=
- =?utf-8?B?d2tBS3pNTjF6eVhrUG1aZlExbjU0L2lwaEVxbTMwQUthSWlrc0E5S2lLeUVI?=
- =?utf-8?B?ek9DeXE3TlpqQzR4dEJaYXVINy9ubTM0b2FoVzVEd1NmWlM3S285T1JmZktK?=
- =?utf-8?B?ZjdHUitIVEd4L2pGRkgyZmRuTVMxSzEzSVFUOVNxcVppRHJMZ1g3NXBYMGE5?=
- =?utf-8?B?NmVUaWxESEF5NzlWNXhLS3R6bzRVcGM2T05lOTlNY1lFaWZlMGc3L2QxZFRC?=
- =?utf-8?B?UUlWZlBMRW9hSjVEYXdEVlZhNHpPcGpkUi8zVTZLazYzc0d4Y0J6OFVSWlAw?=
- =?utf-8?B?WUVERXlzMFp5Z0QwTkIza1hMcXJlR3ZaR2RUNEZwWDA3bEppclRUdDBzL3By?=
- =?utf-8?B?R2NhNitpQWdEMExrRzRhMDhwaGdpS3N2ZEorZlJBeTJyUXp5UFQrZWpQcGVm?=
- =?utf-8?B?dmkwTWZ4T1c1STNqem16NUFoS0ZyUFhPS0xuOE9MYmhaTzFBUms2VnVIVjJp?=
- =?utf-8?B?b2M5N2h3NXo3SVAxc1lVUzlGbnhaRFVRQ0hNOEhDbDZmeWxJNkR6YUlvKy83?=
- =?utf-8?B?OU5HbUFhR0dlejIwbkZZNXNSVWpBWXdqTUM1SzcwREtsYlFjRmFwVEQ3b0FM?=
- =?utf-8?B?RXhTekFJM3RaM2lManJRK3g0TWN5YVVKUUlBdXUyczhkQkZiOFZiNGlPeWVX?=
- =?utf-8?B?Z3h0SG0zWW9vT09iK2J6dkNqZFVwZXA2Qnc3MFhTUGpVclYvbmtYV3lQcEVF?=
- =?utf-8?B?emhIbHFWc1IyUWtzU242d0J4SnNlK0FnUVBwQ0paVVo1NDUyamQvQ1FvQXla?=
- =?utf-8?B?Qjl0Q05PV1JVQTk0MURPQ1RyV3VmeW9hbSt1WXVER21hRS82QmZrU29lWWc1?=
- =?utf-8?B?Y3VtZk8zYllqOTk5dWIyNHZWUS9vanhuZHdDcmVpOEtUVHIvOS8rcDJiZ3pn?=
- =?utf-8?B?UEliOHgzWVpGUFFDbWdIZi9sSGJMemVBQ3pWVEV0VmxKRUhtTXdRLzgwY09I?=
- =?utf-8?B?VjJhYSt3eGpPODFoZTVJbG1iL0ZJUDlTTnZFMEpQeXNLT3VKOWx2dVFkZFFM?=
- =?utf-8?B?eXRCZzV1Q1ozL2xLUmtqakljVEVBenhqNzVvbVh2L2lnbXVrNThYbkN5a3pE?=
- =?utf-8?B?cDBwdm1lSFF4TU1ZUjBiMmhlVHAvS3gxdzQyQjJkazE1UG12WTBiZz09?=
+	=?utf-8?B?LzlpVGpodWtCTU5BMVUrODcwVU9PVEEyMm90MUhrT1dnUWVOUHFDQWxRdWE0?=
+ =?utf-8?B?cmdMeWtHZEE2aENCSktvSEc2TjBnOHlBVmVYaUFzcGY1R29HdVpmcTArZGNG?=
+ =?utf-8?B?eFAya3dtdStQbE9MSGVuU0Z6eWxkZWtRaEpkdTByNUNhcWwzS21EYnR0UnJR?=
+ =?utf-8?B?U0g0OEhUQ2NJTnkrL1QrM24yeWVsREJkUW1EYmhVc1M0UjBiMEh2akxIZVU4?=
+ =?utf-8?B?L1BHSkVUUmpLOHZ0RGRHT2U3SE1tWnkyNTdJUWkwM1UveWxqUlVBMDN2T0xr?=
+ =?utf-8?B?SGZhR2NiclgvTjNmQWFFcHJRSTlNb0p3Y0xVV0VvNjhtL1dQK3dhUm9FRVVF?=
+ =?utf-8?B?Umcvd0NaSGg4dWQzOHZidHJYN0N3N1VSQnRHUXBkaklXcHh2WTN3S0pFSHJ6?=
+ =?utf-8?B?MFlrMGhaMTRHaXBiK0s5L2VDV3U5NUZlcDJtQ2Naa2tveEcyOHdiQWlqNm1M?=
+ =?utf-8?B?U3FNRTRENWhISW1hSkU0Rm11TUJUT2J1U0wyLytiVGlmbUtKQkFBb2NJd1Rk?=
+ =?utf-8?B?c2VjOVZHT3NyeStBUTlGWXR6SWtkeEV4QkZLTnZkOENjUnQ5YjYxcXZVNDIw?=
+ =?utf-8?B?Rjd3cTZEM3dON2RCblFzbnh5T3RLdHFjYUhvSkhpMkZuUnBJaHVzbWIyc1dz?=
+ =?utf-8?B?bVBYSkZDaUJncDc0OU94ZGpoREFocXBhcWNRK21OZmRHemFpZ1ZjeDJEb2Jt?=
+ =?utf-8?B?STg0R1hPcncyNVJkRTJKQkVFS1R4WHNPY1c4OVMvY3hGYUloUnZTYmhXS1VZ?=
+ =?utf-8?B?UCtZNEhmalYrUW4wWXFIUFVFWk4xQ3NGd2pwWkg5NjJ2QUJjWTV4bXY3c05t?=
+ =?utf-8?B?emtqQUNwZURoVGFXY041U2RuSG5TQU1TODVCWEpEN0lwOEFOTVFwMlRnbVdZ?=
+ =?utf-8?B?cXU5eTczTGZFaVQ5dDFiUzhMeWFWVGVZTGFzVVcwdmtxMHJWaFlZeXNhMmI1?=
+ =?utf-8?B?bEpLNE1XejE0aWNOYytSSVVTeFJVS25LYVVwR0U0WXlkdWZDUDJoWlNYQnIz?=
+ =?utf-8?B?Zjg2ejc3cGtjRkZCc0hCMzEwOU9NcmlwRlQzTWUzSHh2eGE0N29xMlNoZEw3?=
+ =?utf-8?B?SmQ5MHNubjl6Q1lHSDhSU3lBZUl1a3ZBNDVVdlBvaE82MjUvU09pcGkzQVVU?=
+ =?utf-8?B?VkRmVDcrVEc3Vi80OXVGd0ZOYWo0TUR1RitOSlpYSWNQdVlFVWpnK1Z6UGli?=
+ =?utf-8?B?UG80Rkw5eDA4ZTVwUE53ZWMyeko4U0JpNUtYYWllNFI5bm5MZ01FZU52aFVR?=
+ =?utf-8?B?eTRlSy9SZU9SWmZnNlNzYTJuc0gwWHZZKytQQ1pyY2d2cTdsdjBzWVdZVWZN?=
+ =?utf-8?B?TjBra29GUi80cGtnSFJIem8xV1N5RGJqU0NDbWZEVGt6U1p6RGVFcGd3ZzZm?=
+ =?utf-8?B?alpyUHl5YnQrbkdDc0VYSGxYY2RaMk13U0ZtL1Y3S2JNb3lmcnpFSitDblQ3?=
+ =?utf-8?B?T2Z0V0hiNTVwZkNWYVV2NkpKd3lod1ZjV2dVaUt5cHRQRFFoS0l4NUNQbXoz?=
+ =?utf-8?B?aWJwQnJWZmpIQWlsRTRZNTZoVFVRQmVKMFNBKzhPQ3NDVklQRTcwT0dQNTEx?=
+ =?utf-8?B?Z0hoTC9qVkNwNk50dW4yUW9xWUxvb0k0d3IxRE0zY09GRGFzK1lsZWtMVGs4?=
+ =?utf-8?B?NkdTbGNTRWQ1dC9pU1NyZVFQaUNlZFk3bXV2a3hGWkovbmFyTFVqZ0trcFgv?=
+ =?utf-8?B?UDdrOCtSSGVSRkJOb1Nad0hHTGRJTkxxWjhsNDVNenc3aFQveVZhY1YzMysx?=
+ =?utf-8?B?eGxCTTY4RlFzYTExQVVPeTFrZENEUE9PMTB4aWE2ZG5TWFFLWHdKWThCbGx4?=
+ =?utf-8?B?V3F0V2cxaVFiZTBqN0Nldlk0SHJkZWdiTWZ5eElyTUpDcGtmQzZTMVl4Z1JO?=
+ =?utf-8?B?dmdEMnNhT2VtNG1SMmhmYWd2alhKb2hzR1lOOTFzUVp2Tm8vTTFCWStteGNT?=
+ =?utf-8?B?dG5VU3NqZkRFdmRQdVFuWWFOdGRjdmhKd0hHQzFKaVZ5ZUFqcGVjRDJub0dQ?=
+ =?utf-8?B?L1JYbW5yNzRLTVFnVnVFRXdycHFsUFA0Lzg3WjZmVWY0RmZ0YURYN0FRcWVn?=
+ =?utf-8?B?SGU3eTlPUzVmQXBIMTRlWmRpWmhjcnowUThtMzVEWkJkMVFVMUtFRk10ajBV?=
+ =?utf-8?B?bFhuMnlyd0Z3TlRuS1ZHSlNJakJrMmNQQkgvMk8vOFVXaGpKMVFDWk9LbTlk?=
+ =?utf-8?B?VFNhaU1UVS9ERnF4d2NhdTNUYTZab1B0L2xOWGszbHU4Rkk4SmNUV3VNUEFU?=
+ =?utf-8?B?dHNKZDRWeG9CdFRiUkE2WEJzOFBzN3VLNjE4bWVxbzR6VDNGOFJxWWt6aVQ4?=
+ =?utf-8?B?S0trN0dmTTJXNTVqV3A2NW4wUG9BRTV1ZFB5MHZ0eUpPK3BXS1ROUT09?=
 X-OriginatorOrg: siemens.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a16cf502-29fc-487b-3959-08df4f822980
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4d252f82-110b-417e-3608-08df4f827a87
 X-MS-Exchange-CrossTenant-AuthSource: AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 08:07:37.1431
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 08:09:53.0605
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 38ae3bcd-9579-4fd4-adda-b42e1495d55a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: VSfD8wGEB5Vr19j754oE2qXlzAgDEemW3TfgZ3CljQqFTn7Kcu+vTsF3K8Y+897WxJEKeyyCVl7ynmUbH8VK/w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAVPR10MB7404
+X-MS-Exchange-CrossTenant-UserPrincipalName: gxYjcUDLB0a+B2fb+EG5hOe+U1Ye8or5TG4w7l4anSMlPVk8A2vFf5+WhlftIVAxhMr6RH7qpj0q6AHKXzcNqA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXPR10MB5160
 
-On 01.12.26 00:10, Florian Bezdeka wrote:
-> On Mon, 2026-11-30 at 16:22 +0100, Jan Kiszka wrote:
->> From: Jan Kiszka <jan.kiszka@siemens.com>
->>
->> a26701e265e51 added an early return from the arm64 do_undefinstr while
->> the actual interception happened only later in the function. The LLM
->> suspects that this hunk was actually meant for 32-bit ARM, but there is
->> no prove. ca33f993e tried to complete/correct the arm64 trap handling,
->> but missed this wrong pattern:
->>
->> mark_trap_entry assumes that there is no fix-up possible and actually
->> BUGs if it is attempted. That makes running_oob is pointless. To permit
->> a fixup, we have to use mark_cond_trap_entry, and we must return
->> immediately, skipping the mark_trap_exit call.
->>
->> Signed-off-by: Jan Kiszka <jan.kiszka@siemens.com>
->> ---
->>
->> The LLM noted that 5.10 and 5.15 are inconsistent here and said that 
->> 5.10 was bad but the actual issue was mark_trap -> mark_cond_trap.
->>
->>  arch/arm64/kernel/traps.c | 10 ++--------
->>  1 file changed, 2 insertions(+), 8 deletions(-)
->>
->> diff --git a/arch/arm64/kernel/traps.c b/arch/arm64/kernel/traps.c
->> index c4b29129022fa..306907ece8e33 100644
->> --- a/arch/arm64/kernel/traps.c
->> +++ b/arch/arm64/kernel/traps.c
->> @@ -457,14 +457,8 @@ void do_el0_undef(struct pt_regs *regs, unsigned long esr)
->>  {
->>  	u32 insn;
->>  
->> -	mark_trap_entry(ARM64_TRAP_UNDI, regs);
->> -
->> -	/*
->> -	 * If the companion core did not switched us to in-band
->> -	 * context, we may assume that it has handled the trap.
->> -	 */
->> -	if (running_oob())
->> -		goto out_exit;
->> +	if (!mark_cond_trap_entry(ARM64_TRAP_UNDI, regs))
->> +		return;
-> 
-> Ha, just learned that the co-kernel is able to handle ARM64_TRAP_UNDI
-> from the oob stage completely. That's the difference to the other traps.
-> 
-> As we are entering over EL0, we don't have to check for user_regs().
-> 
-> But what about EL1? Seems we have a co-kernel notification on arm
-> (__und_svc) but I couldn't find the notification on arm64.
-> 
+From: Jan Kiszka <jan.kiszka@siemens.com>
 
-Internally and at Richard's customer, we are using OOB trap handling on
-x86 at least. But ARM and ARM64 are not fully enabled upstream, or at
-least fully tested. I'm pretty sure we will find more corner cases if we
-dig deeper or let the AI do this.
+clock_gettime is returning the error in errno, and pthread_mutex_unlock
+is using positive error codes. The caller expects -errno.
 
-Jan
+Fixes: 037495e487b5 ("y2038: testsuite/smokey/y2038: Adding test cases for mutex_timedlock64()")
+Signed-off-by: Jan Kiszka <jan.kiszka@siemens.com>
+---
 
+Changes in v2:
+ - fix typo in subject
+ - add fixes
+
+ testsuite/smokey/y2038/syscall-tests.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/testsuite/smokey/y2038/syscall-tests.c b/testsuite/smokey/y2038/syscall-tests.c
+index 49903cb3ad..35887aaa42 100644
+--- a/testsuite/smokey/y2038/syscall-tests.c
++++ b/testsuite/smokey/y2038/syscall-tests.c
+@@ -429,7 +429,7 @@ static void *timedlock64_thread(void *arg)
+ 	int ret;
+ 
+ 	if (ctx->timedwait_timecheck) {
+-		if (!__T(ret, clock_gettime(CLOCK_REALTIME, &ts_nat)))
++		if (!__Terrno(ret, clock_gettime(CLOCK_REALTIME, &ts_nat)))
+ 			return (void *)(long)ret;
+ 
+ 		t1.tv_sec = ts_nat.tv_sec;
+@@ -443,7 +443,7 @@ static void *timedlock64_thread(void *arg)
+ 		return (void *)(long)ret;
+ 
+ 	if (ctx->timedwait_timecheck) {
+-		if (!__T(ret, clock_gettime(CLOCK_REALTIME, &ts_nat)))
++		if (!__Terrno(ret, clock_gettime(CLOCK_REALTIME, &ts_nat)))
+ 			return (void *)(long)ret;
+ 
+ 		t2.tv_sec = ts_nat.tv_sec;
+@@ -457,7 +457,7 @@ static void *timedlock64_thread(void *arg)
+ 				       t2.tv_nsec);
+ 	}
+ 
+-	return (void *)(long)pthread_mutex_unlock(ctx->mutex);
++	return (void *)(long)-pthread_mutex_unlock(ctx->mutex);
+ }
+ 
+ static int test_sc_cobalt_mutex_timedlock64(void)
 -- 
-Siemens AG, Foundational Technologies
-Linux Expert Center
+2.47.3
