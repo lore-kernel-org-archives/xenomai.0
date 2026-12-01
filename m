@@ -1,54 +1,135 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796134344;
-	b=B/HLGEU56mJpbrNg5Lgz4UoKu4sroLx1zeQxgPSUC0UjnosHup+alpA7LWq6gAw09Inv
-	 Vktn/qbw4MIBOjIAMtTKs3n3pIlMVwXK72qAH3w/6XeS3tKzqEuP06Ji9wy4KFT60Ppm4
-	 ZMzomdYNWpjvwpKcULTleqjvQKc+thqhDqcxFMWxNAgyZ87aTfOoPAy3jkq6thA7PGts6
-	 GEeJDYG+eg/Sbx0TCSafD8HK8dMTPSxm3TjXIoj2AH+Abm+uJuINk7AMV7BDQg0mHM14H
-	 QXgOFVvE+Ll64GKzGoJnlIy3UtJSKa8BzHsdp6XWir9WAT2BVfITMtQO0aW7y9riVbQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796134344;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=ThqbXGBq0lpLXJ4TaSikRbc3HI+Ds/u7jh3Kaugdylo=;
-	b=IKJU/bBqSSramnnmrZSd/XkLPJW201/C/v76Un1Bo0bzFo15FCQOfPrVYKNo6vJsMY9K
-	 hNb5UCpAP25dzBNulgOXRc5jIgKzcgawbVGxtem8NiP8c1OR3eu2pPGZI9BXr7I4kQ8Jf
-	 RZ9erZ9dtC2Y3mhYAef1S8CZ97JnQxZUaOLFgjimiVR+gpjQCsArR8HHGUHsWnfAFTFyU
-	 9Ubk3YuDllvEtC4JJuCQAeLjDPYjKdsKsv+2Pf5msfM1altQBWgqB1g/koulCByKR1zkb
-	 mtR6FlLSeijj4AUpZ1PL/WnEx5BsDwBltu61OLEuZWio2HzsOAAU6F4PXHtFZJqtojw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=exxYNcDj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796138981;
+	b=g6NrSfZaWcx29D8X4XNyMaVVkiEqn3GuorgmCeDMZ0bmfVX7LBpro3TSAb/VEcEt4TaV
+	 WxT5SUXlycrrb4im8N1QAmp7Zp36ljzM/Kb2igbnFZW+p27LoaHO6II3MIIwRwhmfU4nJ
+	 ECHdhDcEq74PTTBXHMmonedvC3ko6BFDXYRFEs4F1AiP+MogJUSgJmv8rrfSXY60kYv+A
+	 KKxG5kLphTt5sS4OAEJ/EZKZZkDt+IBzsM27kfMNbuZBgVsrPSlp3001lyPSqmEGQHL1d
+	 3F4rGBQXsYjJnnPWoA1pMkfv0m9qmyxK62OxGUBqQ/Tdf2Y3rmyRal7ICUkvxEVxJHw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796138981;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:
+	 MIME-Version:X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:
+	 client-request-id:request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=gcombUFUbH/G+xCh47jXT8S6xFAEJn1WtuSJmOnQjcA=;
+	b=eA+Wt0UHOlbMe3ulVs5koAPVLL8DabN/lrZDU2MnU3SAipTq9hIKsNKK3aYuhkh2vykL
+	 BIfwCXaSYOeK3MmcHe8bqrwLR9EImMciwk1yAJZ634WCRmZolf7NrGBwqK0gT6QvNKea4
+	 Ktij24gOtB6zj4oBOzbeiC3lPVXeKFtgIpf8czmegvqHXlHvA11ooLsTK7tDkwu7IVQ09
+	 jF38n4J0Mywi9L42XYYeJRW62iujto+w0gc7LdHc92pyvGlqBlLNRdDYPoISBat5dkZmY
+	 26Ndff2Y+cEENvE1vC4V8z+O/qowdIm53C39/LF80X1YiZkI4CJ5v20hv0tFdqTkBmA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=siemens.com;
+	spf=pass smtp.mailfrom=siemens.com;
+	dkim=pass header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=OVJzW2KE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.46
+Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011046.outbound.protection.outlook.com [52.101.65.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D71D9606A333
-	for <xenomai@lists.linux.dev>; Tue,  1 Dec 2026 14:12:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E422D606A31A
+	for <xenomai@lists.linux.dev>; Tue,  1 Dec 2026 15:29:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E422D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=siemens.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=exxYNcDj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 927CF1F00893;
-	Tue,  1 Dec 2026 14:12:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796134344;
-	bh=ThqbXGBq0lpLXJ4TaSikRbc3HI+Ds/u7jh3Kaugdylo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=exxYNcDjwKNEZLBVL90uCX/ti95zC0WAVf7S9vNRpzzB5Xmr0jBfeMAlihe7sDAF2
-	 nLLRtAlNMES9hrCcLtBzjgDtIqe3a0NOdJjpdHu3Wek1CYYVwhaoH5OvfOy4c58CnI
-	 MQ6Co/NuUXGpX71SdxxM9khq+T3LM2mvs+yNSiNQRcjfscmWGZdFXOx17IGe2GlfTw
-	 3FxF3qa8USwwugRvzBtWIwrPVyn6eqBVGTaYq/J2AOGdhpNWb+K/z4pSbaQaEScVvc
-	 m1pp79uPul4O1U6lwciaXjWoRSiBw0AozVDufWpFnmlqA4sBmnKaU3koAdsQlVeHhR
-	 G2JcHL8BLOuKw==
-From: "Richard Weinberger (sigma star gmbh)" <rw@kernel.org>
-To: xenomai@lists.linux.dev
-Cc: upstream+xenomai@sigma-star.at,
-	Richard Weinberger <richard@nod.at>
-Subject: [PATCH 5/5] testsuite/smokey: add sched-throttle test
-Date: Tue,  1 Dec 2026 15:12:07 +0100
-Message-ID: <20261201141207.2876277-6-rw@kernel.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261201141207.2876277-1-rw@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=OVJzW2KE
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=h2jnvyS+jfxdcD6g3wI0ll5KeHvnQVueHkKU40j5easYcJKX8K4cIrozuwe40a8M2pbZ9vZbNojwYKUQe+RRMmLN+3ZuGC8wipswizOtys4bAQ8ytV2Tol7lkcytUxnTmyMz/dTlv5S4oaIeqt+A+Og7EbT9aS7BFJe5cfSqqI5Al9pc5efsv62NeebI9V3zuEcaTxRQ/zYqJpWiraCyukog0JZ0RqTzaPxgO4QA/ZuJc/urv9sSOcD/owm/CcuTOtTXOtqZd0h1kP7f+BE13lBQKyBjNSK0qGe4bvgNSqeiQO+GnWp7xlOUA4HCJAo0mk7Eh0lIY57wglo9WKgMZw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=gcombUFUbH/G+xCh47jXT8S6xFAEJn1WtuSJmOnQjcA=;
+ b=pkGRFT23wglFCnF94tNZeLtZT3Gm7EhMwMHWcfgU4+DnBpiJEJJII1vu8yrcGvm+SJe0hCfn3R8gIj4hPNDm9ZjNOiPpxYNdzrF58uPE8YenjYtamRxC9zi/XBUPywrBeBHpOgYALm42YbvpufcZ40ORNp7nP+IyDu3sjN6xvyRdJ4XJwbHea7TGlktamhIcBvC5dYJrTPfGq7lxOYchqmonwzeuPbpngAflxoiG70R3Yri+Dxzj8yDiUdosgARgFDGK5XboCB/GbHDcruo4NplQ12UAH5p/NcH7xhweyVgd1EOBE3ctIBO/SRfIpp40jfw0YPLDftpHX6RRHze0ug==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=siemens.com; dmarc=pass action=none header.from=siemens.com;
+ dkim=pass header.d=siemens.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=siemens.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=gcombUFUbH/G+xCh47jXT8S6xFAEJn1WtuSJmOnQjcA=;
+ b=OVJzW2KEPprLaM8liblByg84hf5mND3Zz6lcs0MPdAiXfkxxCSyUUF78Wfs7olVma8dv3dPxyIP54PVdvN4ZRzMwfU8WHrBmZQfc4LkoxgHYE7cFe+ZBMkYqDdj3G0DLzJU2A7IeRrCKCWQEHnVzfkXoWMjJ3H26QE7FGUfFLdE1WEfkcY0lQ5n2QbovHDKuyX/oNIW2zUgYZ6FkDkqQCE1zGfg2BkOkdbPzscAXheMbh/r5m/GKz2KtMV9QxqPv5AkXer6Zc/6Z18X2spt+OQOn6zUY9oWfJ3Pa5jXBpxvb4y8BvtN925qth/AX6E1Ah/Ob1iUFNzHGcxRJHEMKdg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=siemens.com;
+Received: from AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
+ (2603:10a6:20b:785::10) by PA1PR10MB8594.EURPRD10.PROD.OUTLOOK.COM with HTTP
+ via P2P; Tue, 1 Dec 2026 15:29:36 +0000
+Received: from AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
+ ([fe80::fbce:789a:27cf:d1e]) by AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
+ ([fe80::fbce:789a:27cf:d1e%5]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
+ 15:29:36 +0000
+Message-ID: <05e26a0e-8318-468a-a3ef-77af44e295e3@siemens.com>
+Date: Tue, 1 Dec 2026 16:29:35 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 0/5] RT throttling
+To: "Richard Weinberger (sigma star gmbh)" <rw@kernel.org>,
+ xenomai@lists.linux.dev
+Cc: upstream+xenomai@sigma-star.at, Richard Weinberger <richard@nod.at>
 References: <20261201141207.2876277-1-rw@kernel.org>
+From: Jan Kiszka <jan.kiszka@siemens.com>
+Content-Language: en-US
+Autocrypt: addr=jan.kiszka@siemens.com; keydata=
+ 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
+In-Reply-To: <20261201141207.2876277-1-rw@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: FR0P281CA0199.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:ad::7) To AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
+ (2603:10a6:20b:785::10)
 X-Mailing-List: xenomai@lists.linux.dev
 List-Id: <xenomai.lists.linux.dev>
 List-Post: <mailto:xenomai@lists.linux.dev>
@@ -58,331 +139,98 @@ List-Unsubscribe: <mailto:xenomai+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:xenomai+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: AMCPR10MB992291:EE_|PA1PR10MB8594:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 1d3467af-fd71-4289-a2a1-6fdae3e78904
+request-id: 3cd57854-4dca-4efe-7269-08df4fbfe864
+X-MS-Office365-Filtering-Correlation-Id: 3cd57854-4dca-4efe-7269-08df4fbfe864
+X-MS-Exchange-AtpMessageProperties: SA
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|366016|1800799024|23010399003|11063799006|6133799003|55112099003|18002099003|22082099003|56012099006|10067099003|261102123227099003|261022105027099003|261028144727099003|261026121527099003|261026140227099003|261022075727099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info:
+	GZ/a3HhlunWJyzJ5JbkTZsLDeS4VY9wlQ/uGGAwG3cdLzZfq7PSqD01GkueAoDvzlfyNJwPKt88DqU9A7OVGIWSswQCNUTSTxbBjn0SWUtaFVztX2geCPuPgIBVFtGImMOC9e+Oeue2QZCzZKhkmkT/4cP7Zc3zKdKrApKpehejij461S/MsuQHL2I5IA+DyLYanTIfat60QcVGSRFwPdlkwO5Ghwe26REP3UfyYrVJrD//rMGODnziLAZnjWHMXcVVv7KKlq5K9vZH5IwO2/g/gNQpqbriqP5yEF8200dlx6mP2vF2zF7E7zyBxR7D0jlUaHvkWODAqQkhoTPWPptOS2R2+iA3y5PgdBFyqJaIz6Aj0s8nMHQwo/ys+Wpj0MeRD4v3DSFSCHXswYaMX+IhyxXQrz1D4IXxbsIlrwBwUw2h/2KkhAwgvrfILQgYOxUVdpFETKbK3+7Z1Oqjvu+432Zll7Z/w9CqrLzXgKxSFJLySHuMtk2sMUVLCwjt+cSQOSrOs3qplZwOIrHnF8brg4UiTF4Sh7tseng5GRoCD8OwZyETaMzSPRFBXgjzQaeujJ306+i3rZdMoMwG4iqlQIzYmequ7rrTNufJPFCvRCKaV8EJbIi4ew88dM+gQpsnEG6aMsazbZajAG2waT3zfUtmnx4spkfbAv88EAEY=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(1800799024)(23010399003)(11063799006)(6133799003)(55112099003)(18002099003)(22082099003)(56012099006)(10067099003)(261102123227099003)(261022105027099003)(261028144727099003)(261026121527099003)(261026140227099003)(261022075727099003)(261021121427099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?TFJnUkZHV1pWUjJrUi9Hb3V5aU5NRjBxSE05M0d4eVduc2NsQXd1aWR1cm1p?=
+ =?utf-8?B?OHEvdThLUUdNMDJkVzdRODZSWENqS3VIUXRnb0w2WW40cGg0M3BoeWJuN0RY?=
+ =?utf-8?B?aDRCUjcxdmFSb1dTOHlLWmtGallWU1BjMkxDNFhHVlJBWVNpblV5SWlQeTNm?=
+ =?utf-8?B?YytnQjlQbnM5eC9TQ0dEWFVxNnZuaUYwZVY5RGJPazc0WTFUSnhlTW1SeTZz?=
+ =?utf-8?B?L3VkdkpzcWZUcFZsUTFMQmx2eFRzNWJtWEpTVVROOFJCR0FHQ3UxWmJMRGhO?=
+ =?utf-8?B?cGM2TG1NKy9hdmh1QXlyWVpYN0R6dGFBdWgvYUdlaS9rUElmVkE1Y2lIVTBX?=
+ =?utf-8?B?N2QweW5hcXg2YlhtbmJMbEhVT1JrdWlyM3J0U1dtaC8zTkZ4Y1NIc2NyeFpx?=
+ =?utf-8?B?MGZVUVFUMDRxd01sMC9SbzAva2FpVm03MEVWbU5zSlVXVU5VaDcvSUVURjNZ?=
+ =?utf-8?B?eThvSENsOEprZktkamdhS3J2ZFlSQU5KaXpLSW0xcmNid2pHRmZVOVlnSU1v?=
+ =?utf-8?B?TEM1S1VMZ1ppanMvZzF6T2JydkxPR0UydFZkY2pVSU1SM1lpTFVrV2FxdFVM?=
+ =?utf-8?B?K3h2SGFFNHczWTRvMHJlVWtKMmt1QWRJcmp0MzNQNTRiMnlielAySlZ4QVV2?=
+ =?utf-8?B?c3N1andNQzkzS2ljWGM0a1czQnNhcUpzbkN0NnQreVF5Q25wR29mdWxSRTBN?=
+ =?utf-8?B?a0VRT054dFpSWm5nQmxPamo4NEUxeWE3UVpLbVpFNEk2WVVtTDV0UC84MFFh?=
+ =?utf-8?B?SHVZT2xoR0crSlpNNjROZTVTdlczRkIvK3VxeU02Tm12SndOUzFZNHQ4Szkw?=
+ =?utf-8?B?dTB1R3d3bDI0a0poYmR4UlZGbnVERkVtRjYrK0o0QWZUdk1sTXlSTDl1RllU?=
+ =?utf-8?B?ZnZ3U2E0NjM4M0o0cC8wN2RDcmJMeFU0Z28rSWhndWk0RGdqVVpNV1ExaDFn?=
+ =?utf-8?B?b2RmM2Y3VXVEeEVRbkxsQnBMeU9ydU44OXFlRU9jdWNwYWZSYStWTlJrdDFa?=
+ =?utf-8?B?bkF6NG1xVUlRNnVyMUNIZmpldnpWNmlWbkRMTUhJRUszMVNyTnkvZW5yMmRM?=
+ =?utf-8?B?bHpmSHQvRUVQVWJVcTcvNUJXUC9POURUUk9uVDJ2amFiT09CWU9EQkpMSWQw?=
+ =?utf-8?B?NHJpbFFPYkEvelZMbGw1ZlpGMXVVclVGRWNaK2NHSkNEN0VsOXdPMUg5Z3Zs?=
+ =?utf-8?B?bTlFZ3JMSU5TUWczNG4wNVVOdkg3Y2Z0YWRZZHlkOHpqb1owWVFIS1oyZjR4?=
+ =?utf-8?B?N0p5bS9PLzlxdkhiMWlzZDMzUHFSV0o4bjRkUGM0VzFZOW1CV0FlNGFxYmxa?=
+ =?utf-8?B?R1lJRElWR1ZYZG1rMGIxTDhId1RjWEtNVU8yT290NGczK2lBMFh1b082QitT?=
+ =?utf-8?B?R3plNi9oU3VaMG11QWpMZ3Y5Z3hoWFNNcHlsNUNnZVhkUzFxVFU1Y0YvaEJN?=
+ =?utf-8?B?eW4zS29jYjNJeHpyV2Vaak1tRzRPdjhKK25CTVZkTE40cTg3bW1GWW5Bdjg5?=
+ =?utf-8?B?b3Fib2dlNENSWEptRi9KeTh0T092ejRvVFExbjE0OW5aK0dJaERuclIzMFZE?=
+ =?utf-8?B?VEhyOEhRS0tybU0vSVRSL0NwdGk2S0c1Qk14bFJzWFhLcHgvY0FaRHVwTkVq?=
+ =?utf-8?B?Y1VLWFN6ZlNoMnhubGx4WXczUmpVcXJmd1gvU1FLOUJaQXk1d0V2clhIbGZK?=
+ =?utf-8?B?Mmpac0dhQXdid2NBQUszTmdmaEcvTGN5RlZZeGpPdlQycUxhN082NS9QaFpJ?=
+ =?utf-8?B?RnllOWYzN1hLSC9zNVcwK2lEaEJibzZ4MHBISjd1VTR1Ty9UVE4yQTg2a3BV?=
+ =?utf-8?B?bFlVQ1gvV3N3anpsTHAxbmNieUd6S240dDA4c3ZkM0JERHM1dGRmN1EwTVE0?=
+ =?utf-8?B?Rmg3UE9DNkdzS3JhUXZ6bjhyMG4wcUdRb2NldnZNQmtTZHc3MjhNR0F3RTZU?=
+ =?utf-8?B?Z3lpZWtuMTloZ0ZUbmVyekpVWTJoY0FHTUNQNjd5Vk9OMnVzVnduM2dXb25E?=
+ =?utf-8?B?ZlFaRWxydmZIYUJEUk9sQzRrcy9DNHdKbE1oUWl5cnJETkxwbEZTYmRQUEM4?=
+ =?utf-8?B?WHdnVlZkMjQrNHluL1Y4MDNVREZUUFJacms3bWFCMTVacUZWRG9XSTgwZVJN?=
+ =?utf-8?B?Rys1NUc0Rko2UHNUQVpvRU15c2VWMld4OXF3cmd4UkVwemFkUlRoU3VkT0Vv?=
+ =?utf-8?B?WjhnSytEQ1Nrd2p3S0lZdGx6KzRoNUhSelh6RU9ZK05MT0ZySGRtdHd5S00w?=
+ =?utf-8?B?TnZrS0pIb3o0bFBVbkUwR1AyZ293ZWRaZll2aUM2RGg1QUYrRUQvb2RVUXZC?=
+ =?utf-8?B?cnBqN3B5UEVYUWtLdkJUZUZtakw1UWtBai8yWWs5QXlJeDNYSjZZdz09?=
+X-OriginatorOrg: siemens.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3cd57854-4dca-4efe-7269-08df4fbfe864
+X-MS-Exchange-CrossTenant-AuthSource: AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 15:29:36.6925
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 38ae3bcd-9579-4fd4-adda-b42e1495d55a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: TI6HiibnXaCiWhmy51cUtMSbT9ZRcazXql5m7rq3Q+0leuL74yTUulO3IZP1wzQsVTDktvCR3LYCobeGN2hKsw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1PR10MB8594
 
-From: Richard Weinberger <richard@nod.at>
+On 01.12.26 15:12, Richard Weinberger (sigma star gmbh) wrote:
+> From: Richard Weinberger <richard@nod.at>
+> 
+> This patch series implements an RT throttle like Linux has.
+> It allows limiting the total CPU time used by Cobalt threads,
+> if the limit is reached, Linux gets the CPU.
+> 
+> That way, misbehaving applications won't kill the system and
+> will only get throttled instead of killed by the Xenomai runaway
+> thread detection.
+> The main reason I need this feature is because for a rather specific
+> use case, I need to limit the total available CPU time for all
+> userspace, so Xenomai plus Linux.
+> 
+> I'm curious to read how much you'll hate this. ;-)
+> 
 
-Spin a SCHED_FIFO thread on one CPU next to a regular Linux thread
-pinned to the same CPU, once normally and once with the scheduler
-locked. Check that the Linux thread makes progress and that the
-throttle counter in /proc/xenomai/sched/throttle went up about once
-per window.
+We unfortunately still have to fix the quota scheduler first. Then the
+test case should operate over all scheduler types.
 
-The test is skipped if RT throttling is not enabled.
+And the watchdog should be come a feature on top of the throttling: When
+enabled, also signal the currently running thread. When not, just throttle.
 
-Signed-off-by: Richard Weinberger <richard@nod.at>
----
- configure.ac                                  |   1 +
- testsuite/smokey/Makefile.am                  |   2 +
- testsuite/smokey/sched-throttle/Makefile.am   |   8 +
- .../smokey/sched-throttle/sched-throttle.c    | 251 ++++++++++++++++++
- 4 files changed, 262 insertions(+)
- create mode 100644 testsuite/smokey/sched-throttle/Makefile.am
- create mode 100644 testsuite/smokey/sched-throttle/sched-throttle.c
+Jan
 
-diff --git a/configure.ac b/configure.ac
-index d707fb11d..8aaae4589 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -1073,6 +1073,7 @@ AC_CONFIG_FILES([ \
- 	testsuite/smokey/arith/Makefile \
- 	testsuite/smokey/dlopen/Makefile \
- 	testsuite/smokey/sched-quota/Makefile \
-+	testsuite/smokey/sched-throttle/Makefile \
- 	testsuite/smokey/sched-tp/Makefile \
- 	testsuite/smokey/setsched/Makefile \
- 	testsuite/smokey/rtdm/Makefile \
-diff --git a/testsuite/smokey/Makefile.am b/testsuite/smokey/Makefile.am
-index c49a5d77f..ee6791fbb 100644
---- a/testsuite/smokey/Makefile.am
-+++ b/testsuite/smokey/Makefile.am
-@@ -33,6 +33,7 @@ COBALT_SUBDIRS = 	\
- 	posix-select 	\
- 	rtdm 		\
- 	sched-quota 	\
-+	sched-throttle	\
- 	sched-tp 	\
- 	setsched	\
- 	sigdebug	\
-@@ -78,6 +79,7 @@ DIST_SUBDIRS = 		\
- 	posix-select 	\
- 	rtdm 		\
- 	sched-quota 	\
-+	sched-throttle	\
- 	sched-tp 	\
- 	setsched	\
- 	sigdebug	\
-diff --git a/testsuite/smokey/sched-throttle/Makefile.am b/testsuite/smokey/sched-throttle/Makefile.am
-new file mode 100644
-index 000000000..2e7e03275
---- /dev/null
-+++ b/testsuite/smokey/sched-throttle/Makefile.am
-@@ -0,0 +1,8 @@
-+
-+noinst_LIBRARIES = libsched-throttle.a
-+
-+libsched_throttle_a_SOURCES = sched-throttle.c
-+
-+libsched_throttle_a_CPPFLAGS = 	\
-+	@XENO_USER_CFLAGS@	\
-+	-I$(top_srcdir)/include
-diff --git a/testsuite/smokey/sched-throttle/sched-throttle.c b/testsuite/smokey/sched-throttle/sched-throttle.c
-new file mode 100644
-index 000000000..ec5afc4b2
---- /dev/null
-+++ b/testsuite/smokey/sched-throttle/sched-throttle.c
-@@ -0,0 +1,251 @@
-+/*
-+ * Real-time throttling test.
-+ *
-+ * Copyright (C) 2026 Richard Weinberger
-+ *
-+ * Released under the terms of GPLv2.
-+ */
-+
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <unistd.h>
-+#include <errno.h>
-+#include <sched.h>
-+#include <time.h>
-+#include <pthread.h>
-+#include <smokey/smokey.h>
-+
-+smokey_test_plugin(sched_throttle,
-+		   SMOKEY_ARGLIST(
-+			   SMOKEY_INT(cpu),
-+			   SMOKEY_INT(duration),
-+			   SMOKEY_BOOL(lock),
-+		   ),
-+   "Check real-time throttling (CONFIG_XENO_OPT_SCHED_THROTTLE).\n"
-+   "\tA SCHED_FIFO thread spins on one CPU for the given duration\n"
-+   "\t(seconds, default 3), next to a regular Linux thread pinned to\n"
-+   "\tthe same CPU. The test passes if the Linux thread makes progress\n"
-+   "\twhile the real-time thread spins, and if the throttle counter of\n"
-+   "\tthat CPU went up once per elapsed window. The test runs twice,\n"
-+   "\tthe second time with the scheduler locked by the spinning\n"
-+   "\tthread; lock=0 or lock=1 selects a single run."
-+);
-+
-+#define PARAM_DIR	"/sys/module/xenomai/parameters/"
-+#define THROTTLE_VFILE	"/proc/xenomai/sched/throttle"
-+
-+static volatile unsigned long linux_count;
-+static volatile int linux_stop;
-+static unsigned long linux_progress;
-+static int spin_secs = 3;
-+static int test_cpu;
-+static int lock_sched;
-+
-+static int read_param(const char *name, long *val)
-+{
-+	FILE *fp;
-+	int ret;
-+
-+	fp = fopen(name, "r");
-+	if (fp == NULL)
-+		return -errno;
-+
-+	ret = fscanf(fp, "%ld", val) == 1 ? 0 : -EINVAL;
-+	fclose(fp);
-+
-+	return ret;
-+}
-+
-+static int read_throttle_count(int cpu, unsigned long *count)
-+{
-+	unsigned long long period, budget;
-+	char line[128], state[16];
-+	unsigned long n;
-+	int ret = -ENOENT;
-+	FILE *fp;
-+	int c;
-+
-+	fp = fopen(THROTTLE_VFILE, "r");
-+	if (fp == NULL)
-+		return -errno;
-+
-+	while (fgets(line, sizeof(line), fp)) {
-+		if (sscanf(line, "%d %15s %llu %llu %lu",
-+			   &c, state, &period, &budget, &n) != 5)
-+			continue;	/* Header. */
-+		if (c == cpu) {
-+			*count = n;
-+			ret = 0;
-+			break;
-+		}
-+	}
-+
-+	fclose(fp);
-+
-+	return ret;
-+}
-+
-+static void set_cpu(pthread_attr_t *attr, int cpu)
-+{
-+	cpu_set_t set;
-+
-+	CPU_ZERO(&set);
-+	CPU_SET(cpu, &set);
-+	pthread_attr_setaffinity_np(attr, sizeof(set), &set);
-+}
-+
-+static void *linux_thread(void *arg)
-+{
-+	while (!linux_stop)
-+		linux_count++;
-+
-+	return NULL;
-+}
-+
-+static void *rt_thread(void *arg)
-+{
-+	struct timespec now, end;
-+	unsigned long start;
-+
-+	if (lock_sched)
-+		pthread_setmode_np(0, PTHREAD_LOCK_SCHED, NULL);
-+
-+	clock_gettime(CLOCK_MONOTONIC, &end);
-+	end.tv_sec += spin_secs;
-+	start = linux_count;
-+
-+	do
-+		clock_gettime(CLOCK_MONOTONIC, &now);
-+	while (now.tv_sec < end.tv_sec ||
-+	       (now.tv_sec == end.tv_sec && now.tv_nsec < end.tv_nsec));
-+
-+	linux_progress = linux_count - start;
-+
-+	if (lock_sched)
-+		pthread_setmode_np(PTHREAD_LOCK_SCHED, 0, NULL);
-+
-+	return NULL;
-+}
-+
-+static int start_linux_thread(pthread_t *tid)
-+{
-+	pthread_attr_t attr;
-+	int ret;
-+
-+	pthread_attr_init(&attr);
-+	set_cpu(&attr, test_cpu);
-+	ret = __STD(pthread_create(tid, &attr, linux_thread, NULL));
-+	pthread_attr_destroy(&attr);
-+
-+	return -ret;
-+}
-+
-+static int run_rt_thread(void)
-+{
-+	struct sched_param param = { .sched_priority = 1 };
-+	pthread_attr_t attr;
-+	pthread_t tid;
-+	int ret;
-+
-+	pthread_attr_init(&attr);
-+	pthread_attr_setinheritsched(&attr, PTHREAD_EXPLICIT_SCHED);
-+	pthread_attr_setschedpolicy(&attr, SCHED_FIFO);
-+	pthread_attr_setschedparam(&attr, &param);
-+	set_cpu(&attr, test_cpu);
-+	ret = pthread_create(&tid, &attr, rt_thread, NULL);
-+	pthread_attr_destroy(&attr);
-+	if (ret)
-+		return -ret;
-+
-+	return -pthread_join(tid, NULL);
-+}
-+
-+static int run_spinner(int lock, long period_us)
-+{
-+	unsigned long before, after, expected;
-+	pthread_t linux_tid;
-+	int ret;
-+
-+	lock_sched = lock;
-+	linux_stop = 0;
-+	linux_progress = 0;
-+
-+	ret = read_throttle_count(test_cpu, &before);
-+	if (ret)
-+		return ret;
-+
-+	ret = start_linux_thread(&linux_tid);
-+	if (ret)
-+		return ret;
-+
-+	ret = run_rt_thread();
-+
-+	linux_stop = 1;
-+	__STD(pthread_join(linux_tid, NULL));
-+
-+	if (ret)
-+		return ret;
-+
-+	ret = read_throttle_count(test_cpu, &after);
-+	if (ret)
-+		return ret;
-+
-+	/* The first and last windows may be cut short. */
-+	expected = spin_secs * 1000000UL / period_us;
-+	if (expected > 2)
-+		expected -= 2;
-+	else
-+		expected = 1;
-+
-+	smokey_trace("cpu %d%s: %lu throttles in %d s, linux progress %lu",
-+		     test_cpu, lock ? " (scheduler locked)" : "",
-+		     after - before, spin_secs, linux_progress);
-+
-+	if (!smokey_assert(linux_progress > 0))
-+		return -EINVAL;
-+
-+	if (!smokey_assert(after - before >= expected))
-+		return -EINVAL;
-+
-+	return 0;
-+}
-+
-+static int run_sched_throttle(struct smokey_test *t,
-+			      int argc, char *const argv[])
-+{
-+	long period_us, runtime_us;
-+	int ret;
-+
-+	smokey_parse_args(t, argc, argv);
-+
-+	if (SMOKEY_ARG_ISSET(sched_throttle, cpu))
-+		test_cpu = SMOKEY_ARG_INT(sched_throttle, cpu);
-+	if (SMOKEY_ARG_ISSET(sched_throttle, duration))
-+		spin_secs = SMOKEY_ARG_INT(sched_throttle, duration);
-+
-+	if (read_param(PARAM_DIR "sched_rt_period_us", &period_us) ||
-+	    read_param(PARAM_DIR "sched_rt_runtime_us", &runtime_us)) {
-+		smokey_note("sched_throttle: CONFIG_XENO_OPT_SCHED_THROTTLE disabled");
-+		return -ENOSYS;
-+	}
-+
-+	/*
-+	 * Without throttling, the spinning thread would lock up the
-+	 * CPU and trigger the watchdog.
-+	 */
-+	if (runtime_us < 0 || runtime_us >= period_us) {
-+		smokey_note("sched_throttle: throttling disabled at boot");
-+		return -ENOSYS;
-+	}
-+
-+	if (SMOKEY_ARG_ISSET(sched_throttle, lock))
-+		return run_spinner(SMOKEY_ARG_BOOL(sched_throttle, lock),
-+				   period_us);
-+
-+	ret = run_spinner(0, period_us);
-+	if (ret)
-+		return ret;
-+
-+	return run_spinner(1, period_us);
-+}
 -- 
-2.56.1
-
+Siemens AG, Foundational Technologies
+Linux Expert Center
