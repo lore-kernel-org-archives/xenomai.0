@@ -1,18 +1,18 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.2
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.50
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796294272;
-	b=yxyzlCYUtGKNUP2Ddt3YfF9ZCMeYhI4H9mkrTeAfv0bpnthcodenmBX64qozoMjPMe/P
-	 JxINnG3I08/9NpAe1ODDx4ucGpsAi0mW9KThCJRS7M9hWH7sK0hjWWIIIWYH36e8WY35i
-	 jNBQ+jtS0o07qU/l3KRXHHG+IdhM64uziIGRIhXtbOK42HX+8xSQcEERagYYuf/ok+w/7
-	 pn/zzyic1mq6ii85k7yNg3xoXfHNNvLzoW0IaEtJE5ZeNvwEyambgjtYTidzmG4Y4FcHc
-	 X1vF6nsTH+Uf2zUwlBgh8/hjDL8Wv12FJIu4VlUzQ6+RujB5HTUv2tIPSnDR+wc/8VQ==
+	t=1796300648;
+	b=FLA8PmS6mraaUiLQZsKYRWTcjEIVN263TFpuFlHzBjji0vC0SKhYLwkGD0YQPiCtRJlY
+	 mC4J899GmNRVgjlOMz0oQk8j/qvO3WBKcNlyuaB0NRW1hmwIcBfZA6TEIYt3Pi51XDHmX
+	 AIK7D/c0YADwaWD7r/WBD5QzezRpJroJQhRsTNw+CwdyiQG5SSaAp8gCKc3fGQ8lUwqUs
+	 Q32cn1HCm/7MbPG8ubJFOZrZTzxipPKJwPE6fH1zrVQaQB0UXf4t5MZKhY+/s3STJTL4t
+	 dmcMZAj7n0zAPwLtP9Q2w6qQiT010rxuCH+tSNFXYGgOJlF7w3I4Diri1PvOMRK7lXQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294272;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:References:From:Content-Language:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:
-	 MIME-Version:X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:
-	 client-request-id:request-id:X-MS-Office365-Filtering-Correlation-Id:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796300648;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:
 	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
 	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
 	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
@@ -25,111 +25,68 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=wBh/WS2OxhlE90tBK3xILZExJ6aCohy04Z9XigyaOMs=;
-	b=upcmb4NC7IoNcPdbxH0nNLOHPf9wyo8zcBz9CHkQlwjGQKom1taPJM2PXngPt+jN+xgy
-	 59MwCE9Fsu1kb6ZOtPD5iNPiqGycuq/FDNDCJMBNtgSZph+9BEJS2GHLxvP7dyd2txnDj
-	 QmIWQ5l+XWaRIeBppoeAoJ2HzaWYMBtvVLpHN69qHxGcljKPolra63l2J/4FxQ0kYr92t
-	 y5TrxRaoa1PdWnM9ofSOPcL5KTFqPJYGKlk0RESBPDSG6wzuiE/WfdDJplsKdvEZoLBX4
-	 iPb/rNk8kubNpANyba+Uisb+A6TzAmWw5ER8WSSBHLwOwKjBBNpoG5z9WsMEqYoIRjg==
+	bh=Be7TQ8yJT4vE6DtkS1yCWXt7SuaVbTUh9DjynSiycAk=;
+	b=Do6DljmUnJlrAULq1jMTbtjhvOvq4BzX8qxqHDLPDKqBWeBDlqE4jzhjt0TzHdGPkoHd
+	 jhJzOg8YldI8YBbVrgGlqWwfpkhXJqWsIgJhElC3T3FGlwNf5nsuaByuDkrPW/Ek3N8ND
+	 mo1qpVUCfkwVw4W56D9TcAcojSCvfFPUrB6T/KGz4r6E/7eEPSU0E8l4o5Ij1STglMEop
+	 NvdqNSakCkFmoLCNUP26kth0Mzhz60u4gpFNeACDN6vtrA/G9BrV4TKleK480/Or0Q+/4
+	 VJsHDKnjhcU5iRuxS9ajqYKeno7ai8A9eeseHN4P7LWxZe9JB668SL5Im5vqPeVslQQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=siemens.com;
 	spf=pass smtp.mailfrom=siemens.com;
-	dkim=pass header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=Q4WpYISa;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.2
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010002.outbound.protection.outlook.com [52.101.84.2])
+	dkim=pass header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=ICey+pb5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.50
+Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011050.outbound.protection.outlook.com [40.107.130.50])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1138606A33C
-	for <xenomai@lists.linux.dev>; Thu,  3 Dec 2026 10:37:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1138606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 748B5606A68B
+	for <xenomai@lists.linux.dev>; Thu,  3 Dec 2026 12:24:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 748B5606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=siemens.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=Q4WpYISa
+	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=ICey+pb5
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ppXoHWvsnYKE4eBXUv8PnEHPGohyuaAcAPz/5ILxRDSIM8/HolxCFMXPRBDtO5zDm+FB/FLAN3rH1+l+n+jAUxEeue1UGBpR/mbUWYfLc+DCR8myYgPHw/58oqAR16zXdHqJFeC54Mlbr9XpFYTrua53E1UKA8IiWmyLRFAPC2hRn55Sk/WhRDCN7kqySTrZXsemxD5uyXj7TP7HzFtgJ6KEztKvz/aDvh2AaYGCZpJWYVgn8xouBfBmNmItv+zznv4izP8NWp9buvfy+J7m7Ox4fBBEM1Nig73InFgCDDLvaDPCB1tFZNHJPz/Kb8klteunaOf9Jr07RwsxNC4PuQ==
+ b=R8b3GBKAnGAORqVuaySQsNQ3BWFqvoARxcsB3+0jYXnWlmck9lsGV2b8Yc5PLbg36J1CeHKgvKX5w7Lay6u+NOQC0stUT9Z2PRfBJrZV7hBJhhyhDFb877VQo5raRuYAQL1Qv00EGxRkxn39g/X2upLCUXvySB8jURrFcJPg3a7HIFL1oqotyiWgROqPMxofTT37HCpj8dZUenXWfdBBoidFDiActgTYckpOyEbATaJ6/7CuxvpQRm6lH/SU0gTDfOQH63BWq2gWBmyTfVAelcr+m0xDQVRfyetYQHZiPThSlW+CdAxQqvfVq1n0poCzGlJXei2qA+7zFmNOH+Nofw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=wBh/WS2OxhlE90tBK3xILZExJ6aCohy04Z9XigyaOMs=;
- b=S3Ok4SmwN2/wG+ey3Pc7GpgH5UHjoi0Ib5/HoF5uJMPKpDRpOrRY5zCV7Guj1lGwh7UrbcOOEmwjUPpxFBVVM8CgmY1O7+/cMiNkzLhfn/1f/tCPoedm/tXxfRHppQL4s4QoYSaHGVuqTvgwF3uhhIFGL48QLTQxkgTZp76VpnZ3m8KVQwnmX1T3SydpqND6LQE3CgbQm9tfyF6UM25muzC/d7PsiG5MgU6qfC2I3JKoxhFLc88CeZeWJsxXnuJK5SAQBNvfF+boJDNraDVUwGujFRH1GY8/3Qf3621qUNXVuwiLwvTlGEwn/voBGmKxSjdTv8uIJ1Xsy1LUAcqJzw==
+ bh=Be7TQ8yJT4vE6DtkS1yCWXt7SuaVbTUh9DjynSiycAk=;
+ b=Uufpa1zFmxEspOFCPHRzYVS189u8xrrTiKLOtfAEgEHqfc/wTEuD+AfsCclbzXGSHW67CbSGP0/fSjnDNjUarYXVJL2Cf84OSX6A+zWM47JOQ8rpa0+4gjD3MNir9rjtOGJWIK+nlqNHdJM8PB6MXmiwIg2nuMeUj1wTHAluoJZKdh2GXq3jnMg5Eqpc8VZLdcnE+LCOkilbfT/Vyqmmxsn4GPdD8CJiknUZr0gE/UlqJQOBI/LNTgMHRGka+KnmJLwOc2oCtG7OySrpqo7uZ1zsnKqTPr+XXSn3RrrY8jGBf9e8plwXG6SL2kSxGPAYgOBqBN7Pm+rO2xKZqjvYyQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=siemens.com; dmarc=pass action=none header.from=siemens.com;
  dkim=pass header.d=siemens.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=siemens.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=wBh/WS2OxhlE90tBK3xILZExJ6aCohy04Z9XigyaOMs=;
- b=Q4WpYISaI+qVcw4zZJuTBKYr96LljYs9zZDA4yaU4VUkyx6z2aSHvY4mMTXSgBLZus9GmlJdqfqsjiXuVe6y0yQtAr5AoFbZXOho5JWbHRsCEQY4i4uXt/gLx6jv4cmtjWi/7G58N53Jm9UOQVX92f0worSv/TZu6XNgitfiZABgTXCPuvl4kefVHd5oZsTUovqhCvHMw1MPHwdHeeIHOBXVpcInELhiz6cswUbupOoRuRU0Jkax2XDWNlDRNieOVW2vrY5p/uSf76sDT0UGPxc643BmhOyYDSPOq9HT2HeL6aj9Wz0HE/OAkaqWa/4wvPH/PDuSC8xyKO0/PixWWQ==
+ bh=Be7TQ8yJT4vE6DtkS1yCWXt7SuaVbTUh9DjynSiycAk=;
+ b=ICey+pb5tyzJ3i4D31yD6guULPOLpiy06AJunoIzxYGsZvBagQaClf0trpEory6gDGU8s/q9t7WQYGmUY2vsGHa1dHqzHPX16Q6KptYIi/ygKXf53FlwOlMgDMmffyggPgsBC/4fevt1jv/yxSghY0UDGK/QbkPqjQYkHgB0UhG090lQ5Kf2W5E+hSPYypRFdgz2caEIwA7t2XxZs5O43cMm95L59onF3ySK7txefA+nhcjwActLH4sBv0FZBo8QAqSLkiNsfY/4w9oVLXX/LW1fCHzJB/NQNqz1aNwWLluialyEW7OBDdLp6fErXotd9+0alhNfHrPoUUj6vW3OmQ==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=siemens.com;
-Received: from AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:20b:785::10) by VI0PR10MB8485.EURPRD10.PROD.OUTLOOK.COM with HTTP
- via P2P; Thu, 3 Dec 2026 10:37:46 +0000
-Received: from AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
- ([fe80::fbce:789a:27cf:d1e]) by AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
- ([fe80::fbce:789a:27cf:d1e%5]) with mapi id 15.21.0709.005; Thu, 3 Dec 2026
- 10:37:46 +0000
-Message-ID: <333ee2e2-6eeb-47c5-a859-5b7a8e489d65@siemens.com>
-Date: Thu, 3 Dec 2026 11:37:45 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH xenomai-images 2/3] scripts: add a worst-case latency
- report with a regression check
-To: Tobias Schaffner <tobias.schaffner@siemens.com>, xenomai@lists.linux.dev
-References: <20261130125217.1391611-1-tobias.schaffner@siemens.com>
- <20261130125217.1391611-3-tobias.schaffner@siemens.com>
-From: Jan Kiszka <jan.kiszka@siemens.com>
-Content-Language: en-US
-Autocrypt: addr=jan.kiszka@siemens.com; keydata=
- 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
-In-Reply-To: <20261130125217.1391611-3-tobias.schaffner@siemens.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR4P281CA0424.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:d1::17) To AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:20b:785::10)
+Received: from DB8PR10MB3178.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:10:113::12)
+ by AS4PR10MB5800.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:507::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.4; Thu, 3 Dec 2026
+ 12:24:04 +0000
+Received: from DB8PR10MB3178.EURPRD10.PROD.OUTLOOK.COM
+ ([fe80::ae26:d131:7cff:4001]) by DB8PR10MB3178.EURPRD10.PROD.OUTLOOK.COM
+ ([fe80::ae26:d131:7cff:4001%3]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
+ 12:24:04 +0000
+From: Quirin Gylstorff <quirin.gylstorff@siemens.com>
+To: xenomai@lists.linux.dev
+Cc: jan.kiszka@siemens.com
+Subject: [xenomai-images][RFC v2 3/3] ci: run QEMU tests with lava-run on the runner
+Date: Thu,  3 Dec 2026 13:23:55 +0100
+Message-ID: <20261203122355.788811-4-quirin.gylstorff@siemens.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261203122355.788811-1-quirin.gylstorff@siemens.com>
+References: <20261203122355.788811-1-quirin.gylstorff@siemens.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: FR5P281CA0056.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:f0::19) To DB8PR10MB3178.EURPRD10.PROD.OUTLOOK.COM
+ (2603:10a6:10:113::12)
 X-Mailing-List: xenomai@lists.linux.dev
 List-Id: <xenomai.lists.linux.dev>
 List-Post: <mailto:xenomai@lists.linux.dev>
@@ -139,266 +96,552 @@ List-Unsubscribe: <mailto:xenomai+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:xenomai+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AMCPR10MB992291:EE_|VI0PR10MB8485:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 38753150-04ff-491b-8101-e6e86df99fad
-request-id: 89b8f96d-095f-4f7d-6ef9-08df5129785b
-X-MS-Office365-Filtering-Correlation-Id: 89b8f96d-095f-4f7d-6ef9-08df5129785b
+X-MS-TrafficTypeDiagnostic: DB8PR10MB3178:EE_|AS4PR10MB5800:EE_
+X-MS-Office365-Filtering-Correlation-Id: a94d3c7f-fded-4b8c-76ff-08df513851a4
 X-MS-Exchange-AtpMessageProperties: SA
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|18002099003|22082099003|55112099003|10067099003|56012099006|261022115727099003|261028144727099003|261102123227099003|261021133027099003|261021123027099003|261021135927099003|261021121427099003|261021130227099003|261026121527099003|261026140227099003|261026135527099003|261022113327099003|261022105027099003|261022075727099003|261026130827099003|261009223027099003|11063799006|4143699003|6133799003|3023799007;
+	BCL:0;ARA:13230040|376014|366016|1800799024|23010399003|11063799006|6133799003|261009223027099003|18002099003|22082099003|55112099003|56012099006|10067099003|261022115727099003|261028144727099003|261026140227099003|261021121427099003|261022105027099003|261022075727099003|261026121527099003|261102123227099003|261021123027099003;
 X-Microsoft-Antispam-Message-Info:
-	P4YdKSHi7AuO8HPuKeX8xd0hdUpk51SZnsUYR7nRrl9Dw5e+1z8+a9YZh+S84y4R3DtO5bNW7RcUNkhmAUzQpG1INRz2AOMHFMhDSnViZUmyt9TaZlKtHqIlKye3v+T6GkTarI0blZmOEcAoq+swfdYCwaEs++trrT5twiP82sK3lI9SGO6nsHWC3mSlEbz1x5Y2VzEuDtbmVCjbx6lg3T9WmJokzjb2l6JtJRN0hjTiL3Ux2SVbh6TZ6/gIH6enonZWFTK2xDRUHUv7dHEJtNi/WS2YIOLgOpYQWVRbtJvR9h5v2x1btwgw+9qXggLEHOxJTaOE7UJL5m8A3Ur9W0B9S3KzMbTstml7r+eaWKDtYWoH1QCIbWFNsuoSGqQUUPk6Lkdrt9v52g7W9RxLEJPxcTt3PzLv2KZraiyV3EREqim6yf+XbQftzZia4SEoy/bPozYEBHeRLsbyzwg1ujdBS8OrU68c5/Pmjkv9R2CnmPKvKN3T5O41T+WK0E9qQ7paHVDdOtFtYjx9BQuLfx4n9WEkct921NZD/Oj26MueAE79uRZ7+eZQlUcdcNi1mB8+S9Al9yiVb+Yg13JqqO2q0dU2HguqWJPZ0Tx72HinqB1VimNhD463F6wqTKUee3pn+Bt2cnXhMYNJZnAx33hDCTJgGQrIGFgrpkHB/34=
+	sNLO5hBtGdlR9sBkXCLb2y7IEr7N8R4fA2a8CDDFJROhWj2jY1lL2elHcjaopzoNcEqEm/Sud3Z8BTaaoC+tpg6nlXRNJoL2XZpY1iKem7S4C63fVMXUvI93q7spja+dHw2Y3VKQ7teOIqO4dIyJYbD1FnVRxOQEiAFoj+AH/xqal7iaNgFa8crlyoFbQicmvTYMwYQ6p/g9YT9tTU2ChOlbtk9h9Fq/1kgSmh0/n1oItrGPXtP9eU9Vaw77p9lLjHVoiFbalskU1b3IUS/Vf87ZUTJE1pjXBOoZ/ZTgT5+bHX0pMR2v72/iTaFnzc0US78vcrij5Hq7oeUn4Hl8kv7DRt3rOVv9a0cGrDC4D/1Tps4xYIdM0VRs2VKTwUPDoBOO2fRFt9DweSBAIDPuFD/v88jShw084z8HUjUsjQuU6Waoewzr5BmcL7BmzAp9uTY1KSGb6kBICwKsPRJK5uDQGnN2LEqQgZS6arXzIuRe2w4geIejxYK7l0qrEqQVAwXNdTuCrbSnjpNDKsboKOTIcNJiD3k9/1SOJgIG0n0dme5vtI2FOSp9T97Zm2JMWcMNAT9fOljJg+8TGzgLrX81FnCDp/FSbfv7ElPMfF8JCp+Juc0GzjSZ98ap0Dvo
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(18002099003)(22082099003)(55112099003)(10067099003)(56012099006)(261022115727099003)(261028144727099003)(261102123227099003)(261021133027099003)(261021123027099003)(261021135927099003)(261021121427099003)(261021130227099003)(261026121527099003)(261026140227099003)(261026135527099003)(261022113327099003)(261022105027099003)(261022075727099003)(261026130827099003)(261009223027099003)(11063799006)(4143699003)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DB8PR10MB3178.EURPRD10.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(1800799024)(23010399003)(11063799006)(6133799003)(261009223027099003)(18002099003)(22082099003)(55112099003)(56012099006)(10067099003)(261022115727099003)(261028144727099003)(261026140227099003)(261021121427099003)(261022105027099003)(261022075727099003)(261026121527099003)(261102123227099003)(261021123027099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?RmhVakhza281bHVXSXZWc3ZocHNGWW9xdWpRMTNZdUxBcUpiQkM3VmlPM1V0?=
- =?utf-8?B?YmNsLzJWVCtBOWRFazFmU09DeXN4aWR5cldwbVk0ODVmdFhUL0RCUXZHek1F?=
- =?utf-8?B?TFlRbEtCd1IyOTRiZnZvMXBjRDJWeFpYNTJJSWhwMGZWdm5oRWh6eVN1MnZ6?=
- =?utf-8?B?YjdEZkxNV25Udi8zMy9OdzBkYXBvNCt1YXFUTFNzcG4rVTk0WUVFR3ZYeUI4?=
- =?utf-8?B?RXgvSVJPZG14bnp1dW9YMXRtQi9JR0RmQ2NqSTlsMnRzNDhnYStSQlBTdkl2?=
- =?utf-8?B?Y3gzMXJOMWZ2MHdQUUVXTllOS04xQllNTm1uSzk4WHRmamJyTTVMMjlIUS9V?=
- =?utf-8?B?emhpQmRVeEJmOHl3OFJFZ3BvMkRUMmlDa2lCK0lXeW1IMXZCUGJYbEFzQ2Qx?=
- =?utf-8?B?dUlyZVJtSG50b256QVY1U3BkeW56MDdzQUg5K2prc2c1OFV3dWkwTVBwdElE?=
- =?utf-8?B?MS8yQlNSYS9oY0JZTDE1K0JmdFVPMjRGUGladG1VOHIxYTVHZXJsVmcxY2sy?=
- =?utf-8?B?bUgvV1BGci9IT280RUdzSXF4SzZuZlY3eXpXRURtRjgwSHJtVmtNMlY3d1JJ?=
- =?utf-8?B?WGc0TUhLSFVYMThBZ291RDc2VWhDUkJ6bm5yNFFUS3pyQ3diUDRBZFp2bzl4?=
- =?utf-8?B?aC9MVmM3RVNZSUhpWXBqN1l4bllhTWxXRWdzZWh2dUdaQ0FCVGxmZmNxTzJO?=
- =?utf-8?B?Si9aU2MrU2ZvMTZPbHVYWElPRGVOVXJrdnYvUGhQb0dia0E4dHlITDdNRVhK?=
- =?utf-8?B?YVowQUgwd0NhbE9TNHJ1VDUva0ZkbDBrRmY5R0NoT2hadGFta3VJWkY3dUpz?=
- =?utf-8?B?QlNNWE8wbHRmSlhNLzlXSUp2WHNTbXhQS3h4N1Uxd29IRnVQM1ZsQTI4dEVH?=
- =?utf-8?B?d0tva2dIR09IUk1CSXFqWE1QRUt5K0ZmOCtSQU5EcWlaOHpVM2x0WUlXT0Vn?=
- =?utf-8?B?MEJtb0wyNk5JdUYyMU1WSTdNUjZxd3VoZTJwbWdSaENmVFg2K1l5SEJuSGIy?=
- =?utf-8?B?bjBzRVVQUy9sZGp4QmpJcGNTMTh5TlJoVHl5cWo5TkdBNGpZZ2xmcktpSXpY?=
- =?utf-8?B?bEcva2dZT2NrbXJza1NCeURlL1NXN0xwcDFJR3lXb1ZIdGJpamF6S2pxTUhM?=
- =?utf-8?B?bFNrSDNhSkRRR0xQejZqSDdPbjhGOENISllrajYxamJKVFNsN09VV0pCVEdI?=
- =?utf-8?B?SmN5MXh3TWtUMkdyYTJUWmlZczV3dDJXRXlpNFBJR25sYnk2YTdzcDVFVmZy?=
- =?utf-8?B?Wm5McTRtVFBsTWdzbjdRMjBjclROZXJwYVovWFM5UUlVaDRFRWw2ZFFVNFE0?=
- =?utf-8?B?bERjbmZ5MEhteXRLbExQVmJhVGxYYmtjQlRENVNQYkxWY0xYeHQ4N1JtTWpG?=
- =?utf-8?B?S2tFYnlib3JvWFp4aklYNlpoMEl2c0VwalczWFhpcDZEU3RFei90ZmdZclUz?=
- =?utf-8?B?VFF5K3lQWHlxWTV3dVY4ZFBmanN1N25RVHdtTDZXSUlTdE9QaDZaRktYQ01Q?=
- =?utf-8?B?ZVhJM3c0ZXFzYUlnblowOXpyL2lydXpKVzdMeFRFcWxRK3JlanI0c28vcExm?=
- =?utf-8?B?WEJjdFBYVjZUbE1DcmhhTnN1MHl1bkt1czM2cExHNlViV1RHY3VZQnNTTHBP?=
- =?utf-8?B?SktEemc2eC9yMkRlcEtmdDh2K3BpMlZGbDdtZnRZNW51RlIwTFVUWW9oNEZX?=
- =?utf-8?B?OStCVStYb0EwTmxQSDJiY1BTY0Q0K2VZRVBGcUt4RmtCeUx0M1l0eWlYQlRV?=
- =?utf-8?B?LzJ5aExreklWSUcyTFVHbGdTTGVYZXlrNEZGdXdRVmRuNWtSQ1B4eWh3TmNH?=
- =?utf-8?B?Z21pbnZ1Z3NBSC9uZ2J4d0NWbDB6aDREenFNbDN5L3Z6ek5kMkJqN3FrQTFu?=
- =?utf-8?B?cXNwNzQyeDgxUW1BbkR6dzlIK3p3bTRsb3RmeHFscGdveDFsNmxENTFHVk1s?=
- =?utf-8?B?MzhUU0JQSlF3ZTg1UUc5UkFCdm9Dcy9vVU1SVWRVeFdFbUplaDJvN20xcEY5?=
- =?utf-8?B?NkcxQ0JyOTZudkNjRk5pRXpCcTFiYWhvd3RuUDZOYnhKa2NNSzN6eVhkMExv?=
- =?utf-8?B?OHc4RDNJMlBSRVdVUGRpeVRIT0lFNCtpOGFjcTBnZ294dnpONzVHK0g0RjE1?=
- =?utf-8?B?aTFzazNaYmFSY0cxRTNGWUFHRlhNa1c3ZzEzYVBOQ1pPaEtTS2NYSDh4WFZr?=
- =?utf-8?B?cEw5akdvRHhvZHlxTVJCRzAyUU1RMzloZEZIbmVxcDFGT0dDbGV5WGZ0Ti92?=
- =?utf-8?B?SGZUWmZITk9CS2NZZmZjZFVlRHVNeVVQUXFCNUV0ZVJtSW9lUWJ2MThZbXZ1?=
- =?utf-8?B?NzNVN3lRV3dFUnlCcjhNdXZuaHY4ZmQ2aGdOSjhWSjVRKzRMWjRydz09?=
+	=?us-ascii?Q?NMAEWKXxKhKKmjF0Ou6iR04OdaV2qZUgnLCPxqbFF60MpskRIFpuwQFeEXqk?=
+ =?us-ascii?Q?B0xAnLQijeKwYa6qEbXAViW7Zw4ChrcAXp/WRdE6iCOK+vK9xo5Oeqt8SIx6?=
+ =?us-ascii?Q?/Ak6Vz7zUgEprYZlQj/00QFtXcSHkPHzs66mHZD5Rk+d0lSXoUmGX9TLJkvH?=
+ =?us-ascii?Q?plTEYbdAKKUazfTrd/hlf2Gi6vudzD/MlA5FmMrQD/BzINsWqTahxI0gkbcu?=
+ =?us-ascii?Q?AxeyFyuw3vFzySSehRDWLQy/83ylyiCOb9M2/l8kPamHU0SHicvGSiBMQ67U?=
+ =?us-ascii?Q?vzRUvDw5nAQ4WA/K866SQsOJ917CVEsYLNVLNbMe/EPEJngYpsAgqTFq0qHa?=
+ =?us-ascii?Q?m2u78vjJzTWWJ/id/6SgWhxixSIyuJ3ZEJ2dKvKL+cWWNxrHvu87qCro3Gz1?=
+ =?us-ascii?Q?dZJnHRSHlTynd3fxXYaCLZiixU4W6xNKUvMv9oRPZ4s3vjFRwiO1xdylw8ah?=
+ =?us-ascii?Q?Gqp/iwDNDu09Z/v12ZDD49RMmOPaeTHR+M+lMgYEVFe8TfBIjw+44lIuMDNZ?=
+ =?us-ascii?Q?HImSnRltxK/MkXWW2LFuBS06klqKR5CQIWs4O00qeIKZ0LV4wMmRNxrV/9+0?=
+ =?us-ascii?Q?cxBsG5Ij0CfOilJq87jRIeJoKBZ7MtIiFUwHiiCg95ok5npgxuMzWtrXpMpJ?=
+ =?us-ascii?Q?8vVOtVrPX4+6A81EkVCG9NwpnGCWRYU8osCVur/TlDAEXcqN/rzahllSPxt+?=
+ =?us-ascii?Q?H81mqkTJCiulbsUgw5GLIoAOSL2WXcXkQnI1qmPqURVVrL7WK91lw4PMLkMX?=
+ =?us-ascii?Q?R1uaYdnufWd7nbMILsaHz+AJ/Sjeo4ktxWlINhn4BYCXCZH4/4bLJUCK68dN?=
+ =?us-ascii?Q?VPawJzl5PKiqn3zUm/ciFyfzxUVzyXo65bjcyM900QnMSAhBlP62t6kGhbKA?=
+ =?us-ascii?Q?ff/l4fffy9VGxKiyfuwveaHS6gtZE/uyobwW+bqDWC/7J+2UlIksMAZAYD8o?=
+ =?us-ascii?Q?94kDtuYwg373aFCEGqnErJzoIFw0gAnl7SB37KuO8LH1vFKw8tZsRwXO1lxe?=
+ =?us-ascii?Q?fjbmqLZN5iuMUJAquKJnALEGCzZrmhpvm6WcV2NGdaposVgj3CHAzNbnjKrt?=
+ =?us-ascii?Q?/wfcb6cqNIeD4V1wuyD2B8A3+iIqeB2sAx/ZzK3sBTbeHLF56vUyfhEq7Ndz?=
+ =?us-ascii?Q?rkw9qMV/WzZE+T+TnkhqGd1PvpVZ0SWsCORYN91mtwgEi0pMqt+ZUnkujicN?=
+ =?us-ascii?Q?CVHwev96SfpAvunir8iZzxxzjneUSIeKP9210CL8IdtjgU2fFfC7PgsGtuyi?=
+ =?us-ascii?Q?v9EJ34Nm5S1U13vWeeChrmxzFKOt1D02vlus8Nam/wT/cqmbun+QK017BiyY?=
+ =?us-ascii?Q?xagqx2ybedExXxSRQz39juDswuULeJ/DUnxxDo2hJjRw7zM8mMzfmiXuTg03?=
+ =?us-ascii?Q?6O+1lTUqHjqXumh505eUMs2uLfwnlReXZwwlskVpApHaJ6olrKzRoDDqqelI?=
+ =?us-ascii?Q?XSCpd5+wgWo2OH9ibatEeCCIG4xl1Eya32hNpos4wZkwXfmnuG4ysXgmlb2q?=
+ =?us-ascii?Q?e+7lzYrgqwMGcvvyahNxCP+qss016b46mJ2LuJ6eicpiYlYt7//fxiWysSdE?=
+ =?us-ascii?Q?AIsEMQftVxX7o3YmbWhfUeR59jv4veEcPzB3uPBTLb7PbLOV3oZyG4seoIAj?=
+ =?us-ascii?Q?isrhG730KdqRCym3emsIrVaSDLVWjOQ0frJcvB90Nk1eyc614dTfhHjcq26C?=
+ =?us-ascii?Q?UNRszAJOMmFnuk5vn4hFTyFNqDUXFMJw6vDMw6+gw0OBpgYrVlRTUcnDE44K?=
+ =?us-ascii?Q?mm/WO4sJHhSSL6c2ZyibVLYct0Vkdgw=3D?=
 X-OriginatorOrg: siemens.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 89b8f96d-095f-4f7d-6ef9-08df5129785b
-X-MS-Exchange-CrossTenant-AuthSource: AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-Network-Message-Id: a94d3c7f-fded-4b8c-76ff-08df513851a4
+X-MS-Exchange-CrossTenant-AuthSource: DB8PR10MB3178.EURPRD10.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 10:37:46.5791
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 12:24:04.1070
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 38ae3bcd-9579-4fd4-adda-b42e1495d55a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: zyMJiT1oojSY3Ph+ywRmiDa3Fq8KWDUdhCe4FZ8RZqs8hD2s6kHHikRH105vGDujhoqJXEtYHBKJpGuIrV1YKg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR10MB8485
+X-MS-Exchange-CrossTenant-UserPrincipalName: GNaEofZLd4NtencqTkfughB34aU1dfIvwFUZaMVT5Ve1bQ7GjoQ9SSrOta50MPxAvaqaJXgdL+YD2Tp1n+q4dbXM+T4g59estBX7Y9D2n+Q=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS4PR10MB5800
 
-On 30.11.26 13:52, Tobias Schaffner wrote:
-> With LATENCY_REPORT=true, run-lava-tests.sh ends with latency-report.sh.
-> It reports the worst-case latency of latency or latmus as JUnit test
-> long-term-latency, keeps a history per build and job in S3, plots it
-> and fails a run more than LATENCY_MAX_INCREASE_PERCENT (20) above the
-> median of more than 5 results. Failed runs are not uploaded; to accept
-> an increase, move the history file away. Runs without a result fail.
-> 
-> Signed-off-by: Tobias Schaffner <tobias.schaffner@siemens.com>
-> ---
->  scripts/latency-report.sh | 101 ++++++++++++++++++++++++++++++++++++++
->  scripts/run-lava-tests.sh |  11 ++++-
->  2 files changed, 110 insertions(+), 2 deletions(-)
->  create mode 100755 scripts/latency-report.sh
-> 
-> diff --git a/scripts/latency-report.sh b/scripts/latency-report.sh
-> new file mode 100755
-> index 0000000..959fab6
-> --- /dev/null
-> +++ b/scripts/latency-report.sh
-> @@ -0,0 +1,101 @@
-> +#!/bin/sh
-> +#
-> +# Xenomai Real-Time System
-> +#
-> +# Copyright (c) Siemens AG, 2026
-> +#
-> +# Authors:
-> +#  Tobias Schaffner <tobias.schaffner@siemens.com>
-> +#
-> +# SPDX-License-Identifier: MIT
-> +#
-> +# Usage: latency-report.sh <target> <exit status of the LAVA job> <LAVA log file>
-> +#
-> +# Reports the worst-case latency of a run in latency.xml, keeps its history
-> +# in S3 and fails on regressions. The result of a failed job is not uploaded.
-> +#
-> +set -e
-> +TARGET=$1
-> +MIN_RESULTS=5
-> +
-> +# "lat max" of the RTS summary line printed by latency and latmus
-> +get_worst_case_latency()
-> +{
-> +	grep -ao 'RTS|[^|]*|[^|]*|[^|]*' "$1" | tail -n 1 | cut -d'|' -f4 |
-> +		tr -d ' ' | grep -E '^-?[0-9]+\.[0-9]+$'
-> +}
-> +
-> +get_latency_history()
-> +{
-> +	aws s3 cp "${latency_url}" latency.csv 2> aws.err && return 0
-> +	cat aws.err
-> +	# a missing file means a new job; without s3:ListBucket, S3 reports it as 403
-> +	grep -q "(404)" aws.err
-> +	echo "date,pipeline_id,job_id,build,commit,worst_case_latency_us" > latency.csv
-> +}
-> +
-> +get_median_latency()
-> +{
-> +	tail -n +2 latency.csv | cut -d, -f6 | sort -n |
-> +		awk '{ v[NR] = $1 }
-> +		     END { if (NR) print NR % 2 ? v[(NR + 1) / 2] : (v[NR / 2] + v[NR / 2 + 1]) / 2 }'
-> +}
-> +
-> +# more than max_increase percent above the median of all results
-> +is_latency_regression()
-> +{
-> +	results=$(tail -n +2 latency.csv | wc -l)
-> +	if [ "$results" -le "$MIN_RESULTS" ]; then
-> +		echo "only ${results} results in the history - latency not checked"
-> +		return 1
-> +	fi
-> +	median=$(get_median_latency)
-> +	awk -v w="$wcl" -v m="$median" -v p="$max_increase" 'BEGIN { exit !(w > m * (1 + p / 100)) }'
-> +}
-> +
-> +# the history, with the result of this run highlighted
-> +plot_latency_history()
-> +{
-> +	gnuplot <<-EOF
-> +	set terminal png size 1000,400; set output 'latency.png'
-> +	set title '${BUILD_IDENTIFIER} ${CI_JOB_NAME}'; set key outside
-> +	set datafile separator ','
-> +	stats 'latency.csv' skip 1 using 6 nooutput
-> +	set ylabel 'worst-case latency (us)'; set yrange [STATS_min - 10:STATS_max + 10]
-> +	set xdata time; set timefmt '%Y-%m-%dT%H:%M:%SZ'
-> +	set format x "%m-%d\\n%H:%M"
-> +	plot 'latency.csv' skip 1 using 1:6 with linespoints title 'history', \
-> +	     '< tail -n 1 latency.csv' using 1:6 with points pt 7 ps 2 title 'this run'
-> +	EOF
-> +}
-> +
-> +write_latency_report()
-> +{
-> +	job_status=$2
-> +	latency_url="${LATENCY_RESULTS_URL:-s3://xenomai-images-artifacts/latency}/${BUILD_IDENTIFIER}_${CI_JOB_NAME_SLUG}.csv"
-> +	max_increase="${LATENCY_MAX_INCREASE_PERCENT:-20}"
-> +	wcl=$(get_worst_case_latency "$3") || { echo "no latency result found in $3"; exit 1; }
-> +	get_latency_history
-> +
-> +	failure=""
-> +	if is_latency_regression; then
-> +		failure="${wcl} us is more than ${max_increase}% above the median of ${median} us"
-> +		echo "FAILED: ${failure}"
-> +	fi
-> +
-> +	# the job artifacts show the result of this run also when it is not uploaded
-> +	echo "$(date -u +%FT%TZ),${CI_PIPELINE_ID},${CI_JOB_ID},${BUILD_IDENTIFIER},${CI_COMMIT_SHA},${wcl}" >> latency.csv
+The QEMU jobs are unstable on the shared LAVA workers. In addition, only
+two QEMU instances are available in the LAVA lab and its workers are
+often busy with other jobs, so the QEMU tests wait a long time for
+results and slow down the pipeline runs.
 
-So this is recording every run, never cutting off historic ones, right?
-Not an issue in the foreseeable future, just to clarify the logic. Might
-be worth a note in the commit message or documentation (see below).
+Replace the lava-test jobs of the QEMU targets (amd64, arm64, armhf and
+riscv64) with lava-local-test jobs, which run the same job definitions
+in the lavacli container on the CI runner. The jobs keep the rules of the
+removed jobs, including LAVA_TESTS_ENABLED and the kernel selection with
+KERNEL_VERSION_WITH_QEMU. Results are published as JUnit report and logs.
+The boards still use the remote LAVA server.
 
-> +	plot_latency_history || echo "cannot plot the latency history"
-> +	echo "${TARGET} worst-case latency: ${wcl} us"
-> +	printf '<?xml version="1.0" encoding="UTF-8"?>\n<testsuites><testsuite name="latency"><testcase classname="long-term-latency" name="long-term-latency">%s<system-out>worst-case latency: %s us</system-out></testcase></testsuite></testsuites>\n' \
-> +		"${failure:+<failure message=\"${failure}\"/>}" "${wcl}" > latency.xml
-> +
-> +	[ -z "$failure" ]
-> +	if [ "$job_status" -ne 0 ]; then
-> +		echo "job failed - latency not added to ${latency_url}"
-> +		return
-> +	fi
-> +	aws s3 cp latency.csv "${latency_url}"
-> +}
-> +
-> +write_latency_report "$@"
-> diff --git a/scripts/run-lava-tests.sh b/scripts/run-lava-tests.sh
-> index f8c070a..5a9b5c0 100755
-> --- a/scripts/run-lava-tests.sh
-> +++ b/scripts/run-lava-tests.sh
-> @@ -82,7 +82,8 @@ echo "Submit lava job"
->  test_id=$(lavacli jobs submit "${template}")
->  echo "URL: ${lava_master_uri}/scheduler/job/${test_id}"
->  
-> -lavacli jobs logs "${test_id}"
-> +{ lavacli jobs logs "${test_id}" || touch lava.failed; } | tee lava.log
-> +[ ! -f lava.failed ]
->  lavacli results "${test_id}"
->  
->  # add test report download
-> @@ -93,6 +94,12 @@ url="${api}/${auth}"
->  curl --silent --retry 3 "${url}" -o report.xml
->  
->  # change return code to generate a error in gitlab-ci if a test is failed
-> +job_status=0
->  if xmlstarlet sel -t  -v "/testsuites/testsuite/testcase[@name='job']/failure/@type" report.xml; then
-> -	exit 1
-> +	job_status=1
->  fi
-> +
-> +if [ "${LATENCY_REPORT}" = "true" ]; then
-> +	"$(dirname "$0")"/latency-report.sh "${TARGET}" "${job_status}" lava.log || job_status=$?
-> +fi
-> +exit "${job_status}"
+Infrastructure requirement: the amd64 test runs with -enable-kvm and needs
+/dev/kvm in the job.
 
-I chatted with the LLM about it, and that raised some
-questions/concerns/suggestions:
+Signed-off-by: Quirin Gylstorff <quirin.gylstorff@siemens.com>
+---
+ ci/lib/gitlab-ci-base.yml | 82 +++++++++++++++++++++++++--------------
+ ci/lib/kernel/4_19.yml    | 12 +++---
+ ci/lib/kernel/5_10.yml    | 12 +++---
+ ci/lib/kernel/5_15.yml    | 12 +++---
+ ci/lib/kernel/6_1.yml     | 12 +++---
+ ci/lib/kernel/6_12.yml    | 12 +++---
+ ci/lib/kernel/6_18.yml    | 12 +++---
+ ci/lib/kernel/head.yml    | 16 ++++----
+ tests/README.md           | 32 +++++++++++++++
+ 9 files changed, 129 insertions(+), 73 deletions(-)
 
-- " A 403 on the first run blocks the job forever. get_latency_history()
-  only treats (404) as "new job". The script's own comment notes that
-  without s3:ListBucket, a missing object comes back as 403. In that
-  case the first run fails, no history is ever created, and every later
-  run fails the same way. Either state s3:ListBucket on the latency/
-  prefix as a required permission, or handle the 403 case deliberately."
-  - please check
-
-- " Missing documentation. tests/README.md has a "CI Variables" section,
-  which should list LATENCY_REPORT, LATENCY_RESULTS_URL and
-  LATENCY_MAX_INCREASE_PERCENT. It should also describe the required S3
-  permissions and the reset procedure ("move the history file away"),
-  which is currently only in the commit message. It is also worth asking
-  whether any bucket lifecycle rule could expire the latency/ prefix,
-  which would silently reset the history." - ack
-
-- "History can't say what was tested:  The commit column records the
-  xenomai-images commit, which barely changes between scheduled runs.
-  The kernel and Xenomai revisions actually tested are not recorded. The
-  pipeline and job IDs only allow tracing back as long as those logs are
-  kept." - this is indeed a very important aspect to reconsider. Results
-  should be keyed by Xenomai (cobalt, libevl?) + kernel major version.
-  And we may provide some tooling to generate an overview over all
-  versions after doing major updates.
-
-Then the LLM was concerned about the 20% - or whatever we will select
-globally(!) - threshold. It could be too small for some boards, to high
-for others. And I would add to that that I'm also concerned about the
-measurement itself. We do the median over all measurements. If we once
-improve some configuration, it will take a very long time to define the
-new numbers as the new reference - old ones will initially dominate results.
-
-Jan
-
+diff --git a/ci/lib/gitlab-ci-base.yml b/ci/lib/gitlab-ci-base.yml
+index 3516ab3..c6265e6 100644
+--- a/ci/lib/gitlab-ci-base.yml
++++ b/ci/lib/gitlab-ci-base.yml
+@@ -118,30 +118,74 @@ default:
+   rules:
+     - if: '$LAVA_TESTS_ENABLED == "true"'
+ 
+-.test-qemu-rules: &test-qemu-rules
++.local-test-qemu-rules: &local-test-qemu-rules
+   - if: '$LAVA_TESTS_ENABLED != "true"'
+     when: never
+   - if: '$KERNEL_VERSION == $KERNEL_VERSION_WITH_QEMU'
+   - if: '$ALL_QEMU_JOBS == "true"'
+ 
+-.test-qemu:
+-  extends: .test
++.lava-local-test:
++  stage: test
++  image: $CONTAINER_REGISTRY/xenomai/xenomai-images/lavacli
++  tags:
++    - build
++  timeout: 2h
++  before_script:
++    - |
++      echo "--- KVM"
++      ls -l /dev/kvm || true
++      grep -m1 -ow hypervisor /proc/cpuinfo || true
++      # jobs that request -enable-kvm fail in lava-ci-run if /dev/kvm is missing
++  script:
++    - scripts/run-local-lava-tests.sh ${TARGET}
++  artifacts:
++    when: always
++    reports:
++      junit:
++        - report.xml
++    paths:
++      - lava-out/
++    expire_in: 1 week
++
++.lava-local-test-qemu:
++  extends: .lava-local-test
+   variables:
+     ADDITIONAL_XENO_TEST_ARGS: "--vm"
+     ADDITIONAL_TEST_TIMEOUT_MINUTES: 25
+   rules:
+-    - *test-qemu-rules
++    - *local-test-qemu-rules
+ 
+-.build:qemu-amd64:
+-  extends: .build-qemu
++.lava-local-test:qemu-amd64:
++  extends: .lava-local-test-qemu
+   variables:
+     TARGET: qemu-amd64
+-    CACHE_ARCH: amd64
+ 
+-.lava-test:qemu-amd64:
+-  extends: .test-qemu
++# non-x86 guests are emulated (no KVM), expect long run times
++.lava-local-test:qemu-armhf:
++  extends: .lava-local-test-qemu
++  variables:
++    TARGET: qemu-armhf
++
++.lava-local-test:qemu-arm64:
++  extends: .lava-local-test-qemu
++  variables:
++    TARGET: qemu-arm64
++
++.lava-local-test:qemu-riscv64:
++  extends: .lava-local-test-qemu
++  variables:
++    TARGET: qemu-riscv64
++    EVL_TESTS_SKIP_PATTERN: "ptrace-sync"
++  rules:
++    - if: '$XENOMAI_VERSION != "4-next"'
++      when: never
++    - *local-test-qemu-rules
++
++.build:qemu-amd64:
++  extends: .build-qemu
+   variables:
+     TARGET: qemu-amd64
++    CACHE_ARCH: amd64
+ 
+ .build:qemu-armhf:
+   extends: .build-qemu
+@@ -149,22 +193,12 @@ default:
+     TARGET: qemu-armhf
+     CACHE_ARCH: armhf
+ 
+-.lava-test:qemu-armhf:
+-  extends: .test-qemu
+-  variables:
+-    TARGET: qemu-armhf
+-
+ .build:qemu-arm64:
+   extends: .build-qemu
+   variables:
+     TARGET: qemu-arm64
+     CACHE_ARCH: arm64
+ 
+-.lava-test:qemu-arm64:
+-  extends: .test-qemu
+-  variables:
+-    TARGET: qemu-arm64
+-
+ .build:qemu-riscv64:
+   extends: .build-qemu
+   variables:
+@@ -175,16 +209,6 @@ default:
+       when: never
+     - *build-qemu-rules
+ 
+-.lava-test:qemu-riscv64:
+-  extends: .test-qemu
+-  variables:
+-    TARGET: qemu-riscv64
+-    EVL_TESTS_SKIP_PATTERN: "ptrace-sync"
+-  rules:
+-    - if: '$XENOMAI_VERSION != "4-next"'
+-      when: never
+-    - *test-qemu-rules
+-
+ .build:hikey:
+   extends: .build
+   variables:
+diff --git a/ci/lib/kernel/4_19.yml b/ci/lib/kernel/4_19.yml
+index d0e532f..175be39 100644
+--- a/ci/lib/kernel/4_19.yml
++++ b/ci/lib/kernel/4_19.yml
+@@ -16,9 +16,9 @@ build-4.19:qemu-amd64:
+     KERNEL_VERSION: "4.19"
+     CACHE_KERNEL: ipipe-x86
+ 
+-lava-test-4.19:qemu-amd64:
++lava-local-test-4.19:qemu-amd64:
+   needs: [ "build-4.19:qemu-amd64" ]
+-  extends: .lava-test:qemu-amd64
++  extends: .lava-local-test:qemu-amd64
+   variables:
+     KERNEL_VERSION: "4.19"
+ 
+@@ -29,9 +29,9 @@ build-4.19:qemu-armhf:
+     KERNEL_VERSION: "4.19"
+     CACHE_KERNEL: ipipe-arm
+ 
+-lava-test-4.19:qemu-armhf:
++lava-local-test-4.19:qemu-armhf:
+   needs: [ "build-4.19:qemu-armhf" ]
+-  extends: .lava-test:qemu-armhf
++  extends: .lava-local-test:qemu-armhf
+   variables:
+     KERNEL_VERSION: "4.19"
+ 
+@@ -42,9 +42,9 @@ build-4.19:qemu-arm64:
+     KERNEL_VERSION: "4.19"
+     CACHE_KERNEL: ipipe-arm64
+ 
+-lava-test-4.19:qemu-arm64:
++lava-local-test-4.19:qemu-arm64:
+   needs: [ "build-4.19:qemu-arm64" ]
+-  extends: .lava-test:qemu-arm64
++  extends: .lava-local-test:qemu-arm64
+   variables:
+     KERNEL_VERSION: "4.19"
+ 
+diff --git a/ci/lib/kernel/5_10.yml b/ci/lib/kernel/5_10.yml
+index 5561e6b..9406ede 100644
+--- a/ci/lib/kernel/5_10.yml
++++ b/ci/lib/kernel/5_10.yml
+@@ -16,9 +16,9 @@ build-5.10:qemu-amd64:
+     KERNEL_VERSION: "5.10"
+     CACHE_KERNEL: dovetail
+ 
+-lava-test-5.10:qemu-amd64:
++lava-local-test-5.10:qemu-amd64:
+   needs: [ "build-5.10:qemu-amd64" ]
+-  extends: .lava-test:qemu-amd64
++  extends: .lava-local-test:qemu-amd64
+   variables:
+     KERNEL_VERSION: "5.10"
+ 
+@@ -29,9 +29,9 @@ build-5.10:qemu-armhf:
+     KERNEL_VERSION: "5.10"
+     CACHE_KERNEL: dovetail
+ 
+-lava-test-5.10:qemu-armhf:
++lava-local-test-5.10:qemu-armhf:
+   needs: [ "build-5.10:qemu-armhf" ]
+-  extends: .lava-test:qemu-armhf
++  extends: .lava-local-test:qemu-armhf
+   variables:
+     KERNEL_VERSION: "5.10"
+ 
+@@ -42,9 +42,9 @@ build-5.10:qemu-arm64:
+     KERNEL_VERSION: "5.10"
+     CACHE_KERNEL: dovetail
+ 
+-lava-test-5.10:qemu-arm64:
++lava-local-test-5.10:qemu-arm64:
+   needs: [ "build-5.10:qemu-arm64" ]
+-  extends: .lava-test:qemu-arm64
++  extends: .lava-local-test:qemu-arm64
+   variables:
+     KERNEL_VERSION: "5.10"
+ 
+diff --git a/ci/lib/kernel/5_15.yml b/ci/lib/kernel/5_15.yml
+index 768200c..5f87b51 100644
+--- a/ci/lib/kernel/5_15.yml
++++ b/ci/lib/kernel/5_15.yml
+@@ -16,9 +16,9 @@ build-5.15:qemu-amd64:
+     KERNEL_VERSION: "5.15"
+     CACHE_KERNEL: dovetail
+ 
+-lava-test-5.15:qemu-amd64:
++lava-local-test-5.15:qemu-amd64:
+   needs: [ "build-5.15:qemu-amd64" ]
+-  extends: .lava-test:qemu-amd64
++  extends: .lava-local-test:qemu-amd64
+   variables:
+     KERNEL_VERSION: "5.15"
+ 
+@@ -29,9 +29,9 @@ build-5.15:qemu-armhf:
+     KERNEL_VERSION: "5.15"
+     CACHE_KERNEL: dovetail
+ 
+-lava-test-5.15:qemu-armhf:
++lava-local-test-5.15:qemu-armhf:
+   needs: [ "build-5.15:qemu-armhf" ]
+-  extends: .lava-test:qemu-armhf
++  extends: .lava-local-test:qemu-armhf
+   variables:
+     KERNEL_VERSION: "5.15"
+ 
+@@ -42,9 +42,9 @@ build-5.15:qemu-arm64:
+     KERNEL_VERSION: "5.15"
+     CACHE_KERNEL: dovetail
+ 
+-lava-test-5.15:qemu-arm64:
++lava-local-test-5.15:qemu-arm64:
+   needs: [ "build-5.15:qemu-arm64" ]
+-  extends: .lava-test:qemu-arm64
++  extends: .lava-local-test:qemu-arm64
+   variables:
+     KERNEL_VERSION: "5.15"
+ 
+diff --git a/ci/lib/kernel/6_1.yml b/ci/lib/kernel/6_1.yml
+index e79365e..daac943 100644
+--- a/ci/lib/kernel/6_1.yml
++++ b/ci/lib/kernel/6_1.yml
+@@ -16,9 +16,9 @@ build-6.1:qemu-amd64:
+     KERNEL_VERSION: "6.1"
+     CACHE_KERNEL: dovetail
+ 
+-lava-test-6.1:qemu-amd64:
++lava-local-test-6.1:qemu-amd64:
+   needs: [ "build-6.1:qemu-amd64" ]
+-  extends: .lava-test:qemu-amd64
++  extends: .lava-local-test:qemu-amd64
+   variables:
+     KERNEL_VERSION: "6.1"
+ 
+@@ -29,9 +29,9 @@ build-6.1:qemu-armhf:
+     KERNEL_VERSION: "6.1"
+     CACHE_KERNEL: dovetail
+ 
+-lava-test-6.1:qemu-armhf:
++lava-local-test-6.1:qemu-armhf:
+   needs: [ "build-6.1:qemu-armhf" ]
+-  extends: .lava-test:qemu-armhf
++  extends: .lava-local-test:qemu-armhf
+   variables:
+     KERNEL_VERSION: "6.1"
+ 
+@@ -42,9 +42,9 @@ build-6.1:qemu-arm64:
+     KERNEL_VERSION: "6.1"
+     CACHE_KERNEL: dovetail
+ 
+-lava-test-6.1:qemu-arm64:
++lava-local-test-6.1:qemu-arm64:
+   needs: [ "build-6.1:qemu-arm64" ]
+-  extends: .lava-test:qemu-arm64
++  extends: .lava-local-test:qemu-arm64
+   variables:
+     KERNEL_VERSION: "6.1"
+ 
+diff --git a/ci/lib/kernel/6_12.yml b/ci/lib/kernel/6_12.yml
+index a9bed87..e9fb79e 100644
+--- a/ci/lib/kernel/6_12.yml
++++ b/ci/lib/kernel/6_12.yml
+@@ -19,9 +19,9 @@ build-6.12:qemu-amd64:
+     KERNEL_VERSION: "6.12"
+     CACHE_KERNEL: dovetail
+ 
+-lava-test-6.12:qemu-amd64:
++lava-local-test-6.12:qemu-amd64:
+   needs: [ "build-6.12:qemu-amd64" ]
+-  extends: .lava-test:qemu-amd64
++  extends: .lava-local-test:qemu-amd64
+   variables:
+     KERNEL_VERSION: "6.12"
+ 
+@@ -32,9 +32,9 @@ build-6.12:qemu-armhf:
+     KERNEL_VERSION: "6.12"
+     CACHE_KERNEL: dovetail
+ 
+-lava-test-6.12:qemu-armhf:
++lava-local-test-6.12:qemu-armhf:
+   needs: [ "build-6.12:qemu-armhf" ]
+-  extends: .lava-test:qemu-armhf
++  extends: .lava-local-test:qemu-armhf
+   variables:
+     KERNEL_VERSION: "6.12"
+ 
+@@ -45,8 +45,8 @@ build-6.12:qemu-arm64:
+     KERNEL_VERSION: "6.12"
+     CACHE_KERNEL: dovetail
+ 
+-lava-test-6.12:qemu-arm64:
++lava-local-test-6.12:qemu-arm64:
+   needs: [ "build-6.12:qemu-arm64" ]
+-  extends: .lava-test:qemu-arm64
++  extends: .lava-local-test:qemu-arm64
+   variables:
+     KERNEL_VERSION: "6.12"
+diff --git a/ci/lib/kernel/6_18.yml b/ci/lib/kernel/6_18.yml
+index 88e3915..18ec6cf 100644
+--- a/ci/lib/kernel/6_18.yml
++++ b/ci/lib/kernel/6_18.yml
+@@ -16,9 +16,9 @@ build-6.18:qemu-amd64:
+     KERNEL_VERSION: "6.18"
+     CACHE_KERNEL: dovetail
+ 
+-lava-test-6.18:qemu-amd64:
++lava-local-test-6.18:qemu-amd64:
+   needs: [ "build-6.18:qemu-amd64" ]
+-  extends: .lava-test:qemu-amd64
++  extends: .lava-local-test:qemu-amd64
+   variables:
+     KERNEL_VERSION: "6.18"
+ 
+@@ -29,9 +29,9 @@ build-6.18:qemu-armhf:
+     KERNEL_VERSION: "6.18"
+     CACHE_KERNEL: dovetail
+ 
+-lava-test-6.18:qemu-armhf:
++lava-local-test-6.18:qemu-armhf:
+   needs: [ "build-6.18:qemu-armhf" ]
+-  extends: .lava-test:qemu-armhf
++  extends: .lava-local-test:qemu-armhf
+   variables:
+     KERNEL_VERSION: "6.18"
+ 
+@@ -42,9 +42,9 @@ build-6.18:qemu-arm64:
+     KERNEL_VERSION: "6.18"
+     CACHE_KERNEL: dovetail
+ 
+-lava-test-6.18:qemu-arm64:
++lava-local-test-6.18:qemu-arm64:
+   needs: [ "build-6.18:qemu-arm64" ]
+-  extends: .lava-test:qemu-arm64
++  extends: .lava-local-test:qemu-arm64
+   variables:
+     KERNEL_VERSION: "6.18"
+ 
+diff --git a/ci/lib/kernel/head.yml b/ci/lib/kernel/head.yml
+index e5af966..8572e8c 100644
+--- a/ci/lib/kernel/head.yml
++++ b/ci/lib/kernel/head.yml
+@@ -16,9 +16,9 @@ build-head:qemu-amd64:
+     KERNEL_VERSION: "head"
+     CACHE_KERNEL: dovetail
+ 
+-lava-test-head:qemu-amd64:
++lava-local-test-head:qemu-amd64:
+   needs: [ "build-head:qemu-amd64" ]
+-  extends: .lava-test:qemu-amd64
++  extends: .lava-local-test:qemu-amd64
+   variables:
+     KERNEL_VERSION: "head"
+ 
+@@ -29,9 +29,9 @@ build-head:qemu-armhf:
+     KERNEL_VERSION: "head"
+     CACHE_KERNEL: dovetail
+ 
+-lava-test-head:qemu-armhf:
++lava-local-test-head:qemu-armhf:
+   needs: [ "build-head:qemu-armhf" ]
+-  extends: .lava-test:qemu-armhf
++  extends: .lava-local-test:qemu-armhf
+   variables:
+     KERNEL_VERSION: "head"
+ 
+@@ -42,9 +42,9 @@ build-head:qemu-arm64:
+     KERNEL_VERSION: "head"
+     CACHE_KERNEL: dovetail
+ 
+-lava-test-head:qemu-arm64:
++lava-local-test-head:qemu-arm64:
+   needs: [ "build-head:qemu-arm64" ]
+-  extends: .lava-test:qemu-arm64
++  extends: .lava-local-test:qemu-arm64
+   variables:
+     KERNEL_VERSION: "head"
+ 
+@@ -55,9 +55,9 @@ build-head:qemu-riscv64:
+     KERNEL_VERSION: "head"
+     CACHE_KERNEL: evl
+ 
+-lava-test-head:qemu-riscv64:
++lava-local-test-head:qemu-riscv64:
+   needs: [ "build-head:qemu-riscv64" ]
+-  extends: .lava-test:qemu-riscv64
++  extends: .lava-local-test:qemu-riscv64
+   variables:
+     KERNEL_VERSION: "head"
+ 
+diff --git a/tests/README.md b/tests/README.md
+index 5ad52fe..5b599e2 100644
+--- a/tests/README.md
++++ b/tests/README.md
+@@ -22,6 +22,38 @@ After the [LAVA setup](#lava-setup), a test can be deployed with the `lavacli` t
+ lavacli jobs run tests/jobs/xenomai-qemu-amd64.yml
+ ```
+ 
++## Qemu tests on the CI runner
++
++The qemu targets (amd64, arm64, armhf, riscv64) are run without a LAVA server
++with `lava-run` inside the `lavacli` container (`ci/lava-ci`). The job
++`lava-local-test-<kernel>:qemu-<arch>` fails if the test fails, and publishes
++`report.xml` and the logs in `lava-out/`. Physical boards use the remote LAVA
++server.
++
++amd64 runs with `-enable-kvm` and needs `/dev/kvm` in the job: the runners with
++the tag `build` have to provide it, either on bare metal or with nested
++virtualization enabled. The other architectures are emulated without KVM and
++are much slower.
++
++As before, the tests run only if `LAVA_TESTS_ENABLED` is `true`; this applies
++to the qemu tests and to the boards.
++The container is built by running the pipeline
++with `ONLY_RUN=lavacli-container`.
++
++Locally (needs `/dev/kvm` for amd64), with the variables of the CI job set; the
++pipeline id and build identifier select the artifacts of an earlier pipeline. Add `:Z` to the volume on
++SELinux hosts:
++```
++podman run --rm --device /dev/kvm -v $PWD:/w -w /w \
++    -e CI_PIPELINE_ID=<id> -e BUILD_IDENTIFIER=<identifier> \
++    -e ISAR_IMAGE=demo-image \
++    -e ISAR_DISTRIBUTION=xenomai-demo -e TEST_RUNTIME_SECONDS=300 \
++    -e ADDITIONAL_TEST_TIMEOUT_MINUTES=25 \
++    -e TEST_COMMAND="xeno-test -k -l 'dohell -m /tmp 300' --vm" \
++    registry.gitlab.com/xenomai/xenomai-images/lavacli \
++    scripts/run-local-lava-tests.sh qemu-amd64
++```
++
+ # Tests
+ 
+ Currently, the following tests are executed on each target:
 -- 
-Siemens AG, Foundational Technologies
-Linux Expert Center
+2.47.3
+
