@@ -1,54 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.65.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.65.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796278976;
-	b=x8aTF8Io6by6YdY7+t0pxURjxfl5mCLPfDIVWWl6h0AwxfZXshj3v+uaL1+fnV2js9Go
-	 Q9jcNyFdTZib4IO8z1At9i+d5LD+2WuMJcHSy6Q52WmuLxYUpeef8IQUDZ44Me7euNdNx
-	 mS+naRNIqitUB5aVKTDR/ETXG06RYdlBlLxaLUduI77aE729Kg/ECMj6kClKIFKfoOuVW
-	 QFrs9H5CfhNapvAIXrdb2xARv5TkWbw+fiLfQumz/Pr1Imr9Tnl/w/bI8jG3jM501nFxu
-	 YqgroNKGtcOruPXKr1y8SFFJC81k7YTY90RxKWyonlWznDx8zhrI+aF/nEWESGeXUYw==
+	b=T6qoRKok3sMU7qFcoPxddsR/B+snTtRnmx1riy3OwNPepNRf+khoJOjyGcuoHqyveQep
+	 A0b8bzMrVQMa4JXwv2KQyZKHz0otR/2RYP9HlbyMIkPou3YAddzjoYSK/3V02n+Z5VIWQ
+	 vRnWVKSxJtPXBVuO/6Lq4ASjx23Pl3/Jlka7/PDx/Lm0sJK+UNkLIh3qelmAmdal6TNHU
+	 9j7JuelXV8SYW1H/TxoKZfPzWt9Z74Zgic6PL1JjNQHcUGee7QPKMU+8y00Qikz/gikT3
+	 gq3PA2d+y9TODIJ0jRpLnlk0Mur4ovbsP64yXClAHYmcEWhM+tfDR2IlhmMHxuVyQ+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796278976;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Subject:Date:Message-ID:
-	 MIME-Version:Content-Transfer-Encoding:X-Flowmailer-Platform:
-	 Feedback-ID;
-	bh=6Z77egPLQoxwF3FisvyRWnNnVEIq9pxZ+wPiLYVAFLk=;
-	b=EmNXT84QF40T612SeoR2pquuAdaQJzGoY72DreqeCzGOWPto2AdNv4sY84xqwjfb1QjD
-	 PanLUbb+vrVB1UOXUyyW0Wp3H61L9Y+UnYCAQNAIp42q5Q7D78Z4VJWgaL+Xcw+r3KrKV
-	 xBfhBWU8uFmVFQ+5MA+0nZMi84mOFmGq9jedAuNvQwI5gB7kONnXmdmKJYBVmCjgVYviX
-	 wroYMVdAJq1JnOG6gXmEz5q+cD8MdC/IiEufr7eRlGc8LZpM3KCPkcB/OqVPS33AfPezs
-	 Qx3qfHxZ0Os3Z1syvRGEf4rPJTZ1S6n6dDatA6A4fM2iBc8hnbeQJ44YQmWxxdsT94g==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-Flowmailer-Platform:Feedback-ID;
+	bh=/RAb4P3n7asvcsdrwQlLJ3N7WBCmEWlcjO8zqmPLJII=;
+	b=EWA+EzFgeeEIpR3ltDewc5hLM7p1RjK2DaIMyLv2xa6s7ZZYsSUQ1vpO6c9qVDz4h2rD
+	 WAy40C4RfNCJ3LEqNzGfBEnrUpyUl/agxlrrYbRFgPeUqyi3c5Yizle3oM9w3/YQsXMjH
+	 UkYxq1BwMYCaROd3zYO1ghLhNWdOQXQ+zmBtNB9yGhLVs74LnODT7ElEqYOBZFO5B3ntV
+	 SxhzZYPyZOjRA/ULO4Vk6S6HFsvUtNcijfoj7io0IEJcKiEDpeaaEr8LnrI8AGzYhoaEL
+	 1OXsh81GoHywlZZWWBLV41IzcasG4bhmk6DbaeqHut/LaqmGUEAxX8AD5Bg/PfV8c5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=siemens.com;
 	spf=pass smtp.mailfrom=rts-flowmailer.siemens.com;
-	dkim=pass header.d=siemens.com header.i=jan.kiszka@siemens.com header.a=rsa-sha256 header.s=fm1 header.b="c5joML/+";
-	arc=none smtp.remote-ip=185.136.65.228
-Received: from mta-65-228.siemens.flowmailer.net (mta-65-228.siemens.flowmailer.net [185.136.65.228])
+	dkim=pass header.d=siemens.com header.i=jan.kiszka@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=I2fJk1HS;
+	arc=none smtp.remote-ip=185.136.65.226
+Received: from mta-65-226.siemens.flowmailer.net (mta-65-226.siemens.flowmailer.net [185.136.65.226])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5599C606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F62F606A330
 	for <xenomai@lists.linux.dev>; Thu,  3 Dec 2026 06:22:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5599C606A322
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F62F606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rts-flowmailer.siemens.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=jan.kiszka@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=c5joML/+
-Received: by mta-65-228.siemens.flowmailer.net with ESMTPSA id 202612030622478fc88c66b40002076c
+	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=jan.kiszka@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=I2fJk1HS
+Received: by mta-65-226.siemens.flowmailer.net with ESMTPSA id 20261203062247a7fdfc560500020710
         for <xenomai@lists.linux.dev>;
         Thu, 03 Dec 2026 07:22:47 +0100
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
  d=siemens.com; i=jan.kiszka@siemens.com;
- h=from:from:sender:to:to:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:Date:Message-ID:MIME-Version;
- bh=6Z77egPLQoxwF3FisvyRWnNnVEIq9pxZ+wPiLYVAFLk=;
- b=c5joML/+/xOjqHJ4eIE9wS9b0pUzrc2OQPBKZEuso7oUwnFIyGc5gVEvcJRsWSCw8o/eGX
- GzaC3ojeoGq/DpI9nDWtDABpYuXBl8uxBIgcjVPSZZd8bcx0SXCcnHe0gBW8HAs81EGpAuGI
- nIlIfn3OuohwDuyFtKoAmeO2WSID+SMrF2Y3xVTrLYdXF6oVqhXCnkDdDbdUaVkrxuuyfChf
- Y710a6L83Wq+YGaYm3zH5ygkDtIQiayDr2ls+rECc8mvYPoun/NC3YxE6PCkJ7zY3DLCh0Ny
- grM/YmcCRzREL3fEdW7H+pmlPGHPC1bAcDIoSl4pmWRJrRNb+97N/O3g==;
+ h=from:from:sender:to:to:cc:subject:subject:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
+ bh=/RAb4P3n7asvcsdrwQlLJ3N7WBCmEWlcjO8zqmPLJII=;
+ b=I2fJk1HSJtqOnDqjuLTwHcmYpWvEcIxElhn4OX6bV+RAWwmh5iVK83VLgIwGSo37sWxRos
+ rwbvS/QXXQiqfKhDay6p/OMZQpRAQg7XoyQqUJYiT2tPPjkSAB+KVjuxm8BvE42UAviRdqi0
+ jMak+7glyA1zxF/SJ6BySsIGV64PKNbQAt1zpOa6orBlRyXwpYXxPZ0xZwqwNf7KPkqPPGCN
+ UVbfgHefFtcZi0OIQuGCfAuq3i++A4AngNpy26ZOeacVxIjrNeVWst5WR/JcahZIxXDXIQs3
+ v9I26C2YFBENv1jacP4WxIWrK30vN6W+d4x/bawduj9ZgyBvey3Hf3qQ==;
 From: Jan Kiszka <jan.kiszka@siemens.com>
 To: xenomai@lists.linux.dev
-Subject: [xenomai-images][PATCH 0/6] 3.1 retirement, head selection fixes, xenomai 4 fixes, download fix
-Date: Thu,  3 Dec 2026 07:22:40 +0100
-Message-ID: <cover.1796278966.git.jan.kiszka@siemens.com>
+Subject: [xenomai-images][PATCH 4/6] kas: Fix xenomai-4 version selection for linux-head
+Date: Thu,  3 Dec 2026 07:22:44 +0100
+Message-ID: <f1fd6075d44c1d4c43231138844d9c26ec9f8127.1796278966.git.jan.kiszka@siemens.com>
+In-Reply-To: <cover.1796278966.git.jan.kiszka@siemens.com>
+References: <cover.1796278966.git.jan.kiszka@siemens.com>
 X-Mailing-List: xenomai@lists.linux.dev
 List-Id: <xenomai.lists.linux.dev>
 List-Post: <mailto:xenomai@lists.linux.dev>
@@ -62,49 +64,34 @@ Content-Transfer-Encoding: 8bit
 X-Flowmailer-Platform: Siemens
 Feedback-ID: 519:519-294854:519-21489:flowmailer
 
-Most notably is likely the retirement of Xenomai 3.1.x support. Its
-branch is not getting any further updates, so we can reduce our matrix,
-specifically on changes to xenomai-images itself. We are keeping 4.19
-kernel support as 3.2.x is covering it still.
+From: Jan Kiszka <jan.kiszka@siemens.com>
 
-See patches for further details.
+We weren't building the latest EVL kernel due to this missing selection.
 
-Jan
+Signed-off-by: Jan Kiszka <jan.kiszka@siemens.com>
+---
+ kas/opt/linux-head.yaml | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Jan Kiszka (6):
-  Drop Xenomai 3.1 support
-  linux-xenomai: Improve search for latest branches/releases
-  linux-xenomai, libevl: Update to latest releases
-  kas: Fix xenomai-4 version selection for linux-head
-  libevl: Account for new POSIX libraries
-  u-boot-starfive-visionfive2: Use new U-Boot gitlab for downloads
-
- .gitlab-ci.yml                                |  6 ------
- Kconfig                                       | 13 ++----------
- ci/trigger/evl.yml                            |  4 ++--
- ci/xenomai_3_1_x.yml                          | 18 ----------------
- conf/distro/include/xenomai-version.inc       | 18 ++++++----------
- kas/opt/linux-head.yaml                       |  3 ++-
- kas/opt/xenomai-3.1.x-head.yaml               | 21 -------------------
- kas/opt/xenomai-3.1.x.yaml                    | 21 -------------------
- .../u-boot-starfive-visionfive2_2025.07.bb    |  2 +-
- recipes-core/images/demo-image.bb             |  6 ++----
- .../linux/linux-xenomai-3_latest.bb           |  4 ++--
- recipes-kernel/linux/linux-xenomai-4_6.12.bb  |  2 +-
- recipes-kernel/linux/linux-xenomai-4_6.18.bb  |  2 +-
- .../linux/linux-xenomai-4_latest.bb           |  8 +++----
- .../libevl/files/debian/libevl.install        |  4 ++--
- .../libevl/{libevl_59.bb => libevl_62.bb}     |  0
- recipes-xenomai/xenomai/xenomai_3.1.7.bb      | 17 ---------------
- .../xenomai/xenomai_stable-3.1.x.bb           |  1 -
- 18 files changed, 25 insertions(+), 125 deletions(-)
- delete mode 100644 ci/xenomai_3_1_x.yml
- delete mode 100644 kas/opt/xenomai-3.1.x-head.yaml
- delete mode 100644 kas/opt/xenomai-3.1.x.yaml
- rename recipes-xenomai/libevl/{libevl_59.bb => libevl_62.bb} (100%)
- delete mode 100644 recipes-xenomai/xenomai/xenomai_3.1.7.bb
- delete mode 120000 recipes-xenomai/xenomai/xenomai_stable-3.1.x.bb
-
+diff --git a/kas/opt/linux-head.yaml b/kas/opt/linux-head.yaml
+index 795f8fe..720b254 100644
+--- a/kas/opt/linux-head.yaml
++++ b/kas/opt/linux-head.yaml
+@@ -1,7 +1,7 @@
+ #
+ # Xenomai Real-Time System
+ #
+-# Copyright (c) Siemens AG, 2022
++# Copyright (c) Siemens AG, 2022-2026
+ #
+ # Authors:
+ #  Jan Kiszka <jan.kiszka@siemens.com>
+@@ -15,4 +15,5 @@ header:
+ local_conf_header:
+   linux-xenomai-version: |
+     PREFERRED_VERSION_linux-xenomai-3 = "9999-%"
++    PREFERRED_VERSION_linux-xenomai-4 = "9999-%"
+     LATEST_GIT_BRANCH = "latest"
 -- 
 2.47.3
 
