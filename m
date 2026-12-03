@@ -1,60 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.64.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.183.196
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796289776;
-	b=mGv5rV7vC6z62IEQhfeO67oL709ZAuB7afzVGw1U/duvDINtyJGxSwuXgGXpmwW1OeB6
-	 oLFgS9FF/S4bjxuJUHQYZn0BSouAUmr/BOsLUleVZhmbPSn7WqDQUUdXIr/+Xj2ecN/cb
-	 Z1wUmkeME45RA3QTHBqDDcN2F74zNAIGKmMtYjsE7MqXk+obbzS7u08ljg5602bvPQ6bM
-	 GX6nYVLo8kG+OpwqDDgXBJG9bbd77YsvqDnnuD5lvKAOO3AUZ3Ik6yoK1Vkx+e/adnfi9
-	 ghUSkJN0+TgGeEUFpSoy1D21p1s+U05rbFP+kky95501iOSCdW81AeDQxYv3yoqzO4Q==
+	t=1796291481;
+	b=df1K+yBT5i4WUVHrmBFXDEpnlJreH4ze9kRwcI8RVMvzkA2Xnk+Nj7hGBJLsrwxwUwiS
+	 YkI4fA471qllxDAdibaAJie+QnxjE9J62bQxzGUWndkr6ZuzNn7EA8g7xlE9uSxBihQ3w
+	 NSJlpmVbhYOsMWyrBYq2THO2V+yzwDW5EAWr4BqMiTcH3YOAJ6gSLva7T18RZVtbaw3Rd
+	 dmdxJqKiXDHbWmYfGakRMossholmIWwIXhj4oOpNDcb+mTRTUArph8jPbC64Ax5MjK1Ro
+	 qVS7lMqDVju1RPGvyEJuLiaIoZFWG1BJwmJ3bUo0ckP7KdalHDD2lObzeb1EG8t7DOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796289776;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Flowmailer-Platform:Feedback-ID;
-	bh=uzcfJ/e5MYNC1RM0QHrGFmpdvUnxUbvGx02mP47Pm14=;
-	b=tC7ale6z5ssyijsggljlKRLRyygyISGtM6waamsevccrQsIxLi07RFaWETN0PZFbLy7I
-	 Obpk6JJoP72fQm4RUSiHJYvSVCWL2iUM0kAI1YmG3EnnpK1pDp2bkonrIwm5GuKHZRPyp
-	 cn1yUyDLVjsIgXghNuhY/zYxqlVTWXNHRXgL6prQN7OIbgt5ax5LfMwopRDylHkGBIJKb
-	 2bPrZpBgyruykJTkODN8X8r4xNspqjDmpnpLE+kvV39i15bT5kAddr50QBJGwv+LO/UTT
-	 9Inp8sJmQ7ugOyde4FrQ4XpV73L2UNiZMKgkSe1t7HvCtAaKqylujnxns2Uw0q8cdPw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796291481;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
+	 References:User-Agent:Date:Message-ID:MIME-Version:Content-Type:
+	 X-GND-Sasl:X-GND-Score:X-GND-Cause:X-GND-State;
+	bh=YNTugMeRsSySYgVQjjjjXNbuML2QAbtEODLJA9PXstk=;
+	b=t/v1gJYZhH3UlUfTIjcnkihktSX9bTQ8S/G6qHvXZZY5ISD66yjGHPpKS/rxnh3NRtVk
+	 HqhpNEuegoNGBASySXz5bvBGd7SMC41Ofdfn8bRgk7/q9orF9vuTY4olziuNwsStQwvux
+	 4P7/4nGDiefQrV9LXAc+ifanRvefD65w29J1YOHN+7q+NgLZxwMJ8o7KE+qgPFD8UoCZQ
+	 fc8SOdw5QtAd2/9JADSJ5K33gYZqQCs2Yf5oKdaDlTuCa6bkS/FiEhI737vLjYP8Z/ezN
+	 kOeUcMtjRmGihBxMdgYV/4pMCXcMvP7WmglYIYCyeERQKFLQt56bKJ2p9nHRjk6QROQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=siemens.com;
-	spf=pass smtp.mailfrom=rts-flowmailer.siemens.com;
-	dkim=pass header.d=siemens.com header.i=florian.bezdeka@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=JSZh8qN3;
-	arc=none smtp.remote-ip=185.136.64.225
-Received: from mta-64-225.siemens.flowmailer.net (mta-64-225.siemens.flowmailer.net [185.136.64.225])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=xenomai.org;
+	spf=pass smtp.mailfrom=xenomai.org;
+	dkim=pass header.d=xenomai.org header.i=@xenomai.org header.a=rsa-sha256 header.s=gm1 header.b=eT04dlpj;
+	arc=none smtp.remote-ip=217.70.183.196
+Received: from relay4-d.mail.gandi.net (relay4-d.mail.gandi.net [217.70.183.196])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 334CC606A33C
-	for <xenomai@lists.linux.dev>; Thu,  3 Dec 2026 09:22:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 334CC606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rts-flowmailer.siemens.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5BBD606A32D
+	for <xenomai@lists.linux.dev>; Thu,  3 Dec 2026 09:51:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5BBD606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=xenomai.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xenomai.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=florian.bezdeka@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=JSZh8qN3
-Received: by mta-64-225.siemens.flowmailer.net with ESMTPSA id 20261203092252c99bdc53de00020716
-        for <xenomai@lists.linux.dev>;
-        Thu, 03 Dec 2026 10:22:52 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
- d=siemens.com; i=florian.bezdeka@siemens.com;
- h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
- bh=uzcfJ/e5MYNC1RM0QHrGFmpdvUnxUbvGx02mP47Pm14=;
- b=JSZh8qN30EEl9gHIBAYOVc23+0XOypswHpHSHjlJOsFuWTod8aXjDWPm0Q/I1bMndPMRJs
- vm1cyV+YuNQXdYx66TqaD4Jrwa0DYe+/EyHWQroYqG2foqVILoYwrE10BUb2QYsFY74hOD9N
- /XNzMz1gGRlSjB+Ktw4Ef19QJNJCvbQ+Ki4iVqrI95Rtyk/Vwff8l47DMWMLdYrvsQ+Tw5bj
- a/4HvYS4sw6zH2DRp9EyQMm6o+Ls/V6N5jXC+GF/W9ZcqnFTbXSr1/BoBNGs5ENA+DU1UrUN
- fgUZRFuI+CZb2YLnEIM3iL0zCwzNU5b+vtMQx/ln34Z++dv/N3H3INQg==;
-Message-ID: <dc3b56a9780a3ca402b8e835e8e3b3cccf09314b.camel@siemens.com>
+	dkim=pass (2048-bit key, unprotected) header.d=xenomai.org header.i=@xenomai.org header.a=rsa-sha256 header.s=gm1 header.b=eT04dlpj
+Received: by mail.gandi.net (Postfix) with ESMTPSA id C67463EC03;
+	Thu,  3 Dec 2026 09:51:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=xenomai.org; s=gm1;
+	t=1796291472;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=YNTugMeRsSySYgVQjjjjXNbuML2QAbtEODLJA9PXstk=;
+	b=eT04dlpjQTjM8BR5m5RkgNoW2OPD/kOWFvFc9OOlLuRSExnv3fsijK4HoYrB39nh3nCC8F
+	GRfcmqSp7sciO/PaT2Y95D2kBBM909BsJBDvWfGmwJPUDkWWHhTc/r9WROA/CmiwBqTzdF
+	aGhtaY/hoG87/4R+rQIOhPvwcr3CSOSmFvBdEdzKVPnGeCGFfZxreKt3yXeOAb54D7CkJd
+	G0BoMv0omhmKCpYOIQKTHxtynMWuhNxURoyjCx/EXAjvBl8S8/xVA22JQU3G3ESJjAwrMq
+	pW7n7G1j7twAVgS9oT7CIOf7Ejbmedvpo52thuCj1aSbX3ekfBlHQIrakZ1sLA==
+From: Philippe Gerum <rpm@xenomai.org>
+To: Florian Bezdeka <florian.bezdeka@siemens.com>
+Cc: Jan Kiszka <jan.kiszka@siemens.com>,  Xenomai <xenomai@lists.linux.dev>
 Subject: Re: [dovetail][PATCH] x86: dovetail: Notify the core before
  emulating UMIP and vsyscalls on #GP
-From: Florian Bezdeka <florian.bezdeka@siemens.com>
-To: Philippe Gerum <rpm@xenomai.org>
-Cc: Jan Kiszka <jan.kiszka@siemens.com>, Xenomai <xenomai@lists.linux.dev>
-Date: Thu, 03 Dec 2026 10:22:51 +0100
-In-Reply-To: <ccf75b59-e0e0-45c7-a7bc-7d3bfaa3ee3f@siemens.com>
+In-Reply-To: <dc3b56a9780a3ca402b8e835e8e3b3cccf09314b.camel@siemens.com>
+	(Florian Bezdeka's message of "Thu, 03 Dec 2026 10:22:51 +0100")
 References: <ccf75b59-e0e0-45c7-a7bc-7d3bfaa3ee3f@siemens.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+	<dc3b56a9780a3ca402b8e835e8e3b3cccf09314b.camel@siemens.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Thu, 03 Dec 2026 10:51:11 +0100
+Message-ID: <874icun14g.fsf@xenomai.org>
 X-Mailing-List: xenomai@lists.linux.dev
 List-Id: <xenomai.lists.linux.dev>
 List-Post: <mailto:xenomai@lists.linux.dev>
@@ -64,91 +67,99 @@ List-Unsubscribe: <mailto:xenomai+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:xenomai+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Flowmailer-Platform: Siemens
-Feedback-ID: 519:519-68982:519-21489:flowmailer
+Content-Type: text/plain
+X-GND-Sasl: rpm@xenomai.org
+X-GND-Score: -100
+X-GND-Cause: dmFkZTGs8E7TauPt8Q7RRgFCchNN5OwMDxZry/VwipUePCWK+76dKlMv0KpzZ/cDiGTW8p1yjBAT3+cPc2ng4/quI196MbPUqWcngV/nBEHBCj4fzviB7j7penCBxeBWK0Rk4TryewLIfCv/L1BngwXnN8ZurXJ71K8okoNqPzGSzDi5mz3WHiPbIenTJfpT3KCAhmfzM25LSkJQ/6MkQZdQ7rJWyoeYIvYxx8oZ6k4ERs7Pe8ewtiY+XDDFYmJ087XZEUPfC/+maT3AtEb3Vw+hahwmOrdK/FSLUgrQwG/5+la12y3/X6hqWhGJtKWfSGPkm9tx2sGqFXBHDsfGytV39ZYcZGT8Q2M1S9CzvLk/Mu4AUvs+SZ3d4pGIXoAbnpQ/CmUKuux2dv7udoxGVXWwdyv0wWHnRbk2jkQxhHodjYI/+npyjDkAevbyUPWFR1WHgdXyB4nOYqX91QYXynWlT8nJ+OAcIm3u1/rfHowOcXgg3jpDgqeFsg4nzBpBSdZHpx583qX4yYkuEY/gloE73yTKnUS68Rsnxmu1AJGpV6QmEC4o0LKKHtOBoSIGgHcPw6ZcTO5WEF6R5/Ko76SvcZG/vBRVuqSg0HlBO/+iFiHMJioSNPz7rKn03hb5IhI9qIziHsqB98RajZ9h4/V9IMtxhjBUcBFj0luTj7P0kwayrg
+X-GND-State: clean
 
-On Thu, 2026-11-12 at 08:35 +0100, Jan Kiszka wrote:
-> From: Jan Kiszka <jan.kiszka@siemens.com>
->=20
-> exc_general_protection() runs the user mode fixups before notifying
-> the companion core about the trap, so they run on the oob stage when
-> an oob thread takes the #GP. Two of them cannot run from there:
->=20
-> - fixup_umip_exception() takes mm->context.ldt_usr_sem, a sleeping
->   lock, to emulate SLDT. If the result cannot be written to a memory
->   operand, e.g. because it lies outside of the user address range,
->   which copy_to_user() rejects without faulting, the emulation sends
->   SIGSEGV via force_sig_fault(), taking the in-band siglock. The core
->   is never told about the trap, the thread returns to user mode on
->   the oob stage and re-executes the instruction. If the write faults
->   instead, the core gets notified about the nested page fault rather
->   than the #GP.
->=20
-> - emulate_vsyscall_gp(), which handles vsyscalls on CPUs with LASS,
->   runs the seccomp filters, sends signals and invokes the gettimeofday,
->   time and getcpu syscall handlers. gettimeofday reads the timekeeper
->   under its seqcount, whose in-band writer may have been preempted by
->   the oob stage on the same CPU, so the reader may spin forever.
->=20
-> Without LASS, vsyscalls trap via #PF, and do_user_addr_fault() already
-> notifies the core before emulating them.
->=20
-> Notify the core before the UMIP and vsyscall emulations. A thread
-> using these instructions or vsyscalls from the oob stage is now
-> demoted, as for any other trap requiring in-band handling.
->=20
-> The vDSO fixup only redirects the register frame and stays ahead of
-> the notification. So does the iopl fixup, which turns CLI/STI into
-> NOPs for tasks which called iopl(3): notifying first would demote such
-> a thread on every CLI/STI it executes.
->=20
-> Assisted-by: opencode:Opus-5.5
-> Signed-off-by: Jan Kiszka <jan.kiszka@siemens.com>
-> ---
->=20
-> New day, new LLM patch. The reasoning about what could go wrong from OOB=
-=20
-> while emulating makes sense to me. I'm also not seeing any regressions=
-=20
-> that could be caused by migrating earlier, enforcing inband - no=20
-> legitimate OOB call path should have taken this route so far.
->=20
->  arch/x86/kernel/traps.c | 18 +++++++++++++-----
->  1 file changed, 13 insertions(+), 5 deletions(-)
->=20
-> diff --git a/arch/x86/kernel/traps.c b/arch/x86/kernel/traps.c
-> index a082670f0e1f8..26a30aa31960d 100644
-> --- a/arch/x86/kernel/traps.c
-> +++ b/arch/x86/kernel/traps.c
-> @@ -1030,14 +1030,22 @@ DEFINE_IDTENTRY_ERRORCODE(exc_general_protection)
->  =09=09if (fixup_vdso_exception(regs, X86_TRAP_GP, error_code, 0))
->  =09=09=09goto exit;
-> =20
-> -=09=09if (fixup_umip_exception(regs))
-> +=09=09/*
-> +=09=09 * Dovetail: the UMIP and vsyscall emulations may take
-> +=09=09 * sleeping locks, run syscalls and send signals, which
-> +=09=09 * the oob stage cannot do. Have the companion core
-> +=09=09 * demote the current context first, like
-> +=09=09 * do_user_addr_fault() does before emulating a
-> +=09=09 * vsyscall in the #PF path.
-> +=09=09 */
-> +=09=09if (!mark_trap_entry(X86_TRAP_GP, regs))
->  =09=09=09goto exit;
-> =20
-> -=09=09if (emulate_vsyscall_gp(regs))
-> -=09=09=09goto exit;
-> +=09=09if (fixup_umip_exception(regs))
-> +=09=09=09goto mark_exit;
-> =20
-> -=09=09if (!mark_trap_entry(X86_TRAP_GP, regs))
-> -=09=09=09goto exit;
-> +=09=09if (emulate_vsyscall_gp(regs))
-> +=09=09=09goto mark_exit;
-> =20
->  =09=09gp_user_force_sig_segv(regs, X86_TRAP_GP, error_code, desc);
->  =09=09goto mark_exit;
-> --=20
-> 2.47.3
+Florian Bezdeka <florian.bezdeka@siemens.com> writes:
 
-Philippe, this one is still not applied. Any concerns / feedback?
+> On Thu, 2026-11-12 at 08:35 +0100, Jan Kiszka wrote:
+>> From: Jan Kiszka <jan.kiszka@siemens.com>
+>> 
+>> exc_general_protection() runs the user mode fixups before notifying
+>> the companion core about the trap, so they run on the oob stage when
+>> an oob thread takes the #GP. Two of them cannot run from there:
+>> 
+>> - fixup_umip_exception() takes mm->context.ldt_usr_sem, a sleeping
+>>   lock, to emulate SLDT. If the result cannot be written to a memory
+>>   operand, e.g. because it lies outside of the user address range,
+>>   which copy_to_user() rejects without faulting, the emulation sends
+>>   SIGSEGV via force_sig_fault(), taking the in-band siglock. The core
+>>   is never told about the trap, the thread returns to user mode on
+>>   the oob stage and re-executes the instruction. If the write faults
+>>   instead, the core gets notified about the nested page fault rather
+>>   than the #GP.
+>> 
+>> - emulate_vsyscall_gp(), which handles vsyscalls on CPUs with LASS,
+>>   runs the seccomp filters, sends signals and invokes the gettimeofday,
+>>   time and getcpu syscall handlers. gettimeofday reads the timekeeper
+>>   under its seqcount, whose in-band writer may have been preempted by
+>>   the oob stage on the same CPU, so the reader may spin forever.
+>> 
+>> Without LASS, vsyscalls trap via #PF, and do_user_addr_fault() already
+>> notifies the core before emulating them.
+>> 
+>> Notify the core before the UMIP and vsyscall emulations. A thread
+>> using these instructions or vsyscalls from the oob stage is now
+>> demoted, as for any other trap requiring in-band handling.
+>> 
+>> The vDSO fixup only redirects the register frame and stays ahead of
+>> the notification. So does the iopl fixup, which turns CLI/STI into
+>> NOPs for tasks which called iopl(3): notifying first would demote such
+>> a thread on every CLI/STI it executes.
+>> 
+>> Assisted-by: opencode:Opus-5.5
+>> Signed-off-by: Jan Kiszka <jan.kiszka@siemens.com>
+>> ---
+>> 
+>> New day, new LLM patch. The reasoning about what could go wrong from OOB 
+>> while emulating makes sense to me. I'm also not seeing any regressions 
+>> that could be caused by migrating earlier, enforcing inband - no 
+>> legitimate OOB call path should have taken this route so far.
+>> 
+>>  arch/x86/kernel/traps.c | 18 +++++++++++++-----
+>>  1 file changed, 13 insertions(+), 5 deletions(-)
+>> 
+>> diff --git a/arch/x86/kernel/traps.c b/arch/x86/kernel/traps.c
+>> index a082670f0e1f8..26a30aa31960d 100644
+>> --- a/arch/x86/kernel/traps.c
+>> +++ b/arch/x86/kernel/traps.c
+>> @@ -1030,14 +1030,22 @@ DEFINE_IDTENTRY_ERRORCODE(exc_general_protection)
+>>  		if (fixup_vdso_exception(regs, X86_TRAP_GP, error_code, 0))
+>>  			goto exit;
+>>  
+>> -		if (fixup_umip_exception(regs))
+>> +		/*
+>> +		 * Dovetail: the UMIP and vsyscall emulations may take
+>> +		 * sleeping locks, run syscalls and send signals, which
+>> +		 * the oob stage cannot do. Have the companion core
+>> +		 * demote the current context first, like
+>> +		 * do_user_addr_fault() does before emulating a
+>> +		 * vsyscall in the #PF path.
+>> +		 */
+>> +		if (!mark_trap_entry(X86_TRAP_GP, regs))
+>>  			goto exit;
+>>  
+>> -		if (emulate_vsyscall_gp(regs))
+>> -			goto exit;
+>> +		if (fixup_umip_exception(regs))
+>> +			goto mark_exit;
+>>  
+>> -		if (!mark_trap_entry(X86_TRAP_GP, regs))
+>> -			goto exit;
+>> +		if (emulate_vsyscall_gp(regs))
+>> +			goto mark_exit;
+>>  
+>>  		gp_user_force_sig_segv(regs, X86_TRAP_GP, error_code, desc);
+>>  		goto mark_exit;
+>> -- 
+>> 2.47.3
+>
+> Philippe, this one is still not applied. Any concerns / feedback?
+
+Not yet, testing.
+
+-- 
+Philippe.
