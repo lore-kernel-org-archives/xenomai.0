@@ -1,73 +1,135 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.178.231
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796313720;
-	b=nsFePUPbJ+YuC3Obbo3IYwAYDiIxwXOzhmoYGqv91/ejvH4HZr8LD/rPTSCtmoGxXWt4
-	 TsC+h6pLVj1b5TZW2reIOi6H8WXVl3sv+xaJLZe1Li1AYBcwmZ/vxLDTTrIVka7vl31ev
-	 m6yHQweHWhURgMcz61TUNHDQ7xq55olGknbEa9mcNTHE5Dptr6ZDrxRGK9GHKBiF8Ek2+
-	 7mKxRtPO+sw8UwRNHiHik/n2iBh8uCT3OXEWx6w4lmw5/PyK2i2hHTWotdHFLU63H9vhz
-	 cmD/+0Q84RGIReYu0rRiRA8iy8Qp18XIU6zCxcacf3GNdO8dJW5vECLSu5A54WUGgeg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796313720;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Subject:From:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-Flowmailer-Platform:
-	 Feedback-ID:X-GND-Cause:X-GND-State:X-GND-Score;
-	bh=GWwgOXAr/vWGBjIX0GxHJF7YjV3LW44YzaD+1scJo+Y=;
-	b=RtYC/hApWt/PGoj5CYKSPJ7kYzpp64lfkJUfwx1psZ+8d+rutEzaTg6ZGepBZbZlZRZ9
-	 l1l1t88vQaWXIvdhzvNeEF2NqVUEknQMKH7rsBPekuN1mBfhmDaI/HyT1GsLSv8be+buU
-	 sdpfVCtSBfGiiFFJWF4EAArQKNKF8WbW34ze7I2XqhWo4I2NZnBpAaJPAORIIrZJnMNMc
-	 +nCrcngOtjpy9r5r9iKtLYKkx5APR0BC6YkwbmwgS/xveUhFGnBOXKnI3zWAA2n9aTfUD
-	 8VM5aR7X3KcelE95EHV0FLgiOqzIdbRRkmebJx25niNfHV/0VGxzq3uALxxFHD8LbZw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.2
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796368379;
+	b=iqEP4x2PN8RGatUwkMYXHkQGoVPhq0GRC9/Ai7nvdzRTUcuF2jeYytzq7yAX1bLWdw6I
+	 FwvzuXjTXxl25P/IvaIzTEMKQeM3O8xV0BVyCCjj67rRn3WsjjmkNB4AJVjMPOsj4pt7q
+	 Kvu6fwGeFiXUcFGnSBCficccHHr1yNMR4d4oPB9XRF9uX8Vbyu0g9yQ4rJIBteQCXyWIK
+	 gVADtNAPqQp6aqmmZUEwq8aOm8Vg+uJ8uMzANJI1pn7Hqz/IblfXmNHgrKFnXZfgUTYVQ
+	 1xUDzE2OpYyAnLp76N/jXkd/0nE9+Ya5UV91bRa+g5LbJSpVX3HaUWOTxHCCLVT2tUw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796368379;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:References:From:Content-Language:Autocrypt:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:
+	 MIME-Version:X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:
+	 client-request-id:request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=LAkx0Lza8KYOZf11soIM+2Y02RWwAa7GamN4bU4WBW0=;
+	b=YXgTjKszhHUMmua3dg0x6zUjWBAPvn+kJv0xsi8hwMokniZRiJ0GuXBZw9U6oDobJFgy
+	 Ju85B3OpH+e7TZsU8QZ1UVmeRoqIVXUZhaxPpvABJJigBQys/JW47b0FMdazp5MSUtfda
+	 fOIoCY1HVkPwqbY+f12EgQY1R1/u9mDFPf1mRQoVWTWDVoqR5yv0vFqIomw05uLHRvQek
+	 NhCAHpHPJsIQGaBkO/OqXZB/cW3KbfZS0IpWXrsrM/HHmjoAoCNZQmNDoinN9h0R+hY5w
+	 xUGZL1QLmB5wWEPqlHTRvNDeueIvDOxVmsisQpaQQ2y98QJVw2b+LvaZ8ivbxq3f+Cw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=siemens.com;
-	spf=pass smtp.mailfrom=redirect.mail.gandi.net;
-	dkim=pass header.d=siemens.com header.i=florian.bezdeka@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=k+Z3Epzd;
-	arc=none smtp.remote-ip=217.70.178.231
-Received: from redirect.mail.gandi.net (relay11.mail.gandi.net [217.70.178.231])
+	spf=pass smtp.mailfrom=siemens.com;
+	dkim=pass header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=icD01kJx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.2
+Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012002.outbound.protection.outlook.com [52.101.66.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9BA6606A32D
-	for <xenomai@lists.linux.dev>; Thu,  3 Dec 2026 16:01:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9BA6606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F7A5606A322
+	for <xenomai@lists.linux.dev>; Fri,  4 Dec 2026 07:12:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F7A5606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redirect.mail.gandi.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=siemens.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=florian.bezdeka@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=k+Z3Epzd
-Received: from spool.mail.gandi.net (spool4.mail.gandi.net [217.70.178.213])
-	by relay11.mail.gandi.net (Postfix) with ESMTPS id BB1393F4A7
-	for <xenomai@lists.linux.dev>; Thu,  3 Dec 2026 16:01:55 +0000 (UTC)
-Received: from mta-65-227.siemens.flowmailer.net (mta-65-227.siemens.flowmailer.net [185.136.65.227])
-	by spool.mail.gandi.net (Postfix) with ESMTPS id 559445601C3
-	for <xenomai@xenomai.org>; Thu,  3 Dec 2026 16:01:55 +0000 (UTC)
-Authentication-Results: spool.mail.gandi.net;
-	dkim=pass header.d=siemens.com header.s=fm1 header.b=k+Z3Epzd;
-	dmarc=pass (policy=reject) header.from=siemens.com;
-	spf=pass (spool.mail.gandi.net: domain of fm-68982-20261203160154fdba7d57cf00020736-nCMGv1@rts-flowmailer.siemens.com designates 185.136.65.227 as permitted sender) smtp.mailfrom=fm-68982-20261203160154fdba7d57cf00020736-nCMGv1@rts-flowmailer.siemens.com
-Received: by mta-65-227.siemens.flowmailer.net with ESMTPSA id 20261203160154fdba7d57cf00020736
-        for <xenomai@xenomai.org>;
-        Thu, 03 Dec 2026 17:01:54 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
- d=siemens.com; i=florian.bezdeka@siemens.com;
- h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
- bh=GWwgOXAr/vWGBjIX0GxHJF7YjV3LW44YzaD+1scJo+Y=;
- b=k+Z3EpzdNBtIYFivg6yVOUeAx3oCC7FRG9e+gTBwf7PiLzSHbD2PWPMexERonfvEgnkpWc
- RYJ59GV/ODUtUJT3x7Rfpqk6EonFfrP8ENCn/V0ddRe7E49/nuEWZY4YuWpuCEq3oMoM5Dab
- nPlrC2V+3BwTc/IjbdtpBnfQSB6YDbbz6SQ8wOZTtM5B+1kCpB2plRo0Ox7u1IZvByYnRFb9
- 7mOlW/nVq7IdwMfByUxdOOOI9HDsIIQ+spj3CMkbH5YqDYziMXjPwOuNS199a1mZErWzHzSj
- ctdrDEXo+0Cb6+UPcRgKbwsgCjLQXmCm89pyFv+uBTeV+7zMQCkEazmA==;
-Message-ID: <15ead3358fc738f2048c92ed970b37f817d60873.camel@siemens.com>
-Subject: Re: [dovetail][PATCH 3/4] ARM: dovetail: Notify the core about
- undefined instruction traps from user mode
-From: Florian Bezdeka <florian.bezdeka@siemens.com>
-To: Jan Kiszka <jan.kiszka@siemens.com>, Philippe Gerum <rpm@xenomai.org>
-Cc: xenomai@xenomai.org
-Date: Thu, 03 Dec 2026 17:01:54 +0100
-In-Reply-To: <d425108b1f1a00c99f9dc474ff5a3f72d58806c0.1794208364.git.jan.kiszka@siemens.com>
-References: <cover.1794208364.git.jan.kiszka@siemens.com>
-	 <d425108b1f1a00c99f9dc474ff5a3f72d58806c0.1794208364.git.jan.kiszka@siemens.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=icD01kJx
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=yo9uI9yqymBPsnGYC+lsb5nWtcbiH3zIk4ZIJO6aKFycCB2RsTnY9NOI9UyeLrlDAo2zmzF1nisr/i5etP7NkRy2n/fNncpgnCgaiin7OUMLesQrnbEFcGKprjGNpvzXK/DHfHWxCq5CRpErD/6ha4iVrXRm3iWr58wqZzt72gbHKkzFfYncCaY+woAkZsjydYancXTOHZhphSX6l+z52RhVEuNkdzl4Haa4dP8v8s99o8nOQ5t2MLuTCipQHro+AukS4N80my6/zTGX8b4cmjBzOQUlJFvUQ49D2JZ6V+agDo5OWOJimGb29hZB0lYv4BvpXI6zzUsl72OpdY3xfQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=LAkx0Lza8KYOZf11soIM+2Y02RWwAa7GamN4bU4WBW0=;
+ b=Z17awPlGCvuwE6WJxPSo3nQYCiH3FlrYsyOLxhdy+eJXUf3U6/H4Zzzg6J4nFDHcSwc40qZbebUFSobvEis2Bg8sy9gjyJdxoWeQ13Eu75UnWXSSmBOTh/cnHwOX51EgFc6+Jn8vIqvtdlpuRJwWfPsrJ6KfA3ziG121WfVQCVepxTTMlHXpv9ewCD3QLAElwhhv5Nuo44OB3nCX0uifZotOEzzM/JqmQvP7N4qRRzgSGYFfds6kZ7VN3eBse7ULSkqNX+eQVLbKgr5dNmg/N03MEH2hUgOME16/+Whk7zzRFDCzPJGxG7yTJWrIbLuadD1K1CEjgOpua5VmPU/ETA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=siemens.com; dmarc=pass action=none header.from=siemens.com;
+ dkim=pass header.d=siemens.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=siemens.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=LAkx0Lza8KYOZf11soIM+2Y02RWwAa7GamN4bU4WBW0=;
+ b=icD01kJxMu1KJDXq7EvjjkP5C2AoGOK8CB3m6f1usBgPZ3gc70igAq6swIIMdm5Ufu9PhbZJ8PkDKaOzFJTZ1FUC3R+NJ+GecbqzjBYivP7VstqOs/wVUVT7lyAhL7JXhd8p740RJ/axwtI6dAIwUSIDwiQrGsV2zsNWBEjLrRMQe2k0zmHx8LCsDDwakYPCx/JluI2V4Qxl0FtFYdC/EB65QNTz2AgXbqqv2IOwm2Dy+P6DJJtH8Hmly3TKFZ1umwW60TG3AjbXd/CB8SPJJKHP96GX0iyXqDYliXdJl4xLuiLfBdmSH2W0ZOaxHvZGwMn268fOf9EowVCv0E7sFg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=siemens.com;
+Received: from AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
+ (2603:10a6:20b:785::10) by DB4PR10MB6144.EURPRD10.PROD.OUTLOOK.COM with HTTP
+ via P2P; Fri, 4 Dec 2026 07:12:55 +0000
+Received: from AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
+ ([fe80::fbce:789a:27cf:d1e]) by AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
+ ([fe80::fbce:789a:27cf:d1e%5]) with mapi id 15.21.0709.005; Fri, 4 Dec 2026
+ 07:12:55 +0000
+Message-ID: <6728f4b8-8c31-4993-9e56-a298f0f57c14@siemens.com>
+Date: Fri, 4 Dec 2026 08:12:54 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [xenomai-images][RFC v2 1/3] ci: extend lavacli container to run
+ LAVA QEMU jobs on the runner
+To: Quirin Gylstorff <quirin.gylstorff@siemens.com>, xenomai@lists.linux.dev
+References: <20261203122355.788811-1-quirin.gylstorff@siemens.com>
+ <20261203122355.788811-2-quirin.gylstorff@siemens.com>
+From: Jan Kiszka <jan.kiszka@siemens.com>
+Content-Language: en-US
+Autocrypt: addr=jan.kiszka@siemens.com; keydata=
+ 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
+In-Reply-To: <20261203122355.788811-2-quirin.gylstorff@siemens.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: FR4P281CA0222.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:e4::8) To AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
+ (2603:10a6:20b:785::10)
 X-Mailing-List: xenomai@lists.linux.dev
 List-Id: <xenomai.lists.linux.dev>
 List-Post: <mailto:xenomai@lists.linux.dev>
@@ -77,190 +139,180 @@ List-Unsubscribe: <mailto:xenomai+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:xenomai+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Flowmailer-Platform: Siemens
-Feedback-ID: 519:519-68982:519-21489:flowmailer
-X-GND-Cause: dmFkZTGzToqdJGcHh5cv4mOoMMmFZF1LkdX9Wsz6Qm8+OjIQzqZBQRcfUjUJYbqcsrVtHpi1/lUlECYluYBJaNlQTpvzF05Uj1oHmndQmWx9QWvcSKEwrmLf+Vyzzty5rRO4Pv2QpZPCGaiorlLbQe6yAfScRcL2QZCWhaKfOfs7F77jvW1/1oHY6MlpuvnnwdIMLiHdg9aT3MDvNkg6SLRwj9hCOqS6F1UrcWToebXboKICDrOE0lJCezXjpNBSeDlexZpTEsMLVOm0LT9JI6WtvtBlq+lUukc4CV8XcEGLI2+KRFvOsEVXHOOLpq+OXGmsnEd2YykNqps/EWvJjo2x+IJAG/kCP+EjpvO3LjaXt7Roqs+NZCcYAZXZY+Iw2ORDSlegKjLF67QOZm8WWD114w3/gJjxqDOyGhmEM4rw9WalMjU6pSxQ3IEDaFHYY/nLPF4+bOe/WUXbFT9cef8zW333iWP7JDWKTL4MP7RQjxV74D43aLf+1gF110PeVFwwx5Ez/ttPenLEjjuWpfIjZKHn5YmdcwVQWGQCpaE+1+mEwkqHRNEkawMyKN9/W565qEphWGpmxJbXaYRZWhnnPXUOpB8zclCSYkWYu3d/EzqUgX3TKGGyn95XdhSBvXXWDrlF7/8Wzxwldy9eYXyWxynmdBgjSoZ3JXBEmbz48iDkeg
-X-GND-State: clean
-X-GND-Score: -100
+X-MS-TrafficTypeDiagnostic: AMCPR10MB992291:EE_|DB4PR10MB6144:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 2fb167ae-d78f-405a-824f-408ffb750954
+request-id: 5622a304-e3d8-411b-76db-08df51d604bd
+X-MS-Office365-Filtering-Correlation-Id: 5622a304-e3d8-411b-76db-08df51d604bd
+X-MS-Exchange-AtpMessageProperties: SA
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|376014|1800799024|23010399003|10067099003|56012099006|4143699003|11063799006|261026121527099003|261026140227099003|261026130827099003|261009223027099003|261026135527099003|6133799003|261021121427099003|18002099003|22082099003|261021135927099003|55112099003|261021123027099003|261021130227099003|261021133027099003|261022075727099003|261022105027099003|261022113327099003|261028144727099003|261022115727099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info:
+	UyDKWNYpqP5hxSg9NerBHIUZUgs+Lqm8/WmUDXvxZZcsqM32em3IiQMYB0u07eoAzZORJmhoZjc8ofWoFU+ebkQeMyPT4OXcwJZKZXIYp8dSmE7oQWHcEH3YfMqwYkB2Rlt2rV4n+QWGsvYpWeRbB2rZ+LHb7UMdOfBCzA0gDRcq/DoERT3VGcVDykhND9+gfCssdrnLht6WpWtOF8Kd2uBzVNEux0l/bgwiGcFQdKqpms/fhNtdhWgiZwe+L5x9brRhNyzZSCyH23ygZGzb5EyzZzBJzOBhj7KLAyXBFTPGA/C8MKbMrEmIe+W+e1tn9R1M3nMDG8hRJU1rdKrrUY4KBbqyIZEx/tEUAvmQhd4bDCN/dSf42tgnEARF9Asn0tXPA/rsOR/ZswPp6W6ZenU8PPceGBF3FV0pmkn5HKiUgdHinZ/jhU17PPIkmDjthXmam98Y88uy8KhYsea2pIcv3xVpOkE9LfcLKzlzyTe6cOx5a0txZSuJJ0Z65zsnB4j2r2TvRhydh0bcG+rWPQMvCdMnztRu12CK5XINWQW3MtuUYoYf7RP2IhuRdE3W95rUuq9pxhglMRFsNr7+ySrgN9SDqOrhENtfUAyhLoR6vAYLti3ZXCUxR6I6WJnGQLIhQ2MBjYB4K5uUjOTPrbRWwIkm7v+QEpWQn9UiC+4=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(1800799024)(23010399003)(10067099003)(56012099006)(4143699003)(11063799006)(261026121527099003)(261026140227099003)(261026130827099003)(261009223027099003)(261026135527099003)(6133799003)(261021121427099003)(18002099003)(22082099003)(261021135927099003)(55112099003)(261021123027099003)(261021130227099003)(261021133027099003)(261022075727099003)(261022105027099003)(261022113327099003)(261028144727099003)(261022115727099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?OHh6Q3hzNzlTWkhNRXBHdXdRTXBWL3BPWXRabDVyQ2VvZWp4RG92NnZyaEpn?=
+ =?utf-8?B?Z3l0dmZyZnZqVCtNMm9MNWZDRUZTTlJMOC82aUtFbkZqUHpGOWJnbDlRenJz?=
+ =?utf-8?B?Y1VMWkNINk4xOTVGTlpOZERKazE5QTQxTGc4b1VLZFdzUmJpUTFpNEIydVhQ?=
+ =?utf-8?B?V3BXdngrVUFHTy9VK2pySVFxaTVxUGh4WmF4WnhpRmZJOHlJVUtVc3YxV0oz?=
+ =?utf-8?B?ejh1NGtVbXp1bm0yUHZVM3VwdlFSTXdkUzh1N2ErY3FUQVFyYzQzejBzNUNq?=
+ =?utf-8?B?d2lZVncweE1NZHN4MVo0ZlpTNEN3SEJvUXRXRHVIVHVDTE5aY3RiTytESkty?=
+ =?utf-8?B?aDlmdWpQUlF5Q2djZzBTU25BaTlkc1VRNG9jNFZxYStPQks2YUZpZFFYeUw2?=
+ =?utf-8?B?SXdQQVZKcHlYd2k5TE96QytsWFpHaS82NXZtM0tacWYyWURsSEE1YjVPTllP?=
+ =?utf-8?B?S2lpSForUkg0cTlJMFRJYmJuTDJLbng2eG9BNEJQNnlSdmM4S2JLNmQ0NVpo?=
+ =?utf-8?B?RVNxenFEcWdzaXFEM1plOCt0WFBha2VQc2RhTWphN1ZjMlFKWU90eElFZElI?=
+ =?utf-8?B?SzNpSElmRnFGSXdhVWdGQXZSeXVGQUsydUVLbjE0OTMrcm9FZ1Q1YzE2TlRq?=
+ =?utf-8?B?ZHlUZ1Y1ellpeEJpRjRtYXF0VVF1S0Z1YmRTZVUzbFRmQ1M4Wm1WTHdUWW45?=
+ =?utf-8?B?NStCK243Z3I0YmYxSlE0c0hTU2UzTnFQdStLNzJIVStCZkh4c24wbVUwZnNN?=
+ =?utf-8?B?ellUSS9zcHRQaVdkSzRzQlJraFlTMVVzMmtGZm5TcS9yaFpQLzA0WkZyWjZT?=
+ =?utf-8?B?Ukx5Zjl4TDVUM0VqL3dSK0RzYmVnTGxEM2Y2ME1oaTdSdmNyOGxYSnBuRnNW?=
+ =?utf-8?B?czYwV1pyMEp3ZVllNi9OdytYbTFWNFN6N2lVQ1MyK3BQNUhOaTRNVDh3SXdi?=
+ =?utf-8?B?enBsUkR6K24rbVRuajdaVlBaVlUySkNndy9DanlQeGo3MlRONFptcFE2eXNy?=
+ =?utf-8?B?T2JyeUhqYTV1Y25lRklCSlM1MjFZZjNuY1RzeWMyRmVRNi8vZjBkSFkvQW12?=
+ =?utf-8?B?b21RU1ZaeG1rcVhSaUFCTFdXbzFRWXhwVUZ3ckNBRXZmdDdqVjQwLzlybDJU?=
+ =?utf-8?B?OXlMVHJMeUNNQ2R0d1JYSS9sZnBmaHFucDQ5cW9NeUVQZEJNSnpqOTlSRi9o?=
+ =?utf-8?B?dmx2a0RoZnNidWFBZXkyQWR5YlBiUHpReEpBTjFIZlZNaXBwallPV2Y1Tk9p?=
+ =?utf-8?B?YlplYy9SU0FHYmI0QXdmTmMra2kzak5uR1MvZFArQ2Vwc2twUThzN2dVdm5s?=
+ =?utf-8?B?Z0VON05LVVRPSVBaa2Y5dEpuaHNaNnBXL0IySUlCT2o3TjJSTHN0MTMrdFJT?=
+ =?utf-8?B?dGs4djBJQUhYNDExS2gwb1JKOEJCTkpyYmc2aXh2bkgyaUpZUTgwemtCeDB6?=
+ =?utf-8?B?TE9JbVlxTENhaWVXQjJxdG9RSm1XOXhNbzUyZTZaYWdiVjlWQzI2UW9TaXp0?=
+ =?utf-8?B?L1JKTXVrUlc2aThjNlVEZ1MrRVgvNk9HVmhIK2xFVk9NdHpwVjdwRDRTTUZF?=
+ =?utf-8?B?RXVnZGg0Y0JLcllCMDd0eVoxeVAxOEErTXhYNGdDS3RNR21rK1JJczJORFpu?=
+ =?utf-8?B?RWJ0bmlad0tEbk5JdjZHSXEzYkNqQjUrNXBwb2diK3J2cExxVmo5SlhYYkJW?=
+ =?utf-8?B?NStYdDdNN3QyM3padjk1SElPa3luSkxUUDJXN2J6UGUxV3ZWdGpkTCt1M1Ji?=
+ =?utf-8?B?QytVTnk2Y2R3MXkzeEV3UHFqdDBVT2ZUZlhvV2V3NW5yQlVzVTByc01TZTFa?=
+ =?utf-8?B?eXd4OTJuZ0hLb0ZSc1FQZVloRXlCOXVCSW5OclppTy9jSnhDVU5nOXhkcGhw?=
+ =?utf-8?B?c1YrTmxBaUFpdnlzek4xaTBCZ2hlcE95QVFVazhOWVpFZmFlcUFSVStXcytF?=
+ =?utf-8?B?cjBLS1RxaXI1RzVrUG5YTkM0NGg5cWltT2hEbVYxSlNBeU5TMFFkeCtHSWtG?=
+ =?utf-8?B?UzlxNlFPeHZBTEtLTkFIVWxUWWNielNWZ25KNFlCY29rZ292cVBvdkdwYVNs?=
+ =?utf-8?B?c3B5bGx5WWNsY0ZMM0dCTjZTcVBXR2tTUitGMnN2VUVTYnRvZFNzSkZVdnpZ?=
+ =?utf-8?B?YmxoWlhTRk1taVlCSEtPUWxBVWtFQUZUcnhxNGtBSDdBaG9BcHltRktNamor?=
+ =?utf-8?B?VzE3ZDVSaFFsTE9GdmtIY2RJMlZGSHBHdGFMaVFKUGhLSnQyMU5IU2t5VHRq?=
+ =?utf-8?B?WTd1T3hUbk5NUW1KYU9xam16UW5jVW9oMUdDSnV2eFBaYjdjcUZHVzVoYTlu?=
+ =?utf-8?B?ejhkQWRERWZpQWI0dmFkRm9NNk5TYWVxR1NOa3UxZENIQUwwWTVjdz09?=
+X-OriginatorOrg: siemens.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5622a304-e3d8-411b-76db-08df51d604bd
+X-MS-Exchange-CrossTenant-AuthSource: AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 07:12:55.5428
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 38ae3bcd-9579-4fd4-adda-b42e1495d55a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: mEC4K6uD/DiA5QCk6GFVvVvwneLbUdAUbXX4/f3n1YPXUkuo6snQjo0T2NkiZd8E7PdwoJROxzJ5tyZbl3wACQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB4PR10MB6144
 
-On Mon, 2026-11-09 at 08:12 +0100, Jan Kiszka wrote:
-> From: Jan Kiszka <jan.kiszka@siemens.com>
->=20
-> Unlike the kernel mode entry (__und_svc), the user mode undefined
-> instruction path does not inform the companion core at all. This is
-> intended for the undef hooks which must stay oob-capable, like the
-> lazy VFP state restore in vfp_support_entry(), but leaves the in-band
-> fallbacks of that path unannotated, so an oob thread may run them
-> from the oob stage:
->=20
-> - do_undefinstr() raising SIGILL when no hook claimed the instruction
->   or the instruction could not be read from user memory,
->=20
-> - swp_handler() emulating SWP{B}, which accesses user memory (and may
->   fault in pages), takes the mmap lock and raises SIGSEGV on errors,
->=20
-> - uprobe_trap_handler(), which depends on the in-band return to user
->   path for running the probe handlers, a path an oob thread skips.
->=20
-> Annotate them. do_undefinstr() uses the conditional form, since the
-> companion core may want to handle an undefined instruction of an oob
-> thread entirely from the oob stage, in which case it does not demote
-> the thread and we must not inject the in-band signal (this is the
-> behavior arm64 implements in do_el0_undef()). Kernel mode faults are
-> already covered by the notification issued from __und_svc, don't
-> notify twice.
->=20
-> swp_handler() and uprobe_trap_handler() are restricted to user mode
-> by their hook descriptors and always need the in-band stage, so they
-> use the strict form like break_trap() does.
->=20
-> Assisted-by: opencode:Fable-5.1
-> Signed-off-by: Jan Kiszka <jan.kiszka@siemens.com>
+On 03.12.26 13:23, Quirin Gylstorff wrote:
+> In preparation to run the QEMU test directly in the pipeline to
+> avoid the bottleneck of only two QEMU instances in the lava lab.
+> 
+> Extend the existing lavacli container:
+> It is now based on the lava-dispatcher image and keeps lavacli, sudo, curl, jq and
+> xmlstarlet. In addition it contains lava-run (lava-dispatcher), the QEMU
+> system emulators for amd64, arm, arm64 and riscv64, the LAVA QEMU device
+> templates and a small wrapper, lava-ci-run.
+> 
+> It runs a LAVA job definition without a LAVA server or worker, fails on any result other
+> than pass or skip, on a failing lava-run and on a run without results,
+> and writes a JUnit report.
+> 
+> Signed-off-by: Quirin Gylstorff <quirin.gylstorff@siemens.com>
 > ---
->  arch/arm/kernel/swp_emulate.c  | 22 ++++++++++++++++++----
->  arch/arm/kernel/traps.c        | 12 ++++++++++++
->  arch/arm/probes/uprobes/core.c | 10 ++++++++++
->  3 files changed, 40 insertions(+), 4 deletions(-)
->=20
-> diff --git a/arch/arm/kernel/swp_emulate.c b/arch/arm/kernel/swp_emulate.=
-c
-> index fdce83c95acb0..39b45c598f7f0 100644
-> --- a/arch/arm/kernel/swp_emulate.c
-> +++ b/arch/arm/kernel/swp_emulate.c
-> @@ -23,6 +23,7 @@
->  #include <linux/sched/mm.h>
->  #include <linux/syscalls.h>
->  #include <linux/perf_event.h>
-> +#include <linux/dovetail.h>
-> =20
->  #include <asm/opcodes.h>
->  #include <asm/system_info.h>
-> @@ -161,6 +162,14 @@ static int swp_handler(struct pt_regs *regs, unsigne=
-d int instr)
->  {
->  =09unsigned int address, destreg, data, type;
->  =09unsigned int res =3D 0;
-> +=09int ret =3D 0;
+>  .gitlab-ci.yml              |  8 +++-
+>  ci/Dockerfile.lavacli       | 17 --------
+>  ci/lava-ci/Dockerfile       | 49 ++++++++++++++++++++++
+>  ci/lava-ci/junit.py         | 75 +++++++++++++++++++++++++++++++++
+>  ci/lava-ci/lava-ci-run      | 83 +++++++++++++++++++++++++++++++++++++
+>  ci/lava-ci/render-device.py | 45 ++++++++++++++++++++
+>  6 files changed, 259 insertions(+), 18 deletions(-)
+>  delete mode 100644 ci/Dockerfile.lavacli
+>  create mode 100644 ci/lava-ci/Dockerfile
+>  create mode 100755 ci/lava-ci/junit.py
+>  create mode 100755 ci/lava-ci/lava-ci-run
+>  create mode 100755 ci/lava-ci/render-device.py
+> 
+> diff --git a/.gitlab-ci.yml b/.gitlab-ci.yml
+> index 51da0ed..bf60c78 100644
+> --- a/.gitlab-ci.yml
+> +++ b/.gitlab-ci.yml
+> @@ -101,7 +101,13 @@ lavacli-container:
+>    before_script:
+>      - buildah login -u $CI_REGISTRY_USER --password $CI_REGISTRY_PASSWORD $CI_REGISTRY
+>    script:
+> -    - buildah build -f ci/Dockerfile.lavacli -t $CI_REGISTRY_IMAGE/lavacli .
+> +    - buildah build -f ci/lava-ci/Dockerfile -t $CI_REGISTRY_IMAGE/lavacli:$CI_COMMIT_SHORT_SHA -t $CI_REGISTRY_IMAGE/lavacli ci/lava-ci
+> +    - buildah push $CI_REGISTRY_IMAGE/lavacli:$CI_COMMIT_SHORT_SHA
+>      - buildah push $CI_REGISTRY_IMAGE/lavacli
+>    rules:
+>      - if: '$CI_PIPELINE_SOURCE == "schedule" && $ONLY_RUN == $CI_JOB_NAME'
+> +    - if: '$CI_PIPELINE_SOURCE == "web" && $ONLY_RUN == $CI_JOB_NAME'
+> +    # keep the image in sync with the scripts used by the test jobs
+> +    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $ONLY_RUN == null'
+> +      changes:
+> +        - ci/lava-ci/**/*
+> diff --git a/ci/Dockerfile.lavacli b/ci/Dockerfile.lavacli
+> deleted file mode 100644
+> index 58f3cc2..0000000
+> --- a/ci/Dockerfile.lavacli
+> +++ /dev/null
+> @@ -1,17 +0,0 @@
+> -#
+> -# Xenomai Real-Time System
+> -#
+> -# Copyright (c) Siemens AG, 2024
+> -#
+> -# Authors:
+> -#  Jan Kiszka <jan.kiszka@siemens.com>
+> -#
+> -# SPDX-License-Identifier: MIT
+> -#
+> -
+> -FROM debian:stable
+> -
+> -ARG DEBIAN_FRONTEND=noninteractive
+> -
+> -RUN apt-get update && \
+> -    apt-get install -y --no-install-recommends sudo gettext-base curl jq xmlstarlet lavacli
+> diff --git a/ci/lava-ci/Dockerfile b/ci/lava-ci/Dockerfile
+> new file mode 100644
+> index 0000000..c321cc2
+> --- /dev/null
+> +++ b/ci/lava-ci/Dockerfile
+> @@ -0,0 +1,49 @@
+> +#
+> +# Xenomai Real-Time System
+> +#
+> +# Copyright (c) Siemens AG, 2026
+> +#
+> +# Authors:
+> +#  Quirin Gylstorff <quirin.gylstorff@siemens.com>
+> +#
+> +# SPDX-License-Identifier: MIT
+> +#
 > +
-> +=09/*
-> +=09 * Dovetail: emulating the access may fault on user memory,
-> +=09 * and failures are reported by signal. We need to run
-> +=09 * in-band for this, have the companion core demote us.
-> +=09 */
-> +=09mark_trap_entry(ARM_TRAP_UNDEFINSTR, regs);
-> =20
->  =09perf_sw_event(PERF_COUNT_SW_EMULATION_FAULTS, 1, regs, regs->ARM_pc);
-> =20
-> @@ -171,12 +180,14 @@ static int swp_handler(struct pt_regs *regs, unsign=
-ed int instr)
->  =09case ARM_OPCODE_CONDTEST_FAIL:
->  =09=09/* Condition failed - return to next instruction */
->  =09=09regs->ARM_pc +=3D 4;
-> -=09=09return 0;
-> +=09=09goto out;
->  =09case ARM_OPCODE_CONDTEST_UNCOND:
->  =09=09/* If unconditional encoding - not a SWP, undef */
-> -=09=09return -EFAULT;
-> +=09=09ret =3D -EFAULT;
-> +=09=09goto out;
->  =09default:
-> -=09=09return -EINVAL;
-> +=09=09ret =3D -EINVAL;
-> +=09=09goto out;
->  =09}
-> =20
->  =09if (current->pid !=3D previous_pid) {
-> @@ -220,7 +231,10 @@ static int swp_handler(struct pt_regs *regs, unsigne=
-d int instr)
->  =09=09set_segfault(regs, address);
->  =09}
-> =20
-> -=09return 0;
-> +out:
-> +=09mark_trap_exit(ARM_TRAP_UNDEFINSTR, regs);
-> +
-> +=09return ret;
->  }
-> =20
->  /*
-> diff --git a/arch/arm/kernel/traps.c b/arch/arm/kernel/traps.c
-> index 8ca5ba26d2598..059a1dc900431 100644
-> --- a/arch/arm/kernel/traps.c
-> +++ b/arch/arm/kernel/traps.c
-> @@ -483,6 +483,16 @@ asmlinkage void do_undefinstr(struct pt_regs *regs)
->  =09=09return;
-> =20
->  die_sig:
-> +=09/*
-> +=09 * Dovetail: the companion core may handle an undefined
-> +=09 * instruction raised by an oob thread entirely from the oob
-> +=09 * stage, in which case it does not demote us to in-band and
-> +=09 * we must not apply the in-band fixup. The kernel mode case
-> +=09 * was notified from __und_svc already.
-> +=09 */
-> +=09if (user_mode(regs) &&
-> +=09    !mark_cond_trap_entry(ARM_TRAP_UNDEFINSTR, regs))
-> +=09=09return;
+> +# LAVA CI container: lavacli (for submitting jobs to a LAVA server) plus a
+> +# standalone LAVA dispatcher that runs qemu job definitions with `lava-run`
+> +# directly on the CI runner - no LAVA server, no worker.
+> +#
+> +ARG LAVA_VERSION=2026.10
+> +# commit of the tag LAVA_VERSION, checked at build time
+> +ARG LAVA_COMMIT=9c1b4c2c679667cbf252ebb9658c6de4f27ccefa
 
-Jan, that is the patch referenced in the other thread. That is most
-likely where the AI put the mark_cond_trap_entry() pattern from.
+Using both version and commit is logically redundant and even harder to
+maintain. Maybe it is better then to rebuild the container, including
+the original Dockerfile in our own.
 
-Question - especially regarding the comment above, which is right -
-targeting Philippe:
+But now this whole thing is pinned, and we don't get implicit updates
+anymore via the monthly CI runs that are scheduled for this container.
+Question is what we want here. If we pin, we need a renovation job
+instead, not just a scheduled rebuild.
 
-Why do we have that split? In supervisor mode (exception over kernel) we
-notify the co-kernel from assembly already (__und_svc), while we delay
-the notification to do_undefinstr() over user mode.
+Jan
 
->  #ifdef CONFIG_DEBUG_USER
->  =09if (user_debug & UDBG_UNDEFINED) {
->  =09=09pr_info("%s (%d): undefined instruction: pc=3D%px\n",
-> @@ -493,6 +503,8 @@ asmlinkage void do_undefinstr(struct pt_regs *regs)
->  #endif
->  =09arm_notify_die("Oops - undefined instruction", regs,
->  =09=09       SIGILL, ILL_ILLOPC, pc, 0, 6);
-> +=09if (user_mode(regs))
-> +=09=09mark_trap_exit(ARM_TRAP_UNDEFINSTR, regs);
->  }
->  NOKPROBE_SYMBOL(do_undefinstr)
-> =20
-> diff --git a/arch/arm/probes/uprobes/core.c b/arch/arm/probes/uprobes/cor=
-e.c
-> index 0e1c6b9e7e54a..06b3b5e37e73d 100644
-> --- a/arch/arm/probes/uprobes/core.c
-> +++ b/arch/arm/probes/uprobes/core.c
-> @@ -10,6 +10,7 @@
->  #include <linux/sched.h>
->  #include <linux/uprobes.h>
->  #include <linux/notifier.h>
-> +#include <linux/dovetail.h>
-> =20
->  #include <asm/opcodes.h>
->  #include <asm/traps.h>
-> @@ -185,6 +186,13 @@ static int uprobe_trap_handler(struct pt_regs *regs,=
- unsigned int instr)
->  {
->  =09unsigned long flags;
-> =20
-> +=09/*
-> +=09 * Dovetail: uprobe handling runs from the in-band return to
-> +=09 * user path, which an oob thread would skip. Have the
-> +=09 * companion core demote us first.
-> +=09 */
-> +=09mark_trap_entry(ARM_TRAP_BREAK, regs);
-> +
->  =09local_irq_save(flags);
->  =09instr &=3D 0x0fffffff;
->  =09if (instr =3D=3D (UPROBE_SWBP_ARM_INSN & 0x0fffffff))
-> @@ -193,6 +201,8 @@ static int uprobe_trap_handler(struct pt_regs *regs, =
-unsigned int instr)
->  =09=09uprobe_post_sstep_notifier(regs);
->  =09local_irq_restore(flags);
-> =20
-> +=09mark_trap_exit(ARM_TRAP_BREAK, regs);
-> +
->  =09return 0;
->  }
-> =20
-> --=20
-> 2.47.3
+-- 
+Siemens AG, Foundational Technologies
+Linux Expert Center
