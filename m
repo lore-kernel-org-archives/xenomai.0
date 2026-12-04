@@ -1,11 +1,11 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.48
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.52
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796387676;
-	b=pLFb0CnHmAxVZUcZaKYNewbqs5wcoLG5MTEPNr5XOBT8WtwGdigS+cntfX3qQw5g3xAW
-	 ykQds0q7xfoeUx5sp7iweOO6TbTyZTJ/Mdf2k77ImIQVfJE9zxUz4BvvwXMeFzf1++WNN
-	 fC8qyn0opcXxwOX8W+lFiFCn5DgcTSJdWPBtRYd+kwPZ11BaUv2bVWILX+0QdYGu28jCV
-	 lX9ZF4AkowAOvcrs0BG444AF/zv6eeVZWGl7LvWeotq0NBfukVxcdSxDwI4g7tVnveG89
-	 VFz8x7knDIDpKt0VuqbQjLxAwYVtHkwUhOW3gA4c/AobIRlieyvObHeflE7xeikpj2w==
+	b=dTKEWLQY9Uy5ykzNG/IkR5L1I70OPEmMmJR42ULVH6GGrbb8eRy3xygnid9yNijNtEQh
+	 lT+4KHobb07y2duRsm2kNADJ8yAYI4cUKz4bEwws8QcLGC9698pWEqJXbc2wDJgLyjvMo
+	 c+12SsndhRcwGiEftOCajH2owp9dgRr+M0EPb/oj6ej1sPatKNsVHlt4SLXHz8vcksMFw
+	 nWvWFNY8h/5HG6ERvIQtDSZesAtUx7qzyKgmuisZvqADHaFQCFku8Mo0bNiAvqSUhpVue
+	 XaePCvHV8iy6hnKR2CAKKd/7tn8SAhnt9UPBUtfqLAeRrrHKG1C2ehbC5lI0feu0nrQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796387676;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
@@ -25,47 +25,47 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=uRaOGQkpfJ8fUsmuckHDBSMw6rgqkPFh4K6mN3ErtEo=;
-	b=S/pmlF8dXxeMim0mqJ7DQESuVNhS/BxCr9oTz+CsMA6i2MpuZufagXgfXsDJZJ9bHpZX
-	 vD0y+zADSHa45cGiCa5HKJWkUTPJzjbI67O381li4+DqJwRu5uzxe7MAHPwCsWI4GpUjI
-	 WCzyT65UaR1TpTnOB1wtQRiEqbb7rt/TU66KUMoYvO/m59IEbLDDujaEcfBS51ueiXiKN
-	 y+bkdUrhRJDAmL5rxh9lAhtGwzlxDYPiy45tu6hZWIdVh5w4WNsW9lCgIRjoqqBlpYn9R
-	 ZwzMFdd1oq2ZxPGNo/xdsvLIMr/qtu+uazgf0hNeJcRwvlzzXGPXLFNEWmc958DzZog==
+	bh=pGjrV0SPv+B7yMQ0BEaLuDyklMTMEl6s52w5H0qlH8E=;
+	b=baoWbde6YECH6nKJI2+eNrX/YMjDilTIGPzWtAkQ2ppFONWmGt3pfkAYRcBCZyT9Xqy+
+	 D8z9RZfR5PB/rWSRHHIK1KmFuNQr+9MKP7tL8JFiaHSkIGh4XqdTVxVtJmft8hKGBjVa1
+	 G4XvP7V3osfxE+dFlq6obcyklP3aSp4rbqDjhJ62IpHhKHWbDh1BWbylIBgT5Xbb9f6FS
+	 iPN5mL1Ww/+EGV2ZYP/ZZcnQZ0yJeX4IwgFKZpHoMe89N0tHThOIBDUFpVyNHnWETuHOZ
+	 GBPm7eJNa0cxWCTbyS+NpQ1xxLPaWK2X7HWGrk0OU8jsJMRx84SBR514n3B4LZcaxqQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=siemens.com;
 	spf=pass smtp.mailfrom=siemens.com;
-	dkim=pass header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=blJpyBCq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.48
-Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013048.outbound.protection.outlook.com [40.107.162.48])
+	dkim=pass header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=lUZrSoZs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.52
+Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013052.outbound.protection.outlook.com [40.107.162.52])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BC8C606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DEC5606A332
 	for <xenomai@lists.linux.dev>; Fri,  4 Dec 2026 12:34:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BC8C606A330
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DEC5606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=siemens.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=blJpyBCq
+	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=lUZrSoZs
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=mkpja5TBBBL7K2Z8aUnlGLZWH06orjNKuf0VT8mPvZ6v97PsCr4hYOnBWKWJAzQDZwoNCLRXB0p5Z23M+vSNh1UhIH8DWU2D/KZRICQTpcyIYueEUpziIuiM74NJcRg3eCU+NoeBSXovpMaQznXTVETFAmyXmJOuHLKJnG/1hVcUd6jJotMHlQft4w0pUWVJnbTEdRSzWoBqiEr9LlecifYFE89L+C6jDaW8E0o8AqZ+cM4RkyRaEk7pqZlyB5B4OykOqa7c75A8uIpk+nskgoxxbS/hSVV/vlo4Wz3Giz6yUS/TShYWMRs8LnkYdOr/MYUHQt7syf6SQ9U3KRSqUw==
+ b=sqJrfBJZDVoda3lDlGMLH8YbAeC/YeQjIwzbOtUnxS+vlhoscPTEqr//DrfEsJ+cmifbSYROqOBf/orkGrOEQAIMMXlBcLdpVUrtYmtLXlgPhus38B72RI4iu01IJLH9sZ3ka4HPT9u4XdVc4zDfi5ZcWs3bua3a7IOwu6IrIv16qHH2nEJAf3HW4qtcUWC1AEeYqtOpUeWEBydkqXGTXcthfoacAtGlAr3Y6pczT3T7YpSX++eOiAph8lFi5cBcYQuuD09I/7biC18SnzmvmKQCLZQy3Aa0+1ovf2ZirG6kFEp9HkEs33zPz5d3QNl1hwMscPSpukW4LqcGLtrhSQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=uRaOGQkpfJ8fUsmuckHDBSMw6rgqkPFh4K6mN3ErtEo=;
- b=kzaRIM0jL1mxeuer/lJdN9NgIzMND3CREjzlrh615G3rDEQCaDK2V4CHULCoq62rLjdVfbstQ/oUrUXYDi6M1MDzaVQlZ97fZ1AWdMy2qJIm+OZqe6GH6z1g75v+9S3XOGlSakDLsUdYx4CNDtmZjXE6kY0qSFuli8FnJWdMoh104SnOqtkYhRBzNC01zX82NporFWPeXvhtSfRoIlkjnlgI5xUxQMj8Irv+jJa90xyvIREm+gf4HZbZ89XCERN5D9svxEHw+PRTHmDBWov9OuMdvkpAKLj+GNqZrjTYr5PYu9UAsZHImm3C8rGlMRXut8nquYhPUG65L0GMuB6miA==
+ bh=pGjrV0SPv+B7yMQ0BEaLuDyklMTMEl6s52w5H0qlH8E=;
+ b=D2zUMX5K3M6iGfMMTA2NLUGVeB0ZSH1D/malFDptTQjFBIz1CGUcE7UQSNnS1XxEOE+5ZgoLw78mHnbZagt7tmqUnN72Y1u063LnwmjlyX4kE7sL/GCJTXeIOEOF9dM4zvb/ZZ55gBes+mVLEJTrJCiOH/OG2ve1ofPgZugWpxDlr5GgRbNtUO04l7LMpwm1pGynBBekwWbfel009kkpz7YPxMFMpvHvBmVxhNixyC6MKqXjV7EUK+sYwhmUSXOHWdPQCZaqSI4KQrcMJB+esKRw3HKXFLSbGjFaeR+cMwuzDNcqcLbNytOT3LDc+XB8B6t0dx9BarNA3Fs3jNIs2g==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=siemens.com; dmarc=pass action=none header.from=siemens.com;
  dkim=pass header.d=siemens.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=siemens.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=uRaOGQkpfJ8fUsmuckHDBSMw6rgqkPFh4K6mN3ErtEo=;
- b=blJpyBCqYNJeBxXrqVpc2Mf7oRsI1y7zSnb3KoG4ViQZ71l5wJHFoXPYwI/ostbqRN91ttzOokTe5mAyQBAljE2k+IHiGQ94PDsZZX4K+v6nWGUGXGWu/QwYUD8plVWbala9pdMPxCnnM1uORX+sB98NCctw3txYcS9XPoOihq7QheVw76GH46A9KgCwmj71GRSislyXTsQ8K44JIPZ6HhPiZDg9W6NQv8wOsrcfBAFDC8JRxF6sb79scE/FAYr9LW+fsp49aBNG90sETC1/uiSIIV2uQ7rEA5HtLURG+1pNJ7AgE1uhRjKo+i5Op+ZKzvwW0rwPoc1fiXCRnIfoRA==
+ bh=pGjrV0SPv+B7yMQ0BEaLuDyklMTMEl6s52w5H0qlH8E=;
+ b=lUZrSoZsWVTYBlpHkF8xt10D8ANL6tjilSbTsAA/FqxqB3mGeFNXG/yWHYfe5QdEV7poPtgpaOki/Ez0hK/xoD2QPLts6o2B7eaMICUDb1V58MR6hhQ8/eiKWMlAG+jjVMjH/HxfcL3VsImcTR/Juise9l9IG75yJRIu7uRgkkVABYu/QDWw90TZTsGQF8nYTgpZiDhPXUI8N64LanffdRhejKE2RC3GoTwUd5IKTVtgwvZLCuVn6zMisHWiftSkn7e8PXbeew0/44FA0M4nfAtYHSwYjNUwsNJCuX9a5pzPORtUPq9S25HzB4Xzbo19ldP1GgsAMO6j0VY4fH8taw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=siemens.com;
 Received: from DB8PR10MB3178.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:10:113::12)
- by MMZPR10MB155272.EURPRD10.PROD.OUTLOOK.COM with HTTP via P2P; Fri, 4 Dec
+ by WA4PR10MB605662.EURPRD10.PROD.OUTLOOK.COM with HTTP via P2P; Fri, 4 Dec
  2026 12:34:32 +0000
 Received: from DB8PR10MB3178.EURPRD10.PROD.OUTLOOK.COM
  ([fe80::ae26:d131:7cff:4001]) by DB8PR10MB3178.EURPRD10.PROD.OUTLOOK.COM
@@ -74,9 +74,9 @@ Received: from DB8PR10MB3178.EURPRD10.PROD.OUTLOOK.COM
 From: Quirin Gylstorff <quirin.gylstorff@siemens.com>
 To: xenomai@lists.linux.dev
 Cc: jan.kiszka@siemens.com
-Subject: [xenomai-images][PATCH v3 1/3] ci: extend lavacli container to run LAVA QEMU jobs on the runner
-Date: Fri,  4 Dec 2026 13:34:22 +0100
-Message-ID: <20261204123424.78279-2-quirin.gylstorff@siemens.com>
+Subject: [xenomai-images][PATCH v3 2/3] scripts: add run-local-lava-tests.sh
+Date: Fri,  4 Dec 2026 13:34:23 +0100
+Message-ID: <20261204123424.78279-3-quirin.gylstorff@siemens.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261204123424.78279-1-quirin.gylstorff@siemens.com>
 References: <20261204123424.78279-1-quirin.gylstorff@siemens.com>
@@ -94,276 +94,90 @@ List-Unsubscribe: <mailto:xenomai+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:xenomai+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: DB8PR10MB3178:EE_|MMZPR10MB155272:EE_
+X-MS-TrafficTypeDiagnostic: DB8PR10MB3178:EE_|WA4PR10MB605662:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: d57b8dcc-7470-4efd-8f3e-9db4db03ae54
-request-id: 7edaa5a0-a61e-4079-b910-08df5202f233
-X-MS-Office365-Filtering-Correlation-Id: 7edaa5a0-a61e-4079-b910-08df5202f233
+client-request-id: 05bc1773-9a59-4af1-98ce-16fb5bdf8987
+request-id: b5c9fe41-2b11-44cd-aa22-08df5202f28d
+X-MS-Office365-Filtering-Correlation-Id: b5c9fe41-2b11-44cd-aa22-08df5202f28d
 X-MS-Exchange-AtpMessageProperties: SA
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|5023799004|11063799006|261009221227099003|3023799007|261009223027099003|13003099007|55112099003|20052099010|22082099003|18002099003|261102123227099003|56012099006|10067099003|261021135927099003|261028144727099003|261022113327099003|261022105027099003|261021121427099003|261021130227099003|261022075727099003|261026130827099003|261026140227099003|261021123027099003|261021133027099003|261026121527099003|261022115727099003|261026135527099003;
+	BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|55112099003|10067099003|261022113327099003|56012099006|261021123027099003|261102123227099003|261021133027099003|261021121427099003|261022105027099003|261022075727099003|261102130727099003|261026135527099003|261021135927099003|11063799006|261021130227099003|261022115727099003|261026140227099003|261026121527099003|261009223027099003|261028144727099003|261026130827099003|22082099003|18002099003|6133799003;
 X-Microsoft-Antispam-Message-Info:
-	0S6YRw5w2DZi2nE/CqVaGzQallk+AoLIrN6iPJg4mlK1yRgAh8AaPjwFWDdXsPai8oyURN5TX3E/FCmVPIclpv1eEwzPIKEujuuN6PSz9n4H+i1t0fsGhg7rQ9ulG0FB0vuXx+VAEP0t+LeeDuvIubecKV+W5Qd+/3mQmM7SphogYFCsIarRxEp7kj6DRIpOc93awRdLXU3w1nL3IdBR8kyUYNkpb/CkJRQ1C7ZLSGWWhbhhizxYy4NJwDjo5QroWnvI4Is9y+xbW+G8dxEFFP80C4W6pstS5TLdzDBZFp4uEKgOzxWlPr0FVsSlKK64STqN8I/oDTdN/pagDM5DNjfQpbVpXrcBKyQo4K0OQkm5xsuVDhd33WjKeWeWDJdyvJyyodjMLAn/4apsIEn5td3Ce2bHKAPKWr08EdRxAt6Xdl1teFK8b4F2QOeKFF9b5SmIMGEFwQSi8+CBA0R1QTM9y6JDj1WbzzymbfKOt5mnlkeTAN91X/6QSrcH10BmmJg0fPWAE9zm8Pk0u+51X2tt9TERHAigq3CABJaFi2LtbA0+0FvaKBU0CMwfiuOXkIFM53LtQjPYwJPE+N/wkrYN31Hg2m1LJDADDVWAacXiZLmXDByJ+66AUTjy2DlX
+	zEZ6LkpSEyXByuvLSf1fROE1Fqnc4PIyR8v3LlVzGgGls38VrvjFusBW24nEHAlaI3sYyjdSS55Xtnh9HZ8CtokwVhZS9zvgV3aocHTv9PlLL3zkDmQWtJ5DWrSiiHw2hFB2OVZqM6PCVTYnbLgRs8oyv3u0TSz4+KkBx/u40r8w4CxJLl/Bp9ajxCG7/CF1Rs5192eOn77vp41Q/bzm1iTH400zpxPTz4vRNnmvXAmyg1phc6tqj5gnT8GPKiFTbVA82uit/I4nUSO2mR+uIBC6wt4xDrK+RgG6DH2OG4snakfp/2R1gc/SaAxAmnTU8JocrUBrcQzyvTfqXHPSNp4oHACDVOYq0uT+Knzb62rfNQ84hGJtgeddU5k1VDSQluJUg/N1xD4I+od6evBc2YP/bSmgOhi5AYWNUU+pPR1o0Uc9CwlMOvbNCpgQlFwdd8W7h4cW+vpU8Odyk1FwKtq/io9ZvRc1+kzQkBEzXmP6Jnqjf8/mNwPXay+KH6WV153FgPMAPzGMb3Bhp//4PRnoIhteg1oZs6bE2Nr5JUdpcU6bnF7+a5LOjc5U5BnlNKzvInHTHXDo12dEKvYbfR9g9JoC9ZzyyK5lm2up9sk=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(5023799004)(11063799006)(261009221227099003)(3023799007)(261009223027099003)(13003099007)(55112099003)(20052099010)(22082099003)(18002099003)(261102123227099003)(56012099006)(10067099003)(261021135927099003)(261028144727099003)(261022113327099003)(261022105027099003)(261021121427099003)(261021130227099003)(261022075727099003)(261026130827099003)(261026140227099003)(261021123027099003)(261021133027099003)(261026121527099003)(261022115727099003)(261026135527099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(55112099003)(10067099003)(261022113327099003)(56012099006)(261021123027099003)(261102123227099003)(261021133027099003)(261021121427099003)(261022105027099003)(261022075727099003)(261102130727099003)(261026135527099003)(261021135927099003)(11063799006)(261021130227099003)(261022115727099003)(261026140227099003)(261026121527099003)(261009223027099003)(261028144727099003)(261026130827099003)(22082099003)(18002099003)(6133799003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?Y8jAP7LQQ5y6F/18JSZPW+++MyUdfL8EsXBNCeTF0vSSf+K8TelBTODcbVUf?=
- =?us-ascii?Q?me25rNilP1JPnFFIP07a+y3+DweX7hXBkpwlSSZPR31P8hDpjnWC5bszAVU7?=
- =?us-ascii?Q?t+9MmWqCw3x3UpgJ10QbBJizTvV2ESPnjCxIr8THvOldHqFiCLIqrHzQY/mz?=
- =?us-ascii?Q?ZcTfYWY6ZzRbys+/OkSCjU1FrsxtqwD/HFQST50bDpa0BL0rBbJgzIhAfPPl?=
- =?us-ascii?Q?VilN1S13doOTa0eNr8rDewq6Z+SZxrddpQG4upy/xnYGk5KKa9c1attpyAks?=
- =?us-ascii?Q?eujlc0kowaQCc+OPm4uWkEy+e7SKGzkxf7bvOOHPUIp+CZJLeSptJtrA7Df+?=
- =?us-ascii?Q?eSPs/sK8ZlwX4kFwgURFhnhsQxSNyYHZx7SFk0G1WTxhNmZYKoAzGTh5M+EN?=
- =?us-ascii?Q?9H42mbWG8QP/nTr09xjhfmTxlPfnZJw/nsycKRIcY6TRrYVJw7sA42Jr3W/c?=
- =?us-ascii?Q?Yxp3kBR6/tcLdDFGT/5tzHciTj8qUz6Q1IFDGyx0OCHCUAfLFzgZtg6a/pwn?=
- =?us-ascii?Q?bCjjynZdqkcU1LLpU3arAHM6rcVb2mqf5UTps6w07DZe3tEPAYNT9jVOZz0v?=
- =?us-ascii?Q?m4TU0OlcXFtAcHv3b0dSM0cXC863q16zx1FHk0f8TpizuAHkeraf98yoMZIL?=
- =?us-ascii?Q?E96qS9X19k3E6tFKn6PN0V6xpNIOitTWau5pWULGdUYPK3iV1ANZbP0U0bxs?=
- =?us-ascii?Q?q9U14AyxZM1GRS0Tp2NK6Tnpiw3C3bnOrwHN33te2Inlptk5vByJcbXPJQQH?=
- =?us-ascii?Q?fusfjsDaKrkWHGWdamz49hhh7du6mBsbLcgKiHkX0OgASwqtgnlQhElud+EG?=
- =?us-ascii?Q?sk1EentnmAxMfYo6BrJAiDsQNfTMsp27wXtxQvBrXgO8HLwFlcl/W+DeQdH7?=
- =?us-ascii?Q?827ZRaO9dcL4Hme9QJJky5Aazrz93PtBPiImAlm3/EZeZoFkn9K+9HoE6GA9?=
- =?us-ascii?Q?nOzaIAsLn7+QLk2YZ0hOu4j4xQTrbFZzbb088JDax+gh2Y7y+t6e18beVkkZ?=
- =?us-ascii?Q?Lrb3KaPjnJvIyoJB7el3HEcAGvl4EDhsDjd3cJv10oEHhvSlSIOKEtWrAIKZ?=
- =?us-ascii?Q?044nZfo6GXstylgAqddZjmPL+jajlathFh1zGFRnfPk1sRA1kEs62tHSNLJf?=
- =?us-ascii?Q?fZzAVElAynOfzA5fbHZnVKCqyHvzs/Jocy6+lETJVghmxmxhTqocuDAPkrm4?=
- =?us-ascii?Q?Mf31GHlkGosfkDspY61YJUb4tsR0WzaMs20Hi2Q9hTne4/K44gabG/o2gJRp?=
- =?us-ascii?Q?uNE+4IThDyjKkJrIbPm2vfj3ZxZSSe9XTp03j9mOVz3PwksUVpzbh2z5fkrb?=
- =?us-ascii?Q?/Q82mYvpJ0RJaSZcIGaofCx+Bjeykt4fh1FaqeF8qO+H45Ut+6Wr8a/BeWHf?=
- =?us-ascii?Q?QHXozUNpe7V/+YiUblh4LJtVmW2KKCDrnFMP5e+oTlomecJeTtNEBeG1EBH9?=
- =?us-ascii?Q?jIm6lx2yDDFddSBTO/yGlz2oYTnuQIe8JBLWbDObyUmEkh5DFLIQfuzbbW1j?=
- =?us-ascii?Q?fPB2Cc42/qrMzdg+K7jbelUiTD+qjEA1bPFD2emaw95/WcaFx11kKF7P5g0m?=
- =?us-ascii?Q?ub27q7rwV37xo5PRRwN4pqaWxMKF3f8SNJ97Niy7KFWircnPZWfDrzBoeNqr?=
- =?us-ascii?Q?27Q8zDgwm+dxc5fKPCohYN8eUDcirOahZJHjT6dH8JneTlq1LpeGXbeHXnQ5?=
- =?us-ascii?Q?f176sQ8hUtIwwkCRJtfDk57kwfkRlgyWCUZe1UVJU8pst+4SsS1SCmsli/yA?=
- =?us-ascii?Q?jI2NqagVDRYSLxpoaDqxL3iQSSdl3kY=3D?=
+	=?us-ascii?Q?xrpyJpOoNk6xWNoiv0/H5gv0oEgV1c/hPw0ckoIHHoy3PqW5AXaiEVaFXzmm?=
+ =?us-ascii?Q?PjpqkRrHWRbgUbF/ZBHRIoSf63HDrwCvjQoed6Mwu3pPIx2I+KCMeZyD2mdp?=
+ =?us-ascii?Q?6zkMFcXDvWgAIDTPx2BqtVmQrWUb/fnHBqTffM81M6fPxe7YXVJV2rJCCGAU?=
+ =?us-ascii?Q?1Vl4w4vgh0/Jx9R+MqSwXyAXcdAj+GptWKfAeKJdqIfulE8HhWv+VZaa101V?=
+ =?us-ascii?Q?KrUL8ki4+Om1Ehm5sD4g0mqgCoPHygwxi+IIAn+pcH96bmQ/AYsTksDjYypO?=
+ =?us-ascii?Q?Mg1jPek43w8QxZOrVL5SQbdCfLljG/R8x2NAzW52OxW0vJkc9jLsxxcShgRy?=
+ =?us-ascii?Q?zKA6zw+QPWbVKGDm4GH3fS99AtwDLZtLnR1wyt8MxNLsYWJOOE3VbEmkBb12?=
+ =?us-ascii?Q?FQR47idDihBKNlAbrXBDks2lMJsnQ9urXrrodOkJAU1xYsnImpgYQlAFIdhC?=
+ =?us-ascii?Q?c9Cs1W36QCECH1p0bbLo6b2IrMGCKqbC78VYahtCY5LUvvwrn0ABbdDnh2Ba?=
+ =?us-ascii?Q?OOUX7unGgmi6wMZ5y3EDsZI4EI2hW+GNVJuVLhwgw4lYYNmdHowkKEn45T9e?=
+ =?us-ascii?Q?DySLWYMLbRdmtWtN3sW27IEQ8TsUvMlVrIjGQBuxAiuBLbfVViXxGG7ACIEi?=
+ =?us-ascii?Q?Txv5W7JWkz+yOlHZdWFNfaSm+tV1WEj8n7E8S69bDnM6VpI234cn9yGgJxXn?=
+ =?us-ascii?Q?zHeGR+eefM5YfYKPNCOIPxGWe+kzgFEBzzudQ3r6NPNAjhr6RnkeAdict7xU?=
+ =?us-ascii?Q?WRuxJjiQ79KdVmfhWKZHSjCFRIih7jSJYfeIqrlb+p6KMd51CQwYL6B3Iq8A?=
+ =?us-ascii?Q?EsMzAKJkWHoHYLNg4N+rfCeMnZlgTKZy83IXLcn7wGXLzL+NB6G87JMk5n/W?=
+ =?us-ascii?Q?8wirOyarNEI10jY0hMunXNP0k++JPHwyJbGaibW54SUZd5zDCcpbe851gMg1?=
+ =?us-ascii?Q?PgwO6YoEE5rCN8O0xley0Gzv9v2h0YBvLqW/bsdXkV9GgkkVXS690CsoMoP1?=
+ =?us-ascii?Q?BAjCCFuZnkCTcvzg9GEY2wqzI2APfepCrNqfmsKBzSLltpFiVYcwlLuPJ+o/?=
+ =?us-ascii?Q?F83ZqLv8Ka+hbknBecvorQIet/GAUUxvOAi3Jnb3rXDQOtCpgmPJBGd0wEx7?=
+ =?us-ascii?Q?U3HyPhJt0/9qR/kNnZx+w9i5w02fax+lOOyB3ecW/bCHrlayXt7NWWLKbQBZ?=
+ =?us-ascii?Q?FQEjpxGLeIyaQQaLgpPXWnCyFneEqsxgKEaE06sy1P8v9pOspYwVG1v4PvIw?=
+ =?us-ascii?Q?h4V5qC5/hpQ8fgdauP/j9EyaeoWu4mQNa5bYx7VMWO8PxN7Mnl+newq7qtTh?=
+ =?us-ascii?Q?RCRzi4qm7POgPcULm2eESKE0biEus148cQ380xfZwU/DcOdCDfjglt+IEvgQ?=
+ =?us-ascii?Q?Wf6TTw5D+h55w/G9id4mr1FC/9qnUhnTkh396Zype/zoJ3U4ylVT1jsF9n54?=
+ =?us-ascii?Q?yJKkaCfx9vXPkpDvz8AbsrhYruZA6hLaDQX+cGTmIn2RUEGMI10I4bQr9qTK?=
+ =?us-ascii?Q?rG4MALm56r7tfuhMM4oON8tIEe3YWMZPHkui6DSyJbnJ24+VPb0AKbXDyMJv?=
+ =?us-ascii?Q?sqbJ+7+/RKIO5yLRAvdMVWmSaQh0tlC70VsyPaJBtv818kzh15RAH1leDyNa?=
+ =?us-ascii?Q?0SbKOe6qghXczVzxU9ci0gr48eQlaruY5QFkxAIXqnOSFtJA0mHP9GFUzHY5?=
+ =?us-ascii?Q?eE4i0hyvXazv78XKX28YD3qEo6PFNU9GIOl1iQSke+DV0JSjJRjjmk9wVlt/?=
+ =?us-ascii?Q?MXHM67CIUtdB/baWM5sB9uCl+C1cfg4=3D?=
 X-OriginatorOrg: siemens.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7edaa5a0-a61e-4079-b910-08df5202f233
+X-MS-Exchange-CrossTenant-Network-Message-Id: b5c9fe41-2b11-44cd-aa22-08df5202f28d
 X-MS-Exchange-CrossTenant-AuthSource: DB8PR10MB3178.EURPRD10.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 12:34:31.8533
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 12:34:32.3605
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 38ae3bcd-9579-4fd4-adda-b42e1495d55a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Xn1Okk3xFC5mxbtLM6ThwNT7qfiHsp6gPhzCjJOrwQDUe3fKTnFdlwkbny111bTOmvgnKzpRCJBpJ5ZEDeeshkfXr3EdWYeTg+mm81f7OnU=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MMZPR10MB155272
+X-MS-Exchange-CrossTenant-UserPrincipalName: uyLhIRw0y0Y/lFQRP3gpxy6XaahQMNIhuT3yq5330yDEzEpiZIxrIY2dqPHTxPbnFSoCCpxhpEvOOlSa2wU32kyLXkr5FJU7c+fDAnGHUiE=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: WA4PR10MB605662
 
-In preparation to run the QEMU test directly in the pipeline to
-avoid the bottleneck of only two QEMU instances in the lava lab.
+The QEMU tests are to run on the CI runner instead of waiting for a
+LAVA worker. Add a script that runs a job definition from tests/jobs
+with lava-ci-run instead of submitting it to a LAVA server. The
+environment is the same as for run-lava-tests.sh. The job file is
+rendered with envsubst for the variables of the template only.
 
-Extend the existing lavacli container instead of adding a second one,
-so only one container needs to be maintained and built. It is now based
-on the lava-dispatcher image and keeps lavacli, sudo, curl, jq and
-xmlstarlet. In addition it contains lava-run (lava-dispatcher), the QEMU
-system emulators for amd64, arm, arm64 and riscv64, the LAVA QEMU device
-templates and a small wrapper, lava-ci-run. It runs a LAVA job
-definition without a LAVA server or worker, fails on any result other
-than pass or skip, on a failing lava-run and on a run without results,
-and writes a JUnit report.
-
-The image is also built for pushes to the default branch that change
-ci/lava-ci and for web pipelines. ci/Dockerfile.lavacli is dropped.
+Boundary conditions: the script runs the job with lava-run on the
+machine it is started on, without LAVA server and worker. It is limited
+to QEMU jobs, as lava-ci-run only provides the QEMU device types and
+the emulators in the lavacli container. Jobs for boards, e.g. the
+Raspberry Pi, cannot be run with it, as the script cannot access the
+hardware. Running them without a LAVA server would require a local
+lava-worker with the board attached, which this script does not cover.
 
 Signed-off-by: Quirin Gylstorff <quirin.gylstorff@siemens.com>
 ---
- .gitlab-ci.yml                      |  8 ++-
- ci/Dockerfile.lavacli               | 17 ------
- ci/lava-ci/Dockerfile               | 44 +++++++++++++++
- ci/lava-ci/junit.py                 | 75 ++++++++++++++++++++++++++
- ci/lava-ci/lava-ci-run              | 83 +++++++++++++++++++++++++++++
- ci/lava-ci/render-device.py         | 45 ++++++++++++++++
- ci/lava-ci/trixie-backports.sources |  5 ++
- 7 files changed, 259 insertions(+), 18 deletions(-)
- delete mode 100644 ci/Dockerfile.lavacli
- create mode 100644 ci/lava-ci/Dockerfile
- create mode 100755 ci/lava-ci/junit.py
- create mode 100755 ci/lava-ci/lava-ci-run
- create mode 100755 ci/lava-ci/render-device.py
- create mode 100644 ci/lava-ci/trixie-backports.sources
+ scripts/run-local-lava-tests.sh | 52 +++++++++++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+ create mode 100755 scripts/run-local-lava-tests.sh
 
-diff --git a/.gitlab-ci.yml b/.gitlab-ci.yml
-index 51da0ed..bf60c78 100644
---- a/.gitlab-ci.yml
-+++ b/.gitlab-ci.yml
-@@ -101,7 +101,13 @@ lavacli-container:
-   before_script:
-     - buildah login -u $CI_REGISTRY_USER --password $CI_REGISTRY_PASSWORD $CI_REGISTRY
-   script:
--    - buildah build -f ci/Dockerfile.lavacli -t $CI_REGISTRY_IMAGE/lavacli .
-+    - buildah build -f ci/lava-ci/Dockerfile -t $CI_REGISTRY_IMAGE/lavacli:$CI_COMMIT_SHORT_SHA -t $CI_REGISTRY_IMAGE/lavacli ci/lava-ci
-+    - buildah push $CI_REGISTRY_IMAGE/lavacli:$CI_COMMIT_SHORT_SHA
-     - buildah push $CI_REGISTRY_IMAGE/lavacli
-   rules:
-     - if: '$CI_PIPELINE_SOURCE == "schedule" && $ONLY_RUN == $CI_JOB_NAME'
-+    - if: '$CI_PIPELINE_SOURCE == "web" && $ONLY_RUN == $CI_JOB_NAME'
-+    # keep the image in sync with the scripts used by the test jobs
-+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $ONLY_RUN == null'
-+      changes:
-+        - ci/lava-ci/**/*
-diff --git a/ci/Dockerfile.lavacli b/ci/Dockerfile.lavacli
-deleted file mode 100644
-index 58f3cc2..0000000
---- a/ci/Dockerfile.lavacli
-+++ /dev/null
-@@ -1,17 +0,0 @@
--#
--# Xenomai Real-Time System
--#
--# Copyright (c) Siemens AG, 2024
--#
--# Authors:
--#  Jan Kiszka <jan.kiszka@siemens.com>
--#
--# SPDX-License-Identifier: MIT
--#
--
--FROM debian:stable
--
--ARG DEBIAN_FRONTEND=noninteractive
--
--RUN apt-get update && \
--    apt-get install -y --no-install-recommends sudo gettext-base curl jq xmlstarlet lavacli
-diff --git a/ci/lava-ci/Dockerfile b/ci/lava-ci/Dockerfile
-new file mode 100644
-index 0000000..abcc2b4
---- /dev/null
-+++ b/ci/lava-ci/Dockerfile
-@@ -0,0 +1,44 @@
-+#
-+# Xenomai Real-Time System
-+#
-+# Copyright (c) Siemens AG, 2026
-+#
-+# Authors:
-+#  Quirin Gylstorff <quirin.gylstorff@siemens.com>
-+#
-+# SPDX-License-Identifier: MIT
-+#
-+
-+# LAVA CI container: lavacli (for submitting jobs to a LAVA server) plus a
-+# standalone LAVA dispatcher that runs qemu job definitions with `lava-run`
-+# directly on the CI runner - no LAVA server, no worker.
-+#
-+# Device-type templates live in lava-server, not in the dispatcher image.
-+FROM docker.io/library/debian:trixie AS templates
-+RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates && \
-+    git clone --depth 1 https://gitlab.com/lava/lava.git /lava && \
-+    test -f /lava/etc/dispatcher-config/device-types/qemu.jinja2
-+
-+FROM docker.io/library/debian:trixie
-+
-+COPY trixie-backports.sources /etc/apt/sources.list.d/trixie-backports.sources
-+
-+RUN apt-get update && apt-get install -y --no-install-recommends \
-+        -t trixie-backports \
-+        qemu-system-x86 qemu-system-arm qemu-system-riscv qemu-utils lava-dispatcher && \
-+    apt-get install -y --no-install-recommends \
-+        gettext-base sudo curl jq xmlstarlet lavacli && \
-+    rm -rf /var/lib/apt/lists/* && \
-+    qemu-system-x86_64 --version && qemu-system-arm --version && \
-+    qemu-system-aarch64 --version && qemu-system-riscv64 --version
-+COPY --from=templates \
-+     /lava/etc/dispatcher-config/device-types/base.jinja2 \
-+     /lava/etc/dispatcher-config/device-types/qemu.jinja2 \
-+     /etc/lava-server/dispatcher-config/device-types/
-+COPY render-device.py lava-ci-run junit.py /usr/local/bin/
-+RUN chmod +x /usr/local/bin/render-device.py /usr/local/bin/lava-ci-run \
-+        /usr/local/bin/junit.py && \
-+    python3 -c 'import yaml, jinja2, lava_common.jinja'
-+LABEL org.opencontainers.image.licenses="MIT AND GPL-2.0-or-later" \
-+      org.opencontainers.image.source="https://gitlab.com/Xenomai/xenomai-images"
-+ENTRYPOINT []
-diff --git a/ci/lava-ci/junit.py b/ci/lava-ci/junit.py
+diff --git a/scripts/run-local-lava-tests.sh b/scripts/run-local-lava-tests.sh
 new file mode 100755
-index 0000000..76e920a
+index 0000000..f84e592
 --- /dev/null
-+++ b/ci/lava-ci/junit.py
-@@ -0,0 +1,75 @@
-+#!/usr/bin/env python3
-+#
-+# Xenomai Real-Time System
-+#
-+# Copyright (c) Siemens AG, 2026
-+#
-+# Authors:
-+#  Quirin Gylstorff <quirin.gylstorff@siemens.com>
-+#
-+# SPDX-License-Identifier: MIT
-+#
-+"""Convert a lava-run log (one YAML/JSON record per line) to JUnit XML.
-+
-+usage: junit.py <job.log> <report.xml> [results.txt]
-+
-+Every result other than pass and skip counts as a failure. A run without any
-+result is reported as failing testcase 'job' so that it matches the check done
-+by scripts/run-lava-tests.sh. The exit status is 1 if there is a failure.
-+"""
-+import sys
-+from xml.sax.saxutils import quoteattr
-+
-+import yaml
-+
-+OK = ("pass", "skip")
-+
-+cases = []
-+try:
-+    lines = open(sys.argv[1], errors="replace").readlines()
-+except OSError as err:
-+    print(f"cannot read {sys.argv[1]}: {err}")
-+    lines = []
-+for line in lines:
-+    try:
-+        e = yaml.safe_load(line)
-+    except yaml.YAMLError:
-+        continue
-+    if not isinstance(e, dict) or e.get("lvl") != "results":
-+        continue
-+    m = e.get("msg")
-+    if not isinstance(m, dict):
-+        continue
-+    cases.append((str(m.get("definition", "lava")), str(m.get("case", "?")),
-+                  str(m.get("result", "unknown"))))
-+
-+if not cases:
-+    cases.append(("lava", "job", "fail"))
-+
-+failures = [c for c in cases if c[2] not in OK]
-+
-+with open(sys.argv[2], "w") as out:
-+    out.write('<?xml version="1.0" encoding="UTF-8"?>\n<testsuites>\n')
-+    out.write(f'<testsuite name="lava-local" tests="{len(cases)}" '
-+              f'failures="{len(failures)}">\n')
-+    for definition, case, result in cases:
-+        out.write(f"<testcase classname={quoteattr(definition)} "
-+                  f"name={quoteattr(case)}")
-+        if result == "skip":
-+            out.write("><skipped/></testcase>\n")
-+        elif result not in OK:
-+            kind = "JobError" if case == "job" else "TestError"
-+            out.write(f"><failure type={quoteattr(kind)} "
-+                      f"message={quoteattr(result)}/></testcase>\n")
-+        else:
-+            out.write("/>\n")
-+    out.write("</testsuite>\n</testsuites>\n")
-+
-+if len(sys.argv) > 3:
-+    with open(sys.argv[3], "w") as out:
-+        for definition, case, result in cases:
-+            out.write(f"{definition}/{case}: {result}\n")
-+
-+for definition, case, result in failures:
-+    print(f"{definition}/{case}: {result}")
-+sys.exit(1 if failures else 0)
-diff --git a/ci/lava-ci/lava-ci-run b/ci/lava-ci/lava-ci-run
-new file mode 100755
-index 0000000..e24e4c3
---- /dev/null
-+++ b/ci/lava-ci/lava-ci-run
-@@ -0,0 +1,83 @@
++++ b/scripts/run-local-lava-tests.sh
+@@ -0,0 +1,52 @@
 +#!/bin/sh
 +#
 +# Xenomai Real-Time System
@@ -375,140 +189,47 @@ index 0000000..e24e4c3
 +#
 +# SPDX-License-Identifier: MIT
 +#
-+# usage: lava-ci-run <job.yaml> [device-type] [device-dict key=value ...]
-+# Renders a local qemu device, runs the job with lava-run, fails on any
-+# test case that is not pass or skip, on a failing lava-run and on a run
-+# without results. Output in ${LAVA_OUT:-lava-out}, JUnit report in
-+# ${JUNIT_REPORT:-$LAVA_OUT/report.xml}.
++# Run a LAVA qemu job definition from tests/jobs on this machine with
++# lava-run (see ci/lava-ci) instead of submitting it to a LAVA server.
++#
 +set -e
-+if [ $# -lt 1 ] || [ ! -f "$1" ]; then
-+    echo "usage: lava-ci-run <job.yaml> [device-type] [key=value ...]" >&2
-+    exit 2
-+fi
-+job=$1; dtype=${2:-qemu}
-+shift
-+if [ $# -gt 0 ]; then shift; fi
-+out=${LAVA_OUT:-$PWD/lava-out}
-+mkdir -p "$out"
-+
-+# QEMU options (KVM, machine, smp, ...) come only from the job's context:
-+# the device itself adds no -cpu host/-enable-kvm (no_kvm=true).
-+render-device.py "$dtype" "$out/device.yaml" --job "$job" no_kvm=true "$@"
-+grep -A12 'options:' "$out/device.yaml" | head -14
-+
-+# Fail early and clearly if the rendered qemu command needs KVM.
-+if grep -q -e '-enable-kvm' "$out/device.yaml"; then
-+    if [ ! -e /dev/kvm ]; then
-+        echo "ERROR: job needs KVM but /dev/kvm does not exist"
-+        exit 1
-+    elif [ ! -r /dev/kvm ] || [ ! -w /dev/kvm ]; then
-+        echo "ERROR: job needs KVM but /dev/kvm is not accessible for $(id -un):"
-+        ls -l /dev/kvm
-+        exit 1
-+    fi
-+    echo "KVM available: yes"
++TARGET=$1
++if [ -z "${TARGET}" ]; then
++    echo "no target was given"
++    exit 1
 +fi
 +
-+# lava-run logs one YAML/JSON record per line on stderr; keep the raw log
-+# and print a readable console. The exit status of lava-run is kept in a
-+# file because it is hidden by the pipe.
-+rm -f "$out/lava-run.rc"
-+{
-+    rc=0
-+    lava-run --job-id 1 --output-dir "$out/run" --device "$out/device.yaml" \
-+        --skip-sudo-warning "$job" 2>&1 || rc=$?
-+    echo "$rc" > "$out/lava-run.rc"
-+} | tee "$out/job.log" | python3 -u -c '
-+import sys, yaml
-+for line in sys.stdin:
-+    try:
-+        e = yaml.safe_load(line)
-+    except Exception:
-+        print(line, end=""); continue
-+    if not isinstance(e, dict):
-+        print(line, end=""); continue
-+    lvl, m = e.get("lvl"), e.get("msg")
-+    if lvl == "target":
-+        print(m)
-+    elif lvl in ("info", "error", "exception", "warning"):
-+        print(f"[{lvl}] {m}")
-+    elif lvl == "input":
-+        print(f"[input] {m}")
-+' || true
-+
-+rc=0
-+run_rc=$(cat "$out/lava-run.rc" 2>/dev/null || echo 1)
-+if [ "$run_rc" != 0 ]; then
-+    echo "ERROR: lava-run exited with status $run_rc"
-+    rc=1
++test_definition="tests/jobs/xenomai-${TARGET}.yml"
++if [ ! -f "${test_definition}" ]; then
++    echo "no test definition '${test_definition}' for target '${TARGET}'"
++    exit 1
 +fi
-+# summary of the results, results.txt and the JUnit report; fails on
-+# any result other than pass or skip and if there are no results
-+junit.py "$out/job.log" "${JUNIT_REPORT:-$out/report.xml}" "$out/results.txt" || rc=1
-+echo "result: $([ $rc = 0 ] && echo PASS || echo FAIL)"
-+exit $rc
-diff --git a/ci/lava-ci/render-device.py b/ci/lava-ci/render-device.py
-new file mode 100755
-index 0000000..c117507
---- /dev/null
-+++ b/ci/lava-ci/render-device.py
-@@ -0,0 +1,45 @@
-+#!/usr/bin/env python3
-+#
-+# Xenomai Real-Time System
-+#
-+# Copyright (c) Siemens AG, 2026
-+#
-+# Authors:
-+#  Quirin Gylstorff <quirin.gylstorff@siemens.com>
-+#
-+# SPDX-License-Identifier: MIT
-+#
-+"""Render a LAVA device dictionary into the device YAML lava-run needs.
 +
-+usage: render-device.py <device-type> <out.yaml> [--job job.yaml] [key=value ...]
++# S3 artifacts, same location as used by run-lava-tests.sh
++artifact_url="${LAVA_ARTIFACTS_URL:-https://d1a54g2tyy2hl.cloudfront.net/artifacts}"
++: "${CI_PIPELINE_ID:?CI_PIPELINE_ID is required}"
++: "${BUILD_IDENTIFIER:?BUILD_IDENTIFIER is required}"
++DEPLOY_URL="${artifact_url}/${CI_PIPELINE_ID}/${BUILD_IDENTIFIER}"
++export DEPLOY_URL
 +
-+Like lava-server, the job's `context:` is passed to the device template
-+(e.g. extra_options, machine, memory). Explicit key=value pairs win.
-+"""
-+import sys
++: "${TEST_RUNTIME_SECONDS:?TEST_RUNTIME_SECONDS is required}"
++: "${ADDITIONAL_TEST_TIMEOUT_MINUTES:?ADDITIONAL_TEST_TIMEOUT_MINUTES is required}"
++TEST_TIMEOUT_MINUTES=$((TEST_RUNTIME_SECONDS / 60 + ADDITIONAL_TEST_TIMEOUT_MINUTES))
++export TEST_TIMEOUT_MINUTES
++export ISAR_IMAGE ISAR_DISTRIBUTION TARGET TEST_COMMAND
 +
-+import jinja2
-+import yaml
-+from lava_common.jinja import create_device_templates_env
++echo "Deploy artifacts from '${DEPLOY_URL}'"
 +
-+TEMPLATES = "/etc/lava-server/dispatcher-config/device-types"
++tmp_dir=$(mktemp -d)
++trap 'rm -rf "${tmp_dir}"' EXIT
++job="${tmp_dir}/job_${TARGET}.yml"
++# only substitute the variables of the template, the job contains shell code
++envsubst '${DEPLOY_URL} ${TEST_TIMEOUT_MINUTES} ${ISAR_IMAGE} ${ISAR_DISTRIBUTION} ${TARGET} ${TEST_COMMAND}' \
++    < "${test_definition}" > "${job}"
 +
-+if len(sys.argv) < 3:
-+    sys.exit(__doc__)
-+dtype, out, *args = sys.argv[1:]
-+ctx = {}
-+if args[:1] == ["--job"]:
-+    if len(args) < 2:
-+        sys.exit("--job needs a file")
-+    with open(args[1]) as f:
-+        ctx.update((yaml.safe_load(f) or {}).get("context") or {})
-+    args = args[2:]
-+for p in args:
-+    if "=" not in p:
-+        sys.exit(f"expected key=value, got '{p}'")
-+    k, v = p.split("=", 1)
-+    ctx[k] = {"true": True, "false": False}.get(v.lower(), v)
-+
-+env = create_device_templates_env(loader=jinja2.FileSystemLoader(TEMPLATES))
-+with open(out, "w") as f:
-+    f.write(env.get_template(f"{dtype}.jinja2").render(**ctx))
-diff --git a/ci/lava-ci/trixie-backports.sources b/ci/lava-ci/trixie-backports.sources
-new file mode 100644
-index 0000000..271f62f
---- /dev/null
-+++ b/ci/lava-ci/trixie-backports.sources
-@@ -0,0 +1,5 @@
-+Types: deb
-+URIs: http://deb.debian.org/debian
-+Suites: trixie-backports
-+Components: main
-+Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg
++out_dir="${CI_PROJECT_DIR:-$PWD}"
++LAVA_OUT="${out_dir}/lava-out" JUNIT_REPORT="${out_dir}/report.xml" \
++    lava-ci-run "${job}"
 -- 
 2.56.0
 
