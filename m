@@ -1,66 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.64.228
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796391365;
-	b=qbpvcAa7d5/7M4Lny91X+Lv38aghOO9fQDN5PbVdI9sIUeWF8N8PlHPFRuiYW1qsDa1Z
-	 1++gv3CqGUrRQFuycvvx8mpl9Bc0o9leH+qjHTuZ6QjvmFU4570VL+3kjWXxjj97vM/uM
-	 m3iDSGhsHXr919YYR5ao0SKfH7MJTO0qEUYOjNaeBmgZDKaSKUohAxSM5d7V+6qesj9+l
-	 Mbi4NIn1VdFcX96jyzmhd4mXa5T4xtnOYoYnIheIMCrMgykFVclMB1xhl7J5nQvKDU7rf
-	 YmuUXaPikRPAAmKK+3zgbINxDZ1gNW1E1riVhSqmszFlEhpGdhvTwEUdar24iULM1yA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796391365;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Flowmailer-Platform:Feedback-ID;
-	bh=zGCrFrgdZKAraqaJEpWEPyNuDq07xll7YtglJoGiFcw=;
-	b=0JzlKcMq/Hfw1rxs9Zxcvt+Fs4C/6Xjy1JiSJv+2yYNdNoQPld3ZR6N/MABXX7ku35xO
-	 heaeegjKB5t4a1mPLhR6GK6DmEL9AQosaE+ZGJkyUTd+gD2A1ZsZ8d2KXMaCbWQ2p7mS5
-	 d7F+pogqPewJFfWBkpq0HLjSOwdc3jsrjLgHzX6aJ0VsbYtTFGqT2ZcGeKJk950VkBQKQ
-	 w3bp0e+ZJCbR9qMtphVBd+h+XSIcGH7W/MmVuMmznB82obGmqydj5/7ik9dO7xgO1kAvs
-	 VGMA5ySgjvbYlEjd4uLVfmJN170TFcpEZyW2qJ+E04U9ydV70nGEJoyhxZYEGFKJv4A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.22
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796392897;
+	b=BDKp0vluRTgy7kBm0NiLJt18sysnZnKojaPAR8MVIMV/YcMvhxZLnqazCCE6ch9yEHyk
+	 x8Jt2mOkHyWg0f90oGKka6+iSOEP88jwW8WUQcNHZmXHuyMewjKIxlzACTMPMeKYNRjq6
+	 NAoonQawGWaN0pYm6TK47MAmsThFOO7kiJv12X+8DLESz1MvwPcr+WRCe1SOvI/pvuete
+	 FI3BmtTE8XFa8UI7oLzUSUTz/ZY9C6td6kc300oxCw2gBIIchsjxKP/FzoeTvbY3jGnbO
+	 41ODUpGiaJjeTPQp7Xqbinac1zncY7FAmHDOWtGe71yyREEC+93tsiyCCxdvySC0iqQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796392897;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=/XPCQuWIaDRq2c52sOzcTUygynKoTJljFIJyFx6TPQE=;
+	b=5Flvu2/Gj0CkKz+E3pLvodZBh66aBfky8USJWE0DjzePvQ6rDw4gtFcJ4c9IceTRO+kR
+	 3kqbhpSjphHw4rDnp/r4q93lOQjtDYwBpRyYtNYoqCXwbihJwFJagZSsoLCVXUwByEHHU
+	 EgO9N8vvLSBJ1Ww9WMis40wrmA8rpECFtL8ckvDRoxKe6eFrdk0CzLrJQ8D4eoQaEo6Y/
+	 E6o6b7Ol8OgMi1tQaCtcGWhCIwUQBFFyFJlL6D9cMWV4bRiu7vgFTUzmKgwbp3e/u787Z
+	 mU9Z9xrcK2vddw9OL6jsxo/kObyvN2ncbSWPsLrdEp1qVZcPNVKwqIadbTgmZmUG/JQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=siemens.com;
-	spf=pass smtp.mailfrom=rts-flowmailer.siemens.com;
-	dkim=pass header.d=siemens.com header.i=florian.bezdeka@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=AqD0BMm7;
-	arc=none smtp.remote-ip=185.136.64.228
-Received: from mta-64-228.siemens.flowmailer.net (mta-64-228.siemens.flowmailer.net [185.136.64.228])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	spf=pass smtp.mailfrom=siemens.com;
+	dkim=pass header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=UwY09bPT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.22
+Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011022.outbound.protection.outlook.com [40.107.130.22])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E35C606A322
-	for <xenomai@lists.linux.dev>; Fri,  4 Dec 2026 13:36:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E35C606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66B03606A333
+	for <xenomai@lists.linux.dev>; Fri,  4 Dec 2026 14:01:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66B03606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rts-flowmailer.siemens.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=siemens.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=florian.bezdeka@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=AqD0BMm7
-Received: by mta-64-228.siemens.flowmailer.net with ESMTPSA id 2026120413360160b4508046000207c1
-        for <xenomai@lists.linux.dev>;
-        Fri, 04 Dec 2026 14:36:01 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
- d=siemens.com; i=florian.bezdeka@siemens.com;
- h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
- bh=zGCrFrgdZKAraqaJEpWEPyNuDq07xll7YtglJoGiFcw=;
- b=AqD0BMm7MlJkpJMo7Jc9DuuM5SEmp9uFe6UI/Atq8n+j4obViDQLe1/jdrPXdy14XvJdDQ
- ZysZ9UO5RItkYjUVMNcIrm2UN/VjHOr7hA7TaabaxJSkOrFEyR8KL3iHpwF8ChX8ICieFFNq
- 7z1W70L4Sc2a7dFxvAqTw7+qDPBa6kGYP1d5qACEdOin2HoGO2VTZVpC76AkW+jA2nOydKtp
- x96+RErDIE4gl8u16Asp/ecxn1obuiX07eyxMTFgnb5AyaFYziYHeks3X021poOU4a81IQ6x
- 8RdPVUpRym6gG0w1jjctaUeeyMulXKJgT1F8jfUpRyGe0Zrb7Cdweyww==;
-Message-ID: <015bff121da4759d67535f1c18ac5c382bfdc6fb.camel@siemens.com>
-Subject: Re: [PATCH Dovetail v4 5/8] genirq: irq_pipeline: Decouple
- kernel/irq/pipeline.c from irqstate bit definitions
-From: Florian Bezdeka <florian.bezdeka@siemens.com>
-To: Jan Kiszka <jan.kiszka@siemens.com>, xenomai@lists.linux.dev
-Cc: Philippe Gerum <rpm@xenomai.org>, Tobias Schaffner
-	 <tobias.schaffner@siemens.com>
-Date: Fri, 04 Dec 2026 14:36:00 +0100
-In-Reply-To: <2e86ce2ccca2f5d3ba0eb1f8e5adf1bc333a4184.camel@siemens.com>
-References: 
-	<20260707-wip-flo-v7-1-arm-pipelining-fixes-v4-0-057b8af5a2ca@siemens.com>
-		 <20260707-wip-flo-v7-1-arm-pipelining-fixes-v4-5-057b8af5a2ca@siemens.com>
-		 <d1bb6941-ab71-43ba-ab35-de21e09b9293@siemens.com>
-		 <d131906a-7be6-41db-87f3-88a796d6b07f@siemens.com>
-	 <2e86ce2ccca2f5d3ba0eb1f8e5adf1bc333a4184.camel@siemens.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=UwY09bPT
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=FJKEeCLwRinZT1C0njSbi5yL8pDYcTgSsDJXwj10f4mZVWDtiAYyGsZAITD6+zoVBzhhLRuGW9AExGYp/AcgwhcrE/XaJxYIObc2uFooWSFxtN/S5fnJmHhuHtB2lIao5zzCjB6G5oUhN88cx/RHqfrS/6XM6f7zAvDBEoFPj+9R9QkO+LV7M4P0x6NBNn+UW9phFXp/bA07GMRI729Y/WE7Hj3XzUpA8g+a3JoLHxnh2uka7uKic0tZXwwIPncJGKQpoZCfLJxrmumL1/4p1yWg7ARrelrVSImBnhY+VCUdXRcs92aH/UKhktdy5K6hPZZpLZajJS3rICdySeZt5Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=/XPCQuWIaDRq2c52sOzcTUygynKoTJljFIJyFx6TPQE=;
+ b=v0ORHnT+zQoe7XRHUQz8/55vaK5Cxp29FhRSudcDxx4wZgQrSoueclNT6TUl3/PPzX7izZWuhjAgyGN5rTf1oJHwc8Ibx+T/hk1YZmo5NqDBN4vKdQBqhWwaCa/PB8zjkGg9H5Y+3Y2zES5q/47eTvKe47vt5QmRSa9UA2GSpSZKM3h5Muh335NPncMbHdc+tD4JAcy3pjgr9gMkdZiUmt7LKH9flMfzydZLNswI6U63U5VS39ohLA3XVtiq0/OCrzFA4GTKCEX0QBdjIk6UkbAhbE3k43AgfshZ6GDZKy38NBIqCQEpbJznarMual21Z6fA3gFFPZHDkxDYqdYx0Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=siemens.com; dmarc=pass action=none header.from=siemens.com;
+ dkim=pass header.d=siemens.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=siemens.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=/XPCQuWIaDRq2c52sOzcTUygynKoTJljFIJyFx6TPQE=;
+ b=UwY09bPTiDonJB0LTulb9qLfA5/4253s55IJ7coBX/aiQsWX/s4VoCT7cBrvoskyKPSA5gcKOoP61bzYhsp923pmd84x0DXhJRMxFcezTqaiiNSuT/BYocnIVXTt8oKoTdRKjdS3LYskMZc7PYhzNj3f2DzcORfBUqdNcb6IykWWoVdNZIyXbkWH95R0BmcB3I46xmXwWAx8kE7TKSpEUanCo5MJ0O1d/akiW+jO+/jZ8bHhloNA7wWSeHPR28AL7O0i5r1YinDtAeP6eazo50r9tD26mowqOSpj+OZQZF6nX3qPDQw8nQTpu/edWSTEnEzH4pEpgpSCUUGq+MF0OQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=siemens.com;
+Received: from AM9PR10MB4992.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:3dd::5)
+ by DB8PR10MB3324.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:10:115::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Fri, 4 Dec
+ 2026 14:01:33 +0000
+Received: from AM9PR10MB4992.EURPRD10.PROD.OUTLOOK.COM
+ ([fe80::5f49:b0e9:d295:22d8]) by AM9PR10MB4992.EURPRD10.PROD.OUTLOOK.COM
+ ([fe80::5f49:b0e9:d295:22d8%6]) with mapi id 15.21.0709.005; Fri, 4 Dec 2026
+ 14:01:33 +0000
+Message-ID: <537ada7b-622c-4a31-99fc-d9c8da0924f9@siemens.com>
+Date: Fri, 4 Dec 2026 15:02:01 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH libevl] lib/ring_ptr: riscv: do not swap entry half of a
+ cell alone
+To: Florian Bezdeka <florian.bezdeka@siemens.com>, xenomai@lists.linux.dev
+Cc: rpm@xenomai.org, jan.kiszka@siemens.com
+References: <20261128210852.1175429-1-tobias.schaffner@siemens.com>
+ <86836b8ccc06aaa8784ac7e481225e7a14dc7a8d.camel@siemens.com>
+Content-Language: en-US
+From: Tobias Schaffner <tobias.schaffner@siemens.com>
+In-Reply-To: <86836b8ccc06aaa8784ac7e481225e7a14dc7a8d.camel@siemens.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: FR0P281CA0158.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:b3::16) To AM9PR10MB4992.EURPRD10.PROD.OUTLOOK.COM
+ (2603:10a6:20b:3dd::5)
 X-Mailing-List: xenomai@lists.linux.dev
 List-Id: <xenomai.lists.linux.dev>
 List-Post: <mailto:xenomai@lists.linux.dev>
@@ -70,162 +100,163 @@ List-Unsubscribe: <mailto:xenomai+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:xenomai+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-Flowmailer-Platform: Siemens
-Feedback-ID: 519:519-68982:519-21489:flowmailer
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: AM9PR10MB4992:EE_|DB8PR10MB3324:EE_
+X-MS-Office365-Filtering-Correlation-Id: 699fd358-c34f-4a16-50b1-08df520f1a3d
+X-MS-Exchange-AtpMessageProperties: SA
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|10070799003|1800799024|23010399003|366016|4143699003|6133799003|18002099003|22082099003|55112099003|261021121427099003|11063799006|10067099003|261026140227099003|56012099006|261009223027099003|261102124527099003|261022105027099003|261021123027099003|261022075727099003|261026121527099003|261102123227099003|261028144727099003;
+X-Microsoft-Antispam-Message-Info:
+	VWsR2zOjFqBthGm8N7z0jq20q9o4BwTxqzU4k8pNEip+AccJpkfTYUKSvNcAs63kMtUcIC27K4Muu03ShkXRz8FnW/iBJojqS1QtQeJWA6NeUNeuzVhthuo2tDufEVRj71j+sXaJ/ZmSFCUHSoQmfGA+qzb/7QxL+lSW94VojeTBpW4xmx2XJj75fMlJEE6vmCdxTvBcsjY3Ulrtw9HABIHoROiPnUPnT8AkJggmK64ezKJvNEJympXO4NXyekYXkdSvhYv/JkI9y4j9fH7kJZD+kAnIF1quAD5itLEyL1tFahQkvNKaNcZWD4H0SnNUtF5tm6FqCnY30gEMrwkw8uvv8zUlcaFdXK3xdR+h31eIkPYETdon5o9BWdy0q+3NcJaq5z7031COaWMhIRuiJka+Y/rRWVZqRIMqaXEr1kbuHfhRjmDvxDmHPsxKrN/92YcUtHmsM/3OvNw968ws+tCH7zdqYqwdVwH+anqontwYipgXoVZoBej9SeOROsJKwYAZ4tgBQ6+H5/ocuMqvlHbsTA3wN9oKDfTzZOoRh5D8UiWIZWGhLgBWKA2wSwhPdj96BtbqcGp8rDHBbMBAEQQxh+dWWY8LdwDSfzh4LeDJeAwNPutVHvfAFzYLzSMhh0xsnKI2FaXGvdPJQUohp84qDzu2GGmbTIRcNcCM+Gs=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AM9PR10MB4992.EURPRD10.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(376014)(10070799003)(1800799024)(23010399003)(366016)(4143699003)(6133799003)(18002099003)(22082099003)(55112099003)(261021121427099003)(11063799006)(10067099003)(261026140227099003)(56012099006)(261009223027099003)(261102124527099003)(261022105027099003)(261021123027099003)(261022075727099003)(261026121527099003)(261102123227099003)(261028144727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?ZGREQ2x6d09hem5mMUhpM0FZbk52amhjb0F6QWoyR1N2Rk5XZTZ6QWpTNnVN?=
+ =?utf-8?B?OHI1S1RuQ0xaQWFhU0hZSjZ1d3UveU5qNUIyby9FNzlpZ0F6cWpZQm0zWFAr?=
+ =?utf-8?B?UXJrOFVVUG5VODBVYWFCaWVrQ0tkdEhvSnlpNGl3NTkrWDBYMmZKV1pYeGVs?=
+ =?utf-8?B?RTJRR1dXVnUyc1FBOFZEZFNZZGFGbFVuejErTTZNTXV4VWg1SVZmTDZVdjVp?=
+ =?utf-8?B?OTFMZWpMQTJvTG5LYlFUY3pGeGZQd3hHYmxkMlRLUVgyUVVaNGtoWkRvV0hC?=
+ =?utf-8?B?K1g2a1BMV05rb3hFdURPUU1tV3huZU5xUk9nd0tWaTRxa21WcHBDaXRPZnV4?=
+ =?utf-8?B?VEZPNUlWd3hybjVWTXRSelNjbm0wUnlYY3pFcVNockdxRElIRGxWbStXMlBq?=
+ =?utf-8?B?MVhyMXFlQVhzalovdUlFOHE1cmJxZnRTbzc0SHRJL1pmaUppUWU1UU4yUWJ1?=
+ =?utf-8?B?UkE1emdETHdGd0pFaGp1UmQyS0xCdkJ4SlRSdXRlOVNnbW9BcWlhZlNMSlVL?=
+ =?utf-8?B?M2hVVzZRR25QRjJQaGNzdkR0ekRQODRncFJMSDExelBuYUpVSHB2V1lGWWVN?=
+ =?utf-8?B?dUtTTkovTjhzdXA3aGd6NEp4aHZUaEZlRjh5MXNxT2lEYTk2NXdTS1hUTzlW?=
+ =?utf-8?B?eHRXZlZOOEdDZFd0WFZBbkE5SE9rTVAvK3NudTR4MmpKSmoyTlR1Q0MrNVRF?=
+ =?utf-8?B?d2JFV3JpQi9GQnlhQ0J2SmhjNXlXc01mQ1dEbmtKQVlHM1p4ZytsR0oyYSs1?=
+ =?utf-8?B?MWtyNWhrNEV3c2F1ajErWmFPOEIxekFrY3V3cE5jUlc0WjZKZ0pYRExlRXRv?=
+ =?utf-8?B?Z25DekloZVJ2cVZKcENqZ2V6Rnl6ZUhXcmJTOW5XSmh5L0VVSWw0a0tHRFNl?=
+ =?utf-8?B?Q2VFdmlueUZhMFEvRVhnSXhHcXQ3ekhqZ09zeHBuWVZGeFpxL2tXSTFwWExk?=
+ =?utf-8?B?cDcybDI5KzM1N1d6cnNxTGNPb0tybkxuTXFBWDVRTjlLVnhPeDdiRzd6NldX?=
+ =?utf-8?B?Nm1LWC9RY1NmQmFnOUdQSisyQjRUakJMeVlBRjFuOUcyMTNxeldXMDhvTzlX?=
+ =?utf-8?B?L0lST2VWaWN3ODZ3eXBiQ1o5bE9oV3dzQXVvREJOd01uUlUwSjdZTFVKY2FI?=
+ =?utf-8?B?WEh6VEtIYUQ0YzBFKy9LR2U5dkk2ajFTNUk3RlBMV3BhSzdDMS9ycUJIS1Ru?=
+ =?utf-8?B?amJvUjU5QURqaEt5Wm1reHpMQkduSFRLVmJyS2VKTE5HSk5tSEMzQUp2MnhB?=
+ =?utf-8?B?OTA4T0R4Q3pJZlg2WXJMVUFoMFVCUi9OOW1mTVFlZm1lbjh4MWxYYXR6Z3Nr?=
+ =?utf-8?B?WXd2Si9qRWM5YUd5bGczeGEvZkJYWlBFTTE4N3E1Y1NwTDdPQjl0bS9pMGFW?=
+ =?utf-8?B?SnVXdzhXWlhnWFROTGtJTWlzQUZZMklHNVBnQlFGajRESXI5UUZUU3gvbjUw?=
+ =?utf-8?B?ekdMTTIxV0xrS3ZKUFBvRElxUEtqV0gzdTJWSDZFUGpGMTM0MGQ4cFU5UHB5?=
+ =?utf-8?B?akxZTS9zVE9hQmJrZVQrMWFLZHlsTXVxbzlGeFlUWEVZZ2tJQk9ZRERiVHhz?=
+ =?utf-8?B?Uk02OEVxcFhQbm4yUFNFYm5BNTQ1UVpQdEtQMkRjVkZaeHliSk5TVGJ4RXVu?=
+ =?utf-8?B?V00xVGE0ZEJHZVpXQWdtVUdwcTYwRWFBcjRzcXZ2dHo4YTJqcTh3S3hnLzIz?=
+ =?utf-8?B?VkVLd0c5TFczTXZTRFQ4UUpJdzBVL1VWc2Q1SVhrVXJNMzRPSUtWWlJUNjJs?=
+ =?utf-8?B?Q1FmcjdpU3VHb1pSdGVwQWlhQ1FhTjRkN3g2UHBVdXZPL214NCtpSWVnRito?=
+ =?utf-8?B?MTVVM2ZGbEpSR1RWY0lmVHBNc2YyMjFySWNvYldmL0E5R1ZPcjdhNFhnZVA5?=
+ =?utf-8?B?eVJvSGdVVlRTc2ZDa1Q1Q1hBOUtiaEJWMFdObVcxdkVWVXQ5UllNQW9EU09x?=
+ =?utf-8?B?U3ZRRWtuZkwvSDFmTnhuWWxNeXhpbXhwUTNLRExZZkRhQlF5ams3c2JSTklN?=
+ =?utf-8?B?SEFtbEJZaWsydVN4cUgwSCs4bnNjbHFsMmNEc0taVTNQUUF6aWo1WnhnNzls?=
+ =?utf-8?B?dW03UDBpMEVyZlN0bXlNdC9haGs1RjVLTGozcXRVWCt5SGY5b1BKVFVibjZK?=
+ =?utf-8?B?MzQvdTR0RytNTzlObjFlcUlKUk1paUJCVWRidWI2aUlCYWRWcXNnNk9SeGlh?=
+ =?utf-8?B?ZE1tcUpGOEkvSk9odGtmUlFFQTB6NTJ1c0IxVTVMMUJMUnZSd1pZc25xdmZk?=
+ =?utf-8?B?K2FxLzZnSFRteUhqaUthNTdYdVdvRGt0cDVteFZSWE9zOFJaY0Z2cHNpTnJz?=
+ =?utf-8?B?ZHoyYitDalkwcEZrVVA2MlpoTHNHTXNxeW9NR0EvVElueWRTbXVNY1V2R01n?=
+ =?utf-8?Q?YJwzhX/umO3fDMHQjohdaHYHGzRjmDw/wWqRL4fRcIOOU?=
+X-MS-Exchange-AntiSpam-MessageData-1: zhKEe0s7txGI3o7kCmGnpuT08hRu/4cF2tY=
+X-OriginatorOrg: siemens.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 699fd358-c34f-4a16-50b1-08df520f1a3d
+X-MS-Exchange-CrossTenant-AuthSource: AM9PR10MB4992.EURPRD10.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 14:01:33.0853
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 38ae3bcd-9579-4fd4-adda-b42e1495d55a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: wuyXIziWj4QfR/YbRwwKPuC+LhHlUr2+dyZb0O9hDRhJucRVAfDF7nwtniTf38FRxVWyL0+1HwtapGp0JT+iyhZg+qRpZPkkwX3sqT4XGro=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB8PR10MB3324
 
-On Fri, 2026-12-04 at 14:28 +0100, Florian Bezdeka wrote:
-> On Fri, 2026-12-04 at 13:59 +0100, Jan Kiszka wrote:
-> > On 30.11.26 13:05, Jan Kiszka wrote:
-> > > On 07.07.26 11:50, Florian Bezdeka wrote:
-> > > > This only affects architectures where CONFIG_GENERIC_ENTRY is not s=
-et.
-> > > >=20
-> > > > Moving the stall bit definitions into the architecture specific
-> > > > implementations allows re-use of those definition within the arch
-> > > > specifics.
-> > > >=20
-> > > > Moving the defines to include/linux/irq_pipeline.h turned out to
-> > > > trigger a lot of trouble as re-use will live in asm/ where includin=
-g
-> > > > a "general" header is quite hard.
-> > > >=20
-> > > > The platform independent implementation will now need the following
-> > > > arch specific hooks, all operating on the platform specific
-> > > > struct pt_regs:
-> > > >   - arch_kentry_test_stalled()
-> > > >   - arch_kentry_test_hardirq()
-> > > >   - arch_kentry_clear_irq_state()
-> > > >   - arch_kentry_set_stalled()
-> > > >   - arch_kentry_set_hardirq()
-> > > >=20
-> > > > Signed-off-by: Florian Bezdeka <florian.bezdeka@siemens.com>
-> > > > ---
-> > > >  kernel/irq/pipeline.c | 20 ++++++--------------
-> > > >  1 file changed, 6 insertions(+), 14 deletions(-)
-> > > >=20
-> > > > diff --git a/kernel/irq/pipeline.c b/kernel/irq/pipeline.c
-> > > > index ced7003a8444125ff38d71bf867ce34cfa0235f1..de401973c6230173474=
-68e429e19b45d4b069524 100644
-> > > > --- a/kernel/irq/pipeline.c
-> > > > +++ b/kernel/irq/pipeline.c
-> > > > @@ -1401,33 +1401,26 @@ void sync_current_irq_stage(void) /* hard i=
-rqs off */
-> > > >   * in kernel context, indexed on the current register frame.
-> > > >   */
-> > > > =20
-> > > > -#define KENTRY_STALL_BIT      BIT(0) /* Tracks INBAND_STALL_BIT */
-> > > > -#define KENTRY_LOCKDEP_BIT    BIT(1) /* Tracks hardirqs_enabled */
-> > > > -
-> > > >  asmlinkage __visible noinstr void kentry_enter_pipelined(struct pt=
-_regs *regs)
-> > > >  {
-> > > > -=09long irqstate =3D 0;
-> > > > -
-> > > >  =09WARN_ON(irq_pipeline_debug() && !hard_irqs_disabled());
-> > > > =20
-> > > >  =09if (!running_inband())
-> > > >  =09=09return;
-> > > > =20
-> > > > +=09arch_kentry_clear_irq_state(regs);
-> > > > +
-> > >=20
-> > > My AI was scratching its head over this while reviewing
-> > > arch/arm/mm/fault.c across all kernel branches:
-> > >=20
-> > > "kentry_enter_pipelined() returns before writing irqstate when the tr=
-ap
-> > > is taken on the oob stage. mark_trap_entry() then demotes to in-band,
-> > > and fault.c reads that never-written slot through
-> > > arch_kentry_test_stalled()."
-> > >=20
-> > > Valid point, think. Move arch_kentry_clear_irq_state before the
-> > > running_inband?
-> > >=20
-> >=20
-> > "Execution flow (page fault in an oob syscall)
-> >=20
-> > 1. Fault. An oob thread is in kernel mode with hard IRQs on, e.g. insid=
-e
-> >    an oob syscall that copies from a user buffer. The page is not
-> >    present (no mlockall(), untouched memory, or a copy-on-write page
-> >    after fork()), so a data abort is taken in SVC mode.
-> > 2. Entry, slot skipped. __dabt_svc runs svc_entry (entry-armv.S:233),
-> >    which calls kentry_enter_pipelined (:224). The thread is still oob,
-> >    so the function returns early and irqstate stays stale.
-> > 3. Dispatch. dabt_helper calls do_DataAbort(). A "page translation
-> >    fault" or "page permission fault" maps to do_page_fault()
-> >    (fsr-2level.c:14, :22). A section translation fault goes through
-> >    do_translation_fault() to do_page_fault() because the address is
-> >    below TASK_SIZE.
-> > 4. Demotion. do_page_fault() calls dovetail_fault_entry() (fault.c:382)=
-,
-> >    which calls mark_trap_entry() and from there the core's trap handler=
-.
-> >    The core must demote the thread to in-band; arch/arm/include/asm/
-> >    dovetail.h states this contract, and debug builds BUG_ON if it is
-> >    broken. Back in dovetail_fault_entry(), hard IRQs were off on
-> >    exception entry, so it calls stall_inband() and then re-enables hard
-> >    IRQs.
-> > 5. First read. if (!arch_kentry_test_stalled(regs)) local_irq_enable();
-> >    (fault.c:385). Because user_mode(regs) is false, this reads irqstate
-> >    & KENTRY_STALL_BIT from the never-written slot.
-> > 6. Second and third reads. On return, svc_exit (non-IRQ variant, entry-
-> >    header.S:218) calls kentry_exit_pipelined(). The thread is now in-
-> >    band, so the early return no longer applies. It tests the stall bit
-> >    again (pipeline.c:1440); if that is set, it also loads lockdep's
-> >    hard-IRQ state from KENTRY_LOCKDEP_BIT via
-> >    arch_kentry_test_hardirq()."
-> >=20
-> >=20
-> > Other trap paths: "do_kernel_address_page_fault() (kernel branch,
-> > fault.c:350), do_alignment() and hw_breakpoint_pending() read the slot
-> > the same way once the trap demotes the thread. A kernel-mode
-> > undefined-instruction or prefetch abort taken oob and then demoted
-> > reaches the same read in kentry_exit_pipelined() through svc_exit."
-> >=20
-> > IRQ path: "I found no flow there. __irq_svc exits on the stage it
-> > entered, and demotion happens synchronously in the trap handler, not
-> > inside interrupt handling. kentry_exit_pipelined() therefore returns
-> > early for those frames."
-> >=20
-> > Then the LLM also suggests reordering of arch_kentry_clear_irq_state bu=
-t
-> > further notes:
-> >=20
-> > "A more precise version also derives the stall bit from the saved CPSR,
-> > matching what vanilla's interrupts_enabled(regs) uses:
-> >=20
-> > arch_kentry_clear_irq_state(regs);
-> >=20
-> > if (!running_inband()) {
-> > =09/* a trap may demote us in-band before this frame unwinds */
-> > =09if (!interrupts_enabled(regs))
-> > =09=09arch_kentry_set_stalled(regs);
-> > =09return;
-> > }"
-> >=20
-> > interrrupts_enabled() is ARM-only, the code above is generic. So,
-> > regs_irqs_disabled would be better but needs an arm-32 version and
-> > backporting. Key question here is if this special case (irqs stalled on
-> > entry + oob) is actually relevant.
-> >=20
->=20
-> As written in my other answer: This problem pre-dates the patch that was
-> thrown at AI.=20
->=20
-> I spend some cycles today to get an overview of the overall situation. I
-> can confirm that there is a problem, patches pending, but I'm not done
-> yet.
->=20
-> The last part - the suggestion of a more complete version - goes into
-> the right direction. But: My current understanding: It's not enough to
-> remember the hard IRQ state inside the register set. We might have to
-> unstall the inband stage instead (stall_inband_nocheck), as kernel code
-> might check the inband stage inside a fault handler.
-                         ^^^^^
-                         state ...
+On 11/30/26 16:29, Florian Bezdeka wrote:
+> On Sat, 2026-11-28 at 22:08 +0100, Tobias Schaffner wrote:
+>> Each ring cell is a 16-byte pair of entry and pointer. Enqueue updates
+>> the whole pair with a 16-byte copy and swap operation. Dequeue only the
+>> swaps entry half. The SiFive U74 does not have the zacas extension and
+>> therefore has no 16-byte copy and swap operation. As a result libatomic
+>> emulates it under a lock.
+>>
+>> Still the 8-byte deque is running native on the U74 as 8byte copy and
+>> swap operations are supported and therefore do not need a lock. The
+>> libatomic 16byte operations lock but that lock is not used on the
+>> dequeue side.
+>>
+>> Thats why the dequeue can slip between the two libatomic operations on
+>> enque. Items get lost and ring-stress livelocks.
+>>
+>> Update the entry with a 16-byte copy and swap of the whole pair instead,
+>> also for the dequeue so all writers of a cell take the same lock.
+>>
+>> x86 and arm64 have a native 16-byte CAS and their generated code is
+>> unchanged.
+>>
+>> Signed-off-by: Tobias Schaffner <tobias.schaffner@siemens.com>
+>> ---
+>>   evl/include/evl/ring_ptr.h | 26 +++++++++++++++++++++++---
+>>   1 file changed, 23 insertions(+), 3 deletions(-)
+>>
+>> diff --git a/evl/include/evl/ring_ptr.h b/evl/include/evl/ring_ptr.h
+>> index d938b8f..76262b0 100644
+>> --- a/evl/include/evl/ring_ptr.h
+>> +++ b/evl/include/evl/ring_ptr.h
+>> @@ -108,6 +108,27 @@ static inline lfatomic_big_t __evl_ringptr_load(_Atomic(lfatomic_big_t) *cell)
+>>   	return pair;
+>>   }
+>>   
+>> +static __always_inline
+>> +bool __evl_ringptr_cmpxchg_entry(_Atomic(lfatomic_big_t) *cell,
+>> +				lfatomic_t *entry, lfatomic_t entry_new)
+>> +{
+>> +#ifdef __riscv
+> 
+> This is true for all riscv systems, not only for those without zacas
+> extension.
+> 
+> This likely needs a build configuration setting - assumption: compiler
+> does not know about available extensions.
 
->=20
-> As said... More investigations ongoing.
->=20
-> =20
+This is a good thought and we could just check if __riscv_zacas is
+is undefined here.
+
+But even with zacas neither gcc nor clang inline the 16-byte CAS, both
+always call libatomic which takes the lock. Maybe because there is no
+real hardware with zacas implemented available yet.
+
+So at least at the moment this hits all riscv systems.
+
+Best,
+Tobias
+
+>> +	lfatomic_t ptr = __evl_ringptr_pointer(__evl_ringptr_load(cell));
+>> +	lfatomic_big_t pair = __evl_ringptr_pair(*entry, ptr);
+>> +
+>> +	if (atomic_try_cmpxchg_weak(cell, &pair,
+>> +				__evl_ringptr_pair(entry_new, ptr)))
+>> +		return true;
+>> +
+>> +	*entry = __evl_ringptr_entry(pair);
+>> +
+>> +	return false;
+>> +#else
+>> +	return atomic_try_cmpxchg_weak(__evl_ringptr_array_entry(cell),
+>> +				entry, entry_new);
+>> +#endif
+>> +}
+>> +
+>>   static inline size_t __evl_ringptr_map(lfatomic_t idx, size_t order, size_t n)
+>>   {
+>>   	return __evl_ring_map(idx, order, n, EVL_RINGPTR_MINORDER);
+>> @@ -206,9 +227,8 @@ bool __evl_ringptr_dequeue(struct __evl_ringptr *ring, size_t order,
+>>   				entry_new = hcycle | (entry & 0x2);
+>>   			}
+>>   		} while (__evl_ring_cmp(ecycle, <, hcycle) &&
+>> -			!atomic_try_cmpxchg_weak(
+>> -				__evl_ringptr_array_entry(&ring->array[hidx]),
+>> -				&entry, entry_new));
+>> +			!__evl_ringptr_cmpxchg_entry(&ring->array[hidx],
+>> +						&entry, entry_new));
+>>   
+>>   		tail = atomic_read(&ring->base.tail);
+>>   		if (__evl_ring_cmp(tail, <=, head + 1)) {
+>> -- 
+>> 2.53.0
+
