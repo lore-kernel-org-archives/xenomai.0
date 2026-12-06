@@ -1,17 +1,17 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.8
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.31
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796546574;
-	b=3bnkihb+xLCJ2w1ug3Y9jubVZ+NpbnVzW1QYSFpx/bgWNL2AlH61yzZHCAnCnlvJibsf
-	 DV9vrG4TYq4RjgliaVw0cp0RZipaxtyipFjTStNyoOaxKj+Kn46hQLYOTnKEIXZgLotmF
-	 yFZbVckBLaWUcuvRwMDqaRrZBvexMM1K27msIJg81o2VKuvnenPzNIvso67vccY9cH7Ce
-	 8ipKCbCvP9H4ECpftD3WrPvah8R9SBvSAuwzHcFgnoxHmObFmBlGbr6/T5Ndy2aYu+IOD
-	 ZurROFPxu3O75dqSoFM/09gdGB0B1EEYkdlRjm0ZQ99tXwLOwyHWLKg662AFKB+bHPQ==
+	t=1796557617;
+	b=nTUHKWPwfV2seDvjiKXTwi05Ez/+YNz0HGUp4c8ItvEE1Jppj8tpkIDklgErIHX1DAOh
+	 ii0uGgUb4+VQN+DHbCUJbSCblYm2IqwzrRUSIHGmMbeiGIB6OaNxMh89I3irArPml1YmO
+	 hw7ajy0Tq52XpAMzHvE7vRfQLrVQsKEIIHdpC+NIrj71kuiYDt0oD0LCVihvxtNn35h/6
+	 18B8vr2Buu7ciCEp3+j1JQLO/zatbk20U+4udHyK+xA3zF/JJySkF4lKPQU97J5SobRuJ
+	 UMlqXYzz6C4VhjtgSdmiQFb4HEU8KUC2grxzPvB0pk4EdhGQtG1Yr8uItPocrtFba/w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796546574;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796557617;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:References:From:Content-Language:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 User-Agent:From:Subject:Content-Language:To:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
 	 X-MS-Office365-Filtering-Correlation-Id:
 	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
 	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
@@ -25,64 +25,62 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=w7E2gi+eDf5njJlpspjNQMnh7mDwIFw93YSn6KV/IvI=;
-	b=l7JrMQW7rp76jbXgZUYs/VpiTJZHIcHjuZu3E3wIuYH+PDuoUKHTKwBAgL1YV1V37TFh
-	 zTIzRPyvGLB9Wj2IRodAkpBZ8HJIa0BO+Jm87nBU/k28mDWsVG7TBYlxUa9Gyou173x3I
-	 7RNYOjZgWr6+MuFZzvU1oYlWibx5WYTdH0oxi1d8dPy1iAimefXls6GH4BWArz8PqGkZA
-	 e3x+8NRCL6csNzhQ6rNYlcqMwaaJFuFsq6Jz2ZRpdhPofNLxVjMmo87U6Jc9a2mynnviD
-	 Sog2vOVH2VnMb70GU8kdfhVcGu9oY9uYuHdQjo5Gowy8d+t6uFXpEoZsc2guShIjE2g==
+	bh=jw5Yqjlqmkkbhn1gMVoMSXlEqmAPBzEwXdWJr8gKmGs=;
+	b=QS4FuRXxhdBQxT3r5LWy7JXswZIBP6LUFV/R3OyscXOFBRp7+0584GKByYTsthhHGIq6
+	 rzWs1CvdE2Msh+B1f5TB51aqfis4bBKikfgxns4dgYYohHjCC+OXSaXMXKW+3gUyrB0ER
+	 uvNvz8Yxm24YV1whLhT0EPje4irpyTHxbBkXA+qMCmlCF46WyXvj643fuvZ5ffP/MhzPP
+	 WpBEB2G8ozhtRvjQEWOQ/16H1qj+KIvQB+4NoWlJRwVzRnnHXCxNmzQsDk7hDparKP14e
+	 okzrpaR2Jjk3GcwPfRjmA+rlcIdZvn7d7rjSXO4/wpbp49CG8hSB/4Y97BqBazIsHbQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=siemens.com;
 	spf=pass smtp.mailfrom=siemens.com;
-	dkim=pass header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=wNOigoCe;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.8
-Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013008.outbound.protection.outlook.com [40.107.159.8])
+	dkim=pass header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=sfS341yg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.31
+Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010031.outbound.protection.outlook.com [52.101.69.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3ED2606A31F
-	for <xenomai@lists.linux.dev>; Sun,  6 Dec 2026 08:42:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3ED2606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A881606A32F
+	for <xenomai@lists.linux.dev>; Sun,  6 Dec 2026 11:46:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A881606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=siemens.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=wNOigoCe
+	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=sfS341yg
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=K0hyLWEDfaLeiPMQwxzqywDfpjSG/W1BZ496sllef3GKS6/3glbhsJDSA+jGs2FDaxbdSO4vCCxSMZGahNXoNAaSEx+A6NnrtpgReZghC1VGYbrvfHSI1gcJHTQ9JpYqPy75YBngP+sp1HZxXg7gVObPg8ntms3unDf9YL30QTHdo4yE6K3Ip8592tV0ZWFan8e7uZIdnZ7i42pRa6RT6ym/0kyhWkO2hAiA2Anrt0IwyH96ouGlmEb1lQxmj/C75f1+/2a0zRtdrXNljKdgnFHLpr3IurgHB/cCM/Hy+Ifj6dqvXxDq9Hw3WzxRV8p6aP10b29iIR6IKZVwIHeAVw==
+ b=f2qCtQBxOtRJl18CFVx5CLO/8fUusUn8/fY5EjH4+J5OfbyZOGRBiJ1heIaaXfZBE/wv9wAhf5OE9txXAnFNgDqME6UbsY+5LYW2VMlkIGQ4KsYfjedU8Zh3E1X6b5o5haArBgap270tcXH2k/8J9r5+nzMq4wRsCgB1eP2wfz8SGGduVHKvgaCBKITk6vLg+TOHF5UGQZPas4eCnAKBN/kyAy28cjpK1I1O49Jy9waFSnZ4iM7daVaTB+kjDyuyucexCRCuozkpfKAPsVJg2rJiLPRtB/YxGxsxWuYyVc6hpb0TpVlY0ZFsYH1fK7kRJY1m2++3plKgKhvpIUeKsw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=w7E2gi+eDf5njJlpspjNQMnh7mDwIFw93YSn6KV/IvI=;
- b=n9GjSRd5rT7gaK6IRSglMj1dzVHfXebxLnBHpjx03umV7ffeo5E/h2lSXKbEWgWw72GjqCc3RnM857U1BlwjWpuNmWqpP3rWty0tzq8bvicucP9molksvRxLkpv2u2+RwMuaSj3L0saAeKRJrUni7Y/9zebkb+JdI6JNufNlYsZ+IdHG9ugIv9rFHqv9/2xKyh51lv/bx+mC5bvlfd1Bu4qGrbUV3lcdlt9dEap9NKg6qNfD5k3N10bSIoRbRPq/2eYl71II5QZiWWsLxeEFwJQlotUgSq3VSdHUX6LQjkqtqvxwHWbcdViqqfvR7bqhGYtnR/dB9lQNgPUbtTwEXQ==
+ bh=jw5Yqjlqmkkbhn1gMVoMSXlEqmAPBzEwXdWJr8gKmGs=;
+ b=hvTbNfzhCYxqFhmNIBbCGTychqh7BkFW31gUZfNXhuTnImAW2gbtKpf/O9wMlC7NOl6yYs96vLxP6cSOjNeOyb2fN2XsH+Clh88n5JiitDIMBL+hgSuzfIMPFY0t/Sg6aGhTK5dIc9s8P6LKaEx13hyzBYrTnjNrjnUrR7KmbwhLSqxRs5HzDXfL/shsnoj/4V2au12ooh7aUFt/8uqPnGi28l9VbYu8RoDSfZT7yhjGYaHbP3wRh15v6pZSLMN4JY3B7e9ny09muevye7qMAwfIgAL+sQA2B9EuAiNVV1+eExh0CLFJ25qdFvcTAA5GvNYQQsjbDYxHVt6A3qWNDA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=siemens.com; dmarc=pass action=none header.from=siemens.com;
  dkim=pass header.d=siemens.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=siemens.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=w7E2gi+eDf5njJlpspjNQMnh7mDwIFw93YSn6KV/IvI=;
- b=wNOigoCeT7rueHQh2Lqz6LbGTmWvGUjfd0ft3HgtmQAMWBW6TVI0KBB6OL4sJOuJO2QpgGBcL9w0g19rqo5No0K2mTptNqwrE7ACCqnVqbf2CftomRXE2FaHPnUzVU5rvgOJnKRtuZpOO4digcMaq3ner1vP/YCbGrX0n/az4f+YxmCNXdn7MirH8WL8S7UdnaEgX+4+AmfIla0uoO/LYcQgutrlCXs5FRNIh3SwrGx8Hc2HJ7TLV+WoHukc0YF41HudM8ArZB5ajkZHfE8AF72DvB96apF3G3/hBzp4AqeenRvrQqNgk0wZsol+Zz6uG44jATlLixuPl8QQJLQg4Q==
+ bh=jw5Yqjlqmkkbhn1gMVoMSXlEqmAPBzEwXdWJr8gKmGs=;
+ b=sfS341ygzprzmx+S8W8NXOPS8zsMO8MHQ0Jkkvzomg+aBCmaMQLvNSBe1clbCHfe2KFCO0p/vzzcNeu6ngEABk99UqZgeAz3zlTTCapT7ZF591/cUkFYYYuHY9xZmBeZLgAkDmwmf8wpgCAZHDJfIr8j5UC3oa8fIaypRZdCSbv9okMeKmhg0gmMZUx+e0w5peXgSCmhHmUE09nEv7WtHDGCTKQl9y7L0dV+HhUW847/Y5dPNPCZcAsEMwJy1eREbKwvVEQQOIvmku5ECvM5XVUxUGmHDe2pgDwLn4USeJtiSJGp1Bs2TaawE9yxSCbYABenWPTQ7qvVBDet7lsiRA==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=siemens.com;
 Received: from AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:20b:785::10) by DU0PR10MB7025.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:10:41c::19) with Microsoft SMTP Server (version=TLS1_2,
+ (2603:10a6:20b:785::10) by PA2PR10MB8395.EURPRD10.PROD.OUTLOOK.COM
+ (2603:10a6:102:419::5) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Sun, 6 Dec 2026
- 08:42:50 +0000
+ 11:46:52 +0000
 Received: from AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
  ([fe80::fbce:789a:27cf:d1e]) by AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
  ([fe80::fbce:789a:27cf:d1e%5]) with mapi id 15.21.0709.005; Sun, 6 Dec 2026
- 08:42:50 +0000
-Message-ID: <6d2da254-10ab-41a3-95cb-846d85a7bb3a@siemens.com>
-Date: Sun, 6 Dec 2026 09:42:49 +0100
+ 11:46:52 +0000
+Message-ID: <59fdd057-e4b2-481f-a4ae-8ea3eb93e475@siemens.com>
+Date: Sun, 6 Dec 2026 12:46:51 +0100
 User-Agent: Mozilla Thunderbird
-Subject: Re: [xenomai-images][PATCH v3 3/3] ci: run QEMU tests with lava-run
- on the runner
-To: Quirin Gylstorff <quirin.gylstorff@siemens.com>, xenomai@lists.linux.dev
-References: <20261204123424.78279-1-quirin.gylstorff@siemens.com>
- <20261204123424.78279-4-quirin.gylstorff@siemens.com>
 From: Jan Kiszka <jan.kiszka@siemens.com>
+Subject: [dovetail 6.18..7.3][PATCH] sched: irq_pipeline: make migration check
+ oob-aware
 Content-Language: en-US
+To: Philippe Gerum <rpm@xenomai.org>, Xenomai <xenomai@lists.linux.dev>
 Autocrypt: addr=jan.kiszka@siemens.com; keydata=
  xsFNBGZY+hkBEACkdtFD81AUVtTVX+UEiUFs7ZQPQsdFpzVmr6R3D059f+lzr4Mlg6KKAcNZ
  uNUqthIkgLGWzKugodvkcCK8Wbyw+1vxcl4Lw56WezLsOTfu7oi7Z0vp1XkrLcM0tofTbClW
@@ -126,11 +124,10 @@ Autocrypt: addr=jan.kiszka@siemens.com; keydata=
  qH4kDzsqKX8zzTzfAWFxrkXA/kFpR3JsMzNmvextkN2kOLCCHkym0zz5Y3vxaYtbXG2wTrqJ
  8WpkWIE8STUhQa9AkezgucXN7r6uSrzW8IQXxBInZwFIyBgM0f/fzyNqzThFT15QMrYUqhhW
  ZffO4PeNJOUYfXdH13A6rbU0y6xE7Okuoa01EqNi9yqyLA8gPgg/DhOpGtK8KokCsdYsTbk=
-In-Reply-To: <20261204123424.78279-4-quirin.gylstorff@siemens.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR3P281CA0021.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:1c::11) To AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
+X-ClientProxiedBy: FR0P281CA0063.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:49::11) To AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
  (2603:10a6:20b:785::10)
 X-Mailing-List: xenomai@lists.linux.dev
 List-Id: <xenomai.lists.linux.dev>
@@ -142,572 +139,94 @@ List-Owner: <mailto:xenomai+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AMCPR10MB992291:EE_|DU0PR10MB7025:EE_
-X-MS-Office365-Filtering-Correlation-Id: 86bef2a4-8a0f-46c8-ebde-08df5374e93f
+X-MS-TrafficTypeDiagnostic: AMCPR10MB992291:EE_|PA2PR10MB8395:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2c2ac9ec-74ce-4f63-47fe-08df538e9eac
 X-MS-Exchange-AtpMessageProperties: SA
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|376014|23010399003|55112099003|10067099003|56012099006|261022115727099003|261022075727099003|261021123027099003|261021121427099003|261022105027099003|261009223027099003|261102123227099003|261028144727099003|261026140227099003|261026121527099003|22082099003|18002099003|11063799006|4143699003|6133799003;
+	BCL:0;ARA:13230040|366016|1800799024|376014|23010399003|55112099003|10067099003|56012099006|261021121427099003|261022105027099003|261102123227099003|261028144727099003|261026140227099003|18002099003|11063799006;
 X-Microsoft-Antispam-Message-Info:
-	5R4rlG4+lBQnr5xpSx12bs+ZIbdu0QIshqYBKyU7v4f1n8IJikHU8IKXhLF5lfpNd12cfezLcpfREmyK8vi/qiY4QYzFW21la5cWU7fB8Xg3k29ZiTnz+Xq8O8O6K5OQmSgRGL3K/qxZYebpMxJHl0N3HoLepgH6jLOydZSrQ0naEvpvGFT8Fl0JpO6r+XFedZ4NP0b1gBxiSMsGSDH/5XDItcJ7I0BsmVQ8pLvokLNyCkhq37XLr0J3eDrtDck4CyIrRtwx7rQEAj0EPab2Kq1zxMkdg6ZN4bc6xDRNehmMGszFyMKA7HG6jXlM7cs2+DcDFoF2wErTMGw9diHaNiNk+XFFypuwdlXU2Ia0ofTNGv1ngSYLEaX3M/o0ABWDOtFK8XPFLjuD36Z411LAZG8VIcKjmR74E2f4CHEOvgwuBbMVlUW1c0Q3MD/14crRUz7zaD1zd2ji1fkfN+vQ9SB6gAOuB37d99aDa0vnnTxXNJ6+wQdN19FbIT0owVIuypmczzqFzk5WspfZsHZQkvu3ukUxWzl6T9IAry9a6KaN5GTLgYwdePDf0UVwzDD9aRxIvQriblqm3tZ3BIWw5Yi6CDDxUE4OJtC4DiNdStbnLX5Y6Zc+6UW1ERxHwENw
+	8MF6rkYQsuZztZVX5+12VN7dU9A3C5P3/NhMu5u05QacQGu3OYbHJLU9lfEa15ZomViTbkZyVP29nCvyWAef4AF2syDvv+TrzyR0xHZ/9mSEa59MYGAn1Ij8IWZQabdgWL9lv4C/PSm/O4j33VVVXpg6po3ekbr8tqqaK5js7CPKbiLHdendA74vMcgv84QFF813cxqmSy74fMOECAGeuc8z6a7lAcWaKwMnM5aYaviv2YuYjHloHJH3UX/PWW4zgy+WoKbsSTLnQhLYvT9y2+E9IDYXNVr1zo7ibrab9UexYH9VwZe2WTnFBi0PoQgJcIrgDT8UDdPvGUt2QkbPXxYLwdvBNWoIbtjHXzJHvlFYbOXLodTPPwsg3IysuVm5rAFNJyiv5B9R2RvGJqej99CmG9u9IKH3JpH8iclqMaSvzbd4A98KXJb7Q4VKnil5OFIAxxZ1DLFdi7t8dBQ+P80BDxYTQCXFKzhMrAwtZTnR9rWlqnU9jN3n4rZq51M42PkD6B4IOFWFlM0UCRQdWaEwbkvGS0xz4mD6Xmambq4CtCo5xelT6deRZLqUUkN9cZu+fbINR9644TJMsxPYYj0RwN2SsjfhuQx8R7Rm7mNsv346p0E24PcnJPTmsUqA0gNxtn4V/a/G6op4xYHfPjkTFkZeg/YqFESQhuvWqK0=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(55112099003)(10067099003)(56012099006)(261022115727099003)(261022075727099003)(261021123027099003)(261021121427099003)(261022105027099003)(261009223027099003)(261102123227099003)(261028144727099003)(261026140227099003)(261026121527099003)(22082099003)(18002099003)(11063799006)(4143699003)(6133799003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(55112099003)(10067099003)(56012099006)(261021121427099003)(261022105027099003)(261102123227099003)(261028144727099003)(261026140227099003)(18002099003)(11063799006);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?WmpEMGZ2VnI4MUUyclNFalJCeEd2em0wcDhhZEVodkc5MUFyM1dsbW1iNlFy?=
- =?utf-8?B?ZzJRL0VoK2J6bXg2MDRZRUNzSGtQdzB4MXc3VnJQTDdTU2VhY2g2MDcxQkla?=
- =?utf-8?B?UUIvS2duS0MxNGdOQjRkbnBMTHdUM0lOejE4Sm5xTzV2bmlwMzFubFlpclFi?=
- =?utf-8?B?NWpzRlhBTGl5eVRDZWxxNW00RzNBcTNMQmh0T1ltaHlQeHdIL2NzQ3ROMUZ3?=
- =?utf-8?B?WEtYU2Z6djdLWG1VL096K25jNmJ0N2pRZFcvYTM0YUs0QVlQTGZpaDJyUllC?=
- =?utf-8?B?K2szMlFsS1V4NEdVdVUyVzh1OFBhRkhKNnYrZXNuV200OHkzY2x5aDY2cmxz?=
- =?utf-8?B?M0JBb2c5TkxyOWxFQmhsYjR3R1lYMTJJNWNkWk1WY1JweVZmdys0TkpxSE9R?=
- =?utf-8?B?eXM0VnRwcm9NOTdTQ3o0cE4wc21BQncxeUpqWEpBZGtZcThLY3lGQjRHK2hh?=
- =?utf-8?B?R01LSWQzaGJ5dUtGNXR6OEp4MWtwcEFzaXNFRGgwWkVhTjVqWEJQd0toNXgz?=
- =?utf-8?B?UlM0MzNjNmpORDBhYXc2cGorRjhjOW12N0NkL21Ia2pKcW1XTXU3OFhWK1NW?=
- =?utf-8?B?VEZBMmJFMFlBWURCSFhMZkZQZ2pJdElqRTVrVjJFc21iTldRbGN4dktzeTRW?=
- =?utf-8?B?VDM3U1pqM3FsenUrYTZWUmJqSGdzbU9CZ0pJZ1hWTi9WeWhoVUk0OGRvc1Z4?=
- =?utf-8?B?aEVCek9tSTF0NG9renpWWjVpeFRUZi96M2QxR3psMEcyR051N2JPbm9zZ1p2?=
- =?utf-8?B?YzlYQWl5dzEzakpqNzc4WlJMeGprQzVVUjFOL3lZR09uVVNIS01xdGFSK1Qv?=
- =?utf-8?B?T0F2NDM2TGIvNmhtWXpDbFF2blR0WWlaRTZhOW1PVnNLZnBtVnV0VldqT05p?=
- =?utf-8?B?U3dHSHc5S2R5UmxjR0xBUklkT0d6MDE4MU4yZ1VhaVAxNU5TVFdpNm8rT0I4?=
- =?utf-8?B?TEtSc0N2SVZveGdMOVFlRTMxWTZLNVV5Q2tUWjlzUDVubkZQaUFPYmtmVEly?=
- =?utf-8?B?b0tLdFF3bXRBOU9DWFllcTFGRGl0WUJOQWdDUFhGdy9oSFFyNlpJYW1VSWta?=
- =?utf-8?B?N0YydE55QlVIdC9tcXlQdzZJQzlqeDVjK0FNVityTjlBQzFoSFZ5Y2E1alFl?=
- =?utf-8?B?dGR4dkVwY2JOd3diWWVvU1IrUFBQMmlkeGc0bWNqQ1JVaWpOUkZOSGxOYWlB?=
- =?utf-8?B?MHV1Tncyc2w5SnpNb2l4U3E0dGYzSjZlYnpIUnAybWZwSjc0eXJNUmxHVnpW?=
- =?utf-8?B?Nlo0MUJaNW5GenZYenhLVWE3TmdUT0dISTMwZnczVjJ1Z05tMk8wRDNFbzlJ?=
- =?utf-8?B?YS9uWHhFWVlJcW5LY1lDV05tNnlNUjdsN2ZmQ2l4dGZETm9lN1BiWFdpb2Nk?=
- =?utf-8?B?SkRKMlJIM09SSjg1Tit6aWltL3F5UFc5eXZOOWpKTnlhM2hEYXdLTTN4N3pJ?=
- =?utf-8?B?SDU4WmNzTHNyMGloMTluTlBGQlQxVnBZS3RJSUt0T3VzVGZ3QlhKYm9aTDBU?=
- =?utf-8?B?K1BjWWEzRzM5UjFucGhaZDNFVE9wVjB2dUhlVlRNcjk2NVBHNW80YjNXOUpY?=
- =?utf-8?B?d3F5UjRwMjJlYXBYenBGSXVESUY3T242RHFpOUVxWlpXbVpSdXpWSFZnVzlZ?=
- =?utf-8?B?Y1E0bTJPVG01cnpzUE5CZHZ5VDIybXY0blVpQy9LOW4zYzh5LzJLYjZicFVl?=
- =?utf-8?B?ZXA1UW1uOFc5SXBNRW1Da2RicEQyZnZtclRjQjJlei9PMjNEbVl5ZXVhMnpH?=
- =?utf-8?B?WGNGSzRpUXcxbFFOYkJ6SEZXOEFuZ0MxTm5sR2p4SW8zSUo1Ri9FZnhZMWww?=
- =?utf-8?B?NDlaZ1dhU0VJUXVPcTZmazdCRlpZYWVNQUNzOXBvaHYwcVBHYTUzdUdJb3k5?=
- =?utf-8?B?dDl1cnRDS3QyUkJGUUpoQitLdEpLNGxlbVRNZC9uWHkwU21hSGkvdUxwYVpE?=
- =?utf-8?B?THdud0tnd1djUFNPeTVadjMzUDlNZ1hFdEpMRVhKRXJ0aityZlUrVStKd1JM?=
- =?utf-8?B?WVdwYUV0QjViL2JjVmlaNnBmZE1DRWNGTWxZZ0loUjJrcm4ybWJhSm9CWXhl?=
- =?utf-8?B?eWJFOGNQSEZGcjc5OXFvaXBZZ3B6VWxvcWYyZEh4c29oTHpQeWlSd3ZURmZO?=
- =?utf-8?B?T0VFVVJJZjkvTmcxS1hUdGpoVzlXSk9nTU5qWHMyeUlwSWU1dFpneWp6ei9l?=
- =?utf-8?B?MnJUWXpkNGxZWEtQMW9raHFJY0RvRmVVOVJidUdyV240WmRtZ0x2aTh2aTho?=
- =?utf-8?B?QUVybEUvMlhFdDl3TzAxTmlQMjJUQXFoMmJ0bG9FMkhXVWgxRjdzMnZ6ZzNt?=
- =?utf-8?B?QWNwY2l5STNOWEVFelB4WUNCQjlRMDJONXA2dlR1UTYvZjR4OG5WZz09?=
+	=?utf-8?B?QWE1bG95aDVsc2V3QzVMcjZVemU3MTdSL0hVKzBzWVpGKzFCME0rY0V0VTQ2?=
+ =?utf-8?B?WFRIaDA1ODZyQXgvQi80WXVYcGtsL2VxZzNvN2U0bXVKOGcwaXF1elJoWldi?=
+ =?utf-8?B?QlhEQVdhcGVnMmFuNUgxUDVWQ2ZEb0NBQ28wSXdaWnYyOWRNb0p3OXFlYi9a?=
+ =?utf-8?B?NDZiakg3TGhUZXFpUUNyUFJnSkUweXJuS1BqdW94N0FZdWIrN2xuMUoyMjBY?=
+ =?utf-8?B?amZHTXlPTXFvQ2ZiYVJMUUxwcEFMbzg4UGR5YVd1VTZxTnZ1ZGlXeFNWVHp6?=
+ =?utf-8?B?SGRIZjJSTlJvSDJwWE5kQ0RuY3pPaUQyKzlsUFpTSXFEU0tJdjVUMGJCbTE1?=
+ =?utf-8?B?YVJGYmVhL1huaC9ZVEIxN1pudnR0ZjV5N2swZjk2NU9WLzlseS9IcWF6Qmt0?=
+ =?utf-8?B?WXlyS3FmZGdFL1Y4S2ZVdjcrOHlrRmlkOVdnY2xXL1hUZVJlVU1hRTlnbXZN?=
+ =?utf-8?B?bGUreDExbHk3VmNJU0Y2VnFKSmRHNzBRd2RwN2g1aTd5KzFmNStuQW51Tnhh?=
+ =?utf-8?B?aHAwRExWcjYvS2d4MDd1SDhRM05Scm1QOG1lMDhEU1lpSG1nTWNPSUEzMEVp?=
+ =?utf-8?B?SzFhWCtta1BTTG5BeUZJQlJTY1lOeEtvY3hOd1hBeExxb0MzcEdrMndHK1pQ?=
+ =?utf-8?B?cHFrUTlXWXhBVXowSXp1SWZoMUlKVExyYytjNXRKcEFUc0JNSmpmbTVIM3ZC?=
+ =?utf-8?B?VERTUlhwcWNzZjY1NU00TkxXOXJrN3Y5b1NId2RZVitOTWtBTVpZOHBNMnUy?=
+ =?utf-8?B?N2J3VHZvSUdIbkpGWXY0bUp4cGZtZ1FLYTd3VlVyb1lkQ0dJYUU3R2V0eitz?=
+ =?utf-8?B?SFU1R2NtbkRLdE4wQ0xQUmhucHlYZG1oblFvaWxpeTIzd1lhNkhlVW40SWRE?=
+ =?utf-8?B?ZDgyMlMvQ0NMU0o3WUxHMTByS1B4Tk16dStRbllIYUMwNEVJc2loNUUxVVVY?=
+ =?utf-8?B?THh6U1IxQ2RUTDFRbEVOWlRLeWpMeXIzaEpTeG9qSzZTOEZmNW96d01nK3BE?=
+ =?utf-8?B?ZE50ell0VlBtWUtjV3NGR09CQkl5a1EwUHd4dHNwcFFYbnFVQnNlVy9NRmJD?=
+ =?utf-8?B?RHZKL2IzYzl2bDRoTHhoT3lJMGtaSGFpamdkcHR3TlJrMWxmN21NQmpIM25j?=
+ =?utf-8?B?UEVvRitIbU5CZnRrcHJkaUlmTTFLTUxDNk15a2d0TU1ydDFkbFNyODBNUUZW?=
+ =?utf-8?B?Slc4amxPVmZZVFE2cTRSczgyei9BU2l6eEEyTnR3bUhseVltUWRVSFB6STVK?=
+ =?utf-8?B?Z0dkM0tPcGtGNGUyRXBxUlVacmpTcDZzeTdJWEZoZU1WSlBLd09aQ0g4Vlcx?=
+ =?utf-8?B?WUJlQVVwTGR6UzRXSGFMeHFxNTBIYjRUTmFDK09QbnU1N2R6b2ZpV2dhQkxh?=
+ =?utf-8?B?aituNTkyQWxBb3lMWUxCYW0rYUh1VU1telUwaEd2dXhteFUvbjNlUFNXT0tQ?=
+ =?utf-8?B?d2dWd1ZDSTNML2hPeWJmZGswdkVnYndJK2MrUjFsS3JBbHdBZXV1QUN3Z1FQ?=
+ =?utf-8?B?Y3FPNHo5eFBXMWkweUlGOFpsWlcxUXhIMU14ZFo0N3JwQ2s2b3BLQlNKbk5E?=
+ =?utf-8?B?VGVLNHdPU2dlaXBEYlJ5bmVMR0xGVWVEZnE4cFdXWnJ0WE4wOHVHNkJFRko5?=
+ =?utf-8?B?em1yK3E5YXR3cG1mU1BIRHFneUpYemY2aHBxQkpET1FtZnlGK2ZIUDdpTWM1?=
+ =?utf-8?B?ZzM3bEE1OFZFR091V2w3UmNod2MxdURKRTlsdFQyay82Q2ZFbXFyYm56OXdH?=
+ =?utf-8?B?NUFCM1BlY25rdG1JZEJ1dld4Uy8vMXUxTjFNQjRkcytqRXRoRGphZC96dWRt?=
+ =?utf-8?B?a0x4Q0hEYTZ3V20xRVpoUENhbGM1L1BkQmVDSDVVWloxRjNKTlprTitQSEIy?=
+ =?utf-8?B?UkZLL21LbStvUGlJS3dwdHoxdkNrRkxBTmtXczRpWWJBQzVDRHI1OVdNTDlP?=
+ =?utf-8?B?a3N3S3VXVFNycmp2RHFCaXhkRlo3TjdhZFBuOWJzMk1hZzR6a0VidHBxK1BM?=
+ =?utf-8?B?L2ZsQSt6VU5weEpXRnpITFdjbzlUVmo5QytzajYrdFlJVnM5V1FDcDU3T0JK?=
+ =?utf-8?B?Qk9XTTJId3RqMEVOc2pRQjlpSDFUWjc2bFJIMTZCcm9yUDgyL09lTHFjSXZL?=
+ =?utf-8?B?dWszUWNTekZkTERNY2RKckorU3lVM0pHdkpNTW53TWkybXFyM1BSazV2M1gr?=
+ =?utf-8?B?eC90UUg0bzFoYm1HT2tEUThPaDhHVkRTNEFLWVBGUEFBSmxZdHZyeitHUUgz?=
+ =?utf-8?B?ZVB1N2Jtb2VVcThxaFpjMXNpTng4dWF1djc1WGFNVElLOFo0cmhONHB4eTFl?=
+ =?utf-8?B?d09qRFY4NEZ0bENDUXVzQ25Id2E0L2dkVFliYTBaaTIrRjNzeTBIdz09?=
 X-OriginatorOrg: siemens.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 86bef2a4-8a0f-46c8-ebde-08df5374e93f
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2c2ac9ec-74ce-4f63-47fe-08df538e9eac
 X-MS-Exchange-CrossTenant-AuthSource: AMCPR10MB992291.EURPRD10.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 06 Dec 2026 08:42:50.5478
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 06 Dec 2026 11:46:52.3597
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 38ae3bcd-9579-4fd4-adda-b42e1495d55a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: MIdwC1viMetSFSollJODDDdSNX01TEveE+nXD3UQkZVuYMSfPpQrDCPNuHfD9N5nObs6+MgnjPhGG16GvQlfqQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU0PR10MB7025
+X-MS-Exchange-CrossTenant-UserPrincipalName: 9irlL1lysHhJJio7MfLv8JrNcgYfwxMKMWkjlds5Kq3d7gZpVnS2oiOqnIn9lwsABqPyeLJeQ3gtkRf+VFvtFQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA2PR10MB8395
 
-On 04.12.26 13:34, Quirin Gylstorff wrote:
-> The QEMU jobs are unstable on the shared LAVA workers. In addition, only
-> two QEMU instances are available in the LAVA lab and its workers are
-> often busy with other jobs, so the QEMU tests wait a long time for
-> results and slow down the pipeline runs.
-> 
-> Replace the lava-test jobs of the QEMU targets (amd64, arm64, armhf and
-> riscv64) with lava-local-test jobs, which run the same job definitions
-> in the lavacli container on the CI runner. The jobs keep the rules of the
-> removed jobs, including LAVA_TESTS_ENABLED and the kernel selection with
-> KERNEL_VERSION_WITH_QEMU. Results are published as JUnit report and logs.
-> The boards still use the remote LAVA server.
-> 
-> Infrastructure requirement: the amd64 test runs with -enable-kvm and needs
-> /dev/kvm in the job.
-> 
-> Signed-off-by: Quirin Gylstorff <quirin.gylstorff@siemens.com>
-> ---
->  ci/lib/gitlab-ci-base.yml | 82 +++++++++++++++++++++++++--------------
->  ci/lib/kernel/4_19.yml    | 12 +++---
->  ci/lib/kernel/5_10.yml    | 12 +++---
->  ci/lib/kernel/5_15.yml    | 12 +++---
->  ci/lib/kernel/6_1.yml     | 12 +++---
->  ci/lib/kernel/6_12.yml    | 12 +++---
->  ci/lib/kernel/6_18.yml    | 12 +++---
->  ci/lib/kernel/head.yml    | 16 ++++----
->  tests/README.md           | 32 +++++++++++++++
->  9 files changed, 129 insertions(+), 73 deletions(-)
-> 
-> diff --git a/ci/lib/gitlab-ci-base.yml b/ci/lib/gitlab-ci-base.yml
-> index dbc3e26..ce56e32 100644
-> --- a/ci/lib/gitlab-ci-base.yml
-> +++ b/ci/lib/gitlab-ci-base.yml
-> @@ -118,30 +118,74 @@ default:
->    rules:
->      - if: '$LAVA_TESTS_ENABLED == "true"'
->  
-> -.test-qemu-rules: &test-qemu-rules
-> +.local-test-qemu-rules: &local-test-qemu-rules
->    - if: '$LAVA_TESTS_ENABLED != "true"'
->      when: never
->    - if: '$KERNEL_VERSION == $KERNEL_VERSION_WITH_QEMU'
->    - if: '$ALL_QEMU_JOBS == "true"'
->  
-> -.test-qemu:
-> -  extends: .test
-> +.lava-local-test:
-> +  stage: test
-> +  image: $CONTAINER_REGISTRY/xenomai/xenomai-images/lavacli
-> +  tags:
-> +    - build
-> +  timeout: 2h
-> +  before_script:
-> +    - |
-> +      echo "--- KVM"
-> +      ls -l /dev/kvm || true
-> +      grep -m1 -ow hypervisor /proc/cpuinfo || true
-> +      # jobs that request -enable-kvm fail in lava-ci-run if /dev/kvm is missing
-> +  script:
-> +    - scripts/run-local-lava-tests.sh ${TARGET}
-> +  artifacts:
-> +    when: always
-> +    reports:
-> +      junit:
-> +        - report.xml
-> +    paths:
-> +      - lava-out/
-> +    expire_in: 1 week
-> +
-> +.lava-local-test-qemu:
-> +  extends: .lava-local-test
->    variables:
->      ADDITIONAL_XENO_TEST_ARGS: "--vm"
->      ADDITIONAL_TEST_TIMEOUT_MINUTES: 25
->    rules:
-> -    - *test-qemu-rules
-> +    - *local-test-qemu-rules
->  
-> -.build:qemu-amd64:
-> -  extends: .build-qemu
-> +.lava-local-test:qemu-amd64:
+From: Philippe Gerum <philippe.gerum@exail.com>
 
-Just keep .lava-test:* as name, and you have less to rename elsewhere.
-There won't be a qemu as lava device anymore, thus no need to
-differentiate by name.
+Signed-off-by: Philippe Gerum <philippe.gerum@exail.com>
+---
 
-> +  extends: .lava-local-test-qemu
->    variables:
->      TARGET: qemu-amd64
-> -    CACHE_ARCH: amd64
->  
-> -.lava-test:qemu-amd64:
-> -  extends: .test-qemu
-> +# non-x86 guests are emulated (no KVM), expect long run times
-> +.lava-local-test:qemu-armhf:
-> +  extends: .lava-local-test-qemu
-> +  variables:
-> +    TARGET: qemu-armhf
-> +
-> +.lava-local-test:qemu-arm64:
-> +  extends: .lava-local-test-qemu
-> +  variables:
-> +    TARGET: qemu-arm64
-> +
-> +.lava-local-test:qemu-riscv64:
-> +  extends: .lava-local-test-qemu
-> +  variables:
-> +    TARGET: qemu-riscv64
-> +    EVL_TESTS_SKIP_PATTERN: "ptrace-sync"
-> +  rules:
-> +    - if: '$XENOMAI_VERSION != "4-next"'
-> +      when: never
-> +    - *local-test-qemu-rules
-> +
-> +.build:qemu-amd64:
-> +  extends: .build-qemu
->    variables:
->      TARGET: qemu-amd64
-> +    CACHE_ARCH: amd64
->  
->  .build:qemu-armhf:
->    extends: .build-qemu
-> @@ -149,22 +193,12 @@ default:
->      TARGET: qemu-armhf
->      CACHE_ARCH: armhf
->  
-> -.lava-test:qemu-armhf:
-> -  extends: .test-qemu
-> -  variables:
-> -    TARGET: qemu-armhf
-> -
->  .build:qemu-arm64:
->    extends: .build-qemu
->    variables:
->      TARGET: qemu-arm64
->      CACHE_ARCH: arm64
->  
-> -.lava-test:qemu-arm64:
-> -  extends: .test-qemu
-> -  variables:
-> -    TARGET: qemu-arm64
-> -
->  .build:qemu-riscv64:
->    extends: .build-qemu
->    variables:
-> @@ -175,16 +209,6 @@ default:
->        when: never
->      - *build-qemu-rules
->  
-> -.lava-test:qemu-riscv64:
-> -  extends: .test-qemu
-> -  variables:
-> -    TARGET: qemu-riscv64
-> -    EVL_TESTS_SKIP_PATTERN: "ptrace-sync"
-> -  rules:
-> -    - if: '$XENOMAI_VERSION != "4-next"'
-> -      when: never
-> -    - *test-qemu-rules
-> -
->  .build:hikey:
->    extends: .build
->    variables:
-> diff --git a/ci/lib/kernel/4_19.yml b/ci/lib/kernel/4_19.yml
-> index d0e532f..175be39 100644
-> --- a/ci/lib/kernel/4_19.yml
-> +++ b/ci/lib/kernel/4_19.yml
-> @@ -16,9 +16,9 @@ build-4.19:qemu-amd64:
->      KERNEL_VERSION: "4.19"
->      CACHE_KERNEL: ipipe-x86
->  
-> -lava-test-4.19:qemu-amd64:
-> +lava-local-test-4.19:qemu-amd64:
+The LLM says: "__cant_migrate() lost its oob check in the v6.17 port". 
+Let's restore it.
 
-Avoid these renamings.
+ kernel/sched/core.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
->    needs: [ "build-4.19:qemu-amd64" ]
-> -  extends: .lava-test:qemu-amd64
-> +  extends: .lava-local-test:qemu-amd64
->    variables:
->      KERNEL_VERSION: "4.19"
->  
-> @@ -29,9 +29,9 @@ build-4.19:qemu-armhf:
->      KERNEL_VERSION: "4.19"
->      CACHE_KERNEL: ipipe-arm
->  
-> -lava-test-4.19:qemu-armhf:
-> +lava-local-test-4.19:qemu-armhf:
->    needs: [ "build-4.19:qemu-armhf" ]
-> -  extends: .lava-test:qemu-armhf
-> +  extends: .lava-local-test:qemu-armhf
->    variables:
->      KERNEL_VERSION: "4.19"
->  
-> @@ -42,9 +42,9 @@ build-4.19:qemu-arm64:
->      KERNEL_VERSION: "4.19"
->      CACHE_KERNEL: ipipe-arm64
->  
-> -lava-test-4.19:qemu-arm64:
-> +lava-local-test-4.19:qemu-arm64:
->    needs: [ "build-4.19:qemu-arm64" ]
-> -  extends: .lava-test:qemu-arm64
-> +  extends: .lava-local-test:qemu-arm64
->    variables:
->      KERNEL_VERSION: "4.19"
->  
-> diff --git a/ci/lib/kernel/5_10.yml b/ci/lib/kernel/5_10.yml
-> index 5561e6b..9406ede 100644
-> --- a/ci/lib/kernel/5_10.yml
-> +++ b/ci/lib/kernel/5_10.yml
-> @@ -16,9 +16,9 @@ build-5.10:qemu-amd64:
->      KERNEL_VERSION: "5.10"
->      CACHE_KERNEL: dovetail
->  
-> -lava-test-5.10:qemu-amd64:
-> +lava-local-test-5.10:qemu-amd64:
->    needs: [ "build-5.10:qemu-amd64" ]
-> -  extends: .lava-test:qemu-amd64
-> +  extends: .lava-local-test:qemu-amd64
->    variables:
->      KERNEL_VERSION: "5.10"
->  
-> @@ -29,9 +29,9 @@ build-5.10:qemu-armhf:
->      KERNEL_VERSION: "5.10"
->      CACHE_KERNEL: dovetail
->  
-> -lava-test-5.10:qemu-armhf:
-> +lava-local-test-5.10:qemu-armhf:
->    needs: [ "build-5.10:qemu-armhf" ]
-> -  extends: .lava-test:qemu-armhf
-> +  extends: .lava-local-test:qemu-armhf
->    variables:
->      KERNEL_VERSION: "5.10"
->  
-> @@ -42,9 +42,9 @@ build-5.10:qemu-arm64:
->      KERNEL_VERSION: "5.10"
->      CACHE_KERNEL: dovetail
->  
-> -lava-test-5.10:qemu-arm64:
-> +lava-local-test-5.10:qemu-arm64:
->    needs: [ "build-5.10:qemu-arm64" ]
-> -  extends: .lava-test:qemu-arm64
-> +  extends: .lava-local-test:qemu-arm64
->    variables:
->      KERNEL_VERSION: "5.10"
->  
-> diff --git a/ci/lib/kernel/5_15.yml b/ci/lib/kernel/5_15.yml
-> index 768200c..5f87b51 100644
-> --- a/ci/lib/kernel/5_15.yml
-> +++ b/ci/lib/kernel/5_15.yml
-> @@ -16,9 +16,9 @@ build-5.15:qemu-amd64:
->      KERNEL_VERSION: "5.15"
->      CACHE_KERNEL: dovetail
->  
-> -lava-test-5.15:qemu-amd64:
-> +lava-local-test-5.15:qemu-amd64:
->    needs: [ "build-5.15:qemu-amd64" ]
-> -  extends: .lava-test:qemu-amd64
-> +  extends: .lava-local-test:qemu-amd64
->    variables:
->      KERNEL_VERSION: "5.15"
->  
-> @@ -29,9 +29,9 @@ build-5.15:qemu-armhf:
->      KERNEL_VERSION: "5.15"
->      CACHE_KERNEL: dovetail
->  
-> -lava-test-5.15:qemu-armhf:
-> +lava-local-test-5.15:qemu-armhf:
->    needs: [ "build-5.15:qemu-armhf" ]
-> -  extends: .lava-test:qemu-armhf
-> +  extends: .lava-local-test:qemu-armhf
->    variables:
->      KERNEL_VERSION: "5.15"
->  
-> @@ -42,9 +42,9 @@ build-5.15:qemu-arm64:
->      KERNEL_VERSION: "5.15"
->      CACHE_KERNEL: dovetail
->  
-> -lava-test-5.15:qemu-arm64:
-> +lava-local-test-5.15:qemu-arm64:
->    needs: [ "build-5.15:qemu-arm64" ]
-> -  extends: .lava-test:qemu-arm64
-> +  extends: .lava-local-test:qemu-arm64
->    variables:
->      KERNEL_VERSION: "5.15"
->  
-> diff --git a/ci/lib/kernel/6_1.yml b/ci/lib/kernel/6_1.yml
-> index e79365e..daac943 100644
-> --- a/ci/lib/kernel/6_1.yml
-> +++ b/ci/lib/kernel/6_1.yml
-> @@ -16,9 +16,9 @@ build-6.1:qemu-amd64:
->      KERNEL_VERSION: "6.1"
->      CACHE_KERNEL: dovetail
->  
-> -lava-test-6.1:qemu-amd64:
-> +lava-local-test-6.1:qemu-amd64:
->    needs: [ "build-6.1:qemu-amd64" ]
-> -  extends: .lava-test:qemu-amd64
-> +  extends: .lava-local-test:qemu-amd64
->    variables:
->      KERNEL_VERSION: "6.1"
->  
-> @@ -29,9 +29,9 @@ build-6.1:qemu-armhf:
->      KERNEL_VERSION: "6.1"
->      CACHE_KERNEL: dovetail
->  
-> -lava-test-6.1:qemu-armhf:
-> +lava-local-test-6.1:qemu-armhf:
->    needs: [ "build-6.1:qemu-armhf" ]
-> -  extends: .lava-test:qemu-armhf
-> +  extends: .lava-local-test:qemu-armhf
->    variables:
->      KERNEL_VERSION: "6.1"
->  
-> @@ -42,9 +42,9 @@ build-6.1:qemu-arm64:
->      KERNEL_VERSION: "6.1"
->      CACHE_KERNEL: dovetail
->  
-> -lava-test-6.1:qemu-arm64:
-> +lava-local-test-6.1:qemu-arm64:
->    needs: [ "build-6.1:qemu-arm64" ]
-> -  extends: .lava-test:qemu-arm64
-> +  extends: .lava-local-test:qemu-arm64
->    variables:
->      KERNEL_VERSION: "6.1"
->  
-> diff --git a/ci/lib/kernel/6_12.yml b/ci/lib/kernel/6_12.yml
-> index a9bed87..e9fb79e 100644
-> --- a/ci/lib/kernel/6_12.yml
-> +++ b/ci/lib/kernel/6_12.yml
-> @@ -19,9 +19,9 @@ build-6.12:qemu-amd64:
->      KERNEL_VERSION: "6.12"
->      CACHE_KERNEL: dovetail
->  
-> -lava-test-6.12:qemu-amd64:
-> +lava-local-test-6.12:qemu-amd64:
->    needs: [ "build-6.12:qemu-amd64" ]
-> -  extends: .lava-test:qemu-amd64
-> +  extends: .lava-local-test:qemu-amd64
->    variables:
->      KERNEL_VERSION: "6.12"
->  
-> @@ -32,9 +32,9 @@ build-6.12:qemu-armhf:
->      KERNEL_VERSION: "6.12"
->      CACHE_KERNEL: dovetail
->  
-> -lava-test-6.12:qemu-armhf:
-> +lava-local-test-6.12:qemu-armhf:
->    needs: [ "build-6.12:qemu-armhf" ]
-> -  extends: .lava-test:qemu-armhf
-> +  extends: .lava-local-test:qemu-armhf
->    variables:
->      KERNEL_VERSION: "6.12"
->  
-> @@ -45,8 +45,8 @@ build-6.12:qemu-arm64:
->      KERNEL_VERSION: "6.12"
->      CACHE_KERNEL: dovetail
->  
-> -lava-test-6.12:qemu-arm64:
-> +lava-local-test-6.12:qemu-arm64:
->    needs: [ "build-6.12:qemu-arm64" ]
-> -  extends: .lava-test:qemu-arm64
-> +  extends: .lava-local-test:qemu-arm64
->    variables:
->      KERNEL_VERSION: "6.12"
-> diff --git a/ci/lib/kernel/6_18.yml b/ci/lib/kernel/6_18.yml
-> index 88e3915..18ec6cf 100644
-> --- a/ci/lib/kernel/6_18.yml
-> +++ b/ci/lib/kernel/6_18.yml
-> @@ -16,9 +16,9 @@ build-6.18:qemu-amd64:
->      KERNEL_VERSION: "6.18"
->      CACHE_KERNEL: dovetail
->  
-> -lava-test-6.18:qemu-amd64:
-> +lava-local-test-6.18:qemu-amd64:
->    needs: [ "build-6.18:qemu-amd64" ]
-> -  extends: .lava-test:qemu-amd64
-> +  extends: .lava-local-test:qemu-amd64
->    variables:
->      KERNEL_VERSION: "6.18"
->  
-> @@ -29,9 +29,9 @@ build-6.18:qemu-armhf:
->      KERNEL_VERSION: "6.18"
->      CACHE_KERNEL: dovetail
->  
-> -lava-test-6.18:qemu-armhf:
-> +lava-local-test-6.18:qemu-armhf:
->    needs: [ "build-6.18:qemu-armhf" ]
-> -  extends: .lava-test:qemu-armhf
-> +  extends: .lava-local-test:qemu-armhf
->    variables:
->      KERNEL_VERSION: "6.18"
->  
-> @@ -42,9 +42,9 @@ build-6.18:qemu-arm64:
->      KERNEL_VERSION: "6.18"
->      CACHE_KERNEL: dovetail
->  
-> -lava-test-6.18:qemu-arm64:
-> +lava-local-test-6.18:qemu-arm64:
->    needs: [ "build-6.18:qemu-arm64" ]
-> -  extends: .lava-test:qemu-arm64
-> +  extends: .lava-local-test:qemu-arm64
->    variables:
->      KERNEL_VERSION: "6.18"
->  
-> diff --git a/ci/lib/kernel/head.yml b/ci/lib/kernel/head.yml
-> index e5af966..8572e8c 100644
-> --- a/ci/lib/kernel/head.yml
-> +++ b/ci/lib/kernel/head.yml
-> @@ -16,9 +16,9 @@ build-head:qemu-amd64:
->      KERNEL_VERSION: "head"
->      CACHE_KERNEL: dovetail
->  
-> -lava-test-head:qemu-amd64:
-> +lava-local-test-head:qemu-amd64:
->    needs: [ "build-head:qemu-amd64" ]
-> -  extends: .lava-test:qemu-amd64
-> +  extends: .lava-local-test:qemu-amd64
->    variables:
->      KERNEL_VERSION: "head"
->  
-> @@ -29,9 +29,9 @@ build-head:qemu-armhf:
->      KERNEL_VERSION: "head"
->      CACHE_KERNEL: dovetail
->  
-> -lava-test-head:qemu-armhf:
-> +lava-local-test-head:qemu-armhf:
->    needs: [ "build-head:qemu-armhf" ]
-> -  extends: .lava-test:qemu-armhf
-> +  extends: .lava-local-test:qemu-armhf
->    variables:
->      KERNEL_VERSION: "head"
->  
-> @@ -42,9 +42,9 @@ build-head:qemu-arm64:
->      KERNEL_VERSION: "head"
->      CACHE_KERNEL: dovetail
->  
-> -lava-test-head:qemu-arm64:
-> +lava-local-test-head:qemu-arm64:
->    needs: [ "build-head:qemu-arm64" ]
-> -  extends: .lava-test:qemu-arm64
-> +  extends: .lava-local-test:qemu-arm64
->    variables:
->      KERNEL_VERSION: "head"
->  
-> @@ -55,9 +55,9 @@ build-head:qemu-riscv64:
->      KERNEL_VERSION: "head"
->      CACHE_KERNEL: evl
->  
-> -lava-test-head:qemu-riscv64:
-> +lava-local-test-head:qemu-riscv64:
->    needs: [ "build-head:qemu-riscv64" ]
-> -  extends: .lava-test:qemu-riscv64
-> +  extends: .lava-local-test:qemu-riscv64
->    variables:
->      KERNEL_VERSION: "head"
->  
-> diff --git a/tests/README.md b/tests/README.md
-> index 214d55b..e4e4505 100644
-> --- a/tests/README.md
-> +++ b/tests/README.md
-> @@ -22,6 +22,38 @@ After the [LAVA setup](#lava-setup), a test can be deployed with the `lavacli` t
->  lavacli jobs run tests/jobs/xenomai-qemu-amd64.yml
->  ```
->  
-> +## Qemu tests on the CI runner
-> +
-> +The qemu targets (amd64, arm64, armhf, riscv64) are run without a LAVA server
-> +with `lava-run` inside the `lavacli` container (`ci/lava-ci`). The job
-> +`lava-local-test-<kernel>:qemu-<arch>` fails if the test fails, and publishes
-> +`report.xml` and the logs in `lava-out/`. Physical boards use the remote LAVA
-> +server.
-> +
-> +amd64 runs with `-enable-kvm` and needs `/dev/kvm` in the job: the runners with
-> +the tag `build` have to provide it, either on bare metal or with nested
-> +virtualization enabled. The other architectures are emulated without KVM and
-> +are much slower.
-> +
-> +As before, the tests run only if `LAVA_TESTS_ENABLED` is `true`; this applies
-> +to the qemu tests and to the boards.
-> +The container is built by running the pipeline
-> +with `ONLY_RUN=lavacli-container`.
-> +
-> +Locally (needs `/dev/kvm` for amd64), with the variables of the CI job set; the
-> +pipeline id and build identifier select the artifacts of an earlier pipeline. Add `:Z` to the volume on
-> +SELinux hosts:
-> +```
-> +podman run --rm --device /dev/kvm -v $PWD:/w -w /w \
-> +    -e CI_PIPELINE_ID=<id> -e BUILD_IDENTIFIER=<identifier> \
-> +    -e ISAR_IMAGE=demo-image \
-> +    -e ISAR_DISTRIBUTION=xenomai-demo -e TEST_RUNTIME_SECONDS=300 \
-> +    -e ADDITIONAL_TEST_TIMEOUT_MINUTES=25 \
-> +    -e TEST_COMMAND="xeno-test -k -l 'dohell -m /tmp 300' --vm" \
-> +    registry.gitlab.com/xenomai/xenomai-images/lavacli \
-> +    scripts/run-local-lava-tests.sh qemu-amd64
-> +```
-> +
->  # Tests
->  
->  Currently, the following tests are executed on each target:
-
-Jan
-
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index 919cb0e775143..74c457a3e3c18 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -9381,6 +9381,9 @@ void __cant_migrate(const char *file, int line)
+ {
+ 	static unsigned long prev_jiffy;
+ 
++	if (irqs_pipelined() && (running_oob() || hard_irqs_disabled()))
++		return;
++
+ 	if (irqs_disabled())
+ 		return;
+ 
 -- 
-Siemens AG, Foundational Technologies
-Linux Expert Center
+2.47.3
