@@ -1,63 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.183.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.183.193
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796663365;
-	b=r25fOSO4DB/BhTDPW5ST9MwE7p79Adp7WG5/FYZtybIZG7hDgX1fsYX7Kxx+dRhtYs8B
-	 sLBx10I0KizbgHdLPZRAnNVC3PspN9HZ/ozAiFpMX17mphDKmGzdIuISn8zJi/kXZpu6F
-	 1lmSBKlvA30U01IdHUu9dAMDJGQuvXSAE9LbtqaVk5iFi6HITDZTON1ubRywjWRHgP473
-	 r44Mg9vq5TCnpPv29bvo99Lu6N9dodPZ8WZ6vlS4CdEBqQXDPaSOAPw4YZx4tPCX8rMYC
-	 8595D1xOcGANkrkEBCc3PVUi9x2lDckVkfuQzk6oBptkbEDBaRg1e/N40OugQg3Gh4Q==
+	t=1796726725;
+	b=yQgrr8DXnRR7uQ7eI/L2fXxliX4iRjPxwroGmvVDwT8HSShPFlWXJ8vOzj86Q61pBwqi
+	 wfB3C6UNjnD0051OIAJY6L023R1q5yOwutSFFsBc0rLC1X49kHo9FVGq3U0qnh/AgEYUP
+	 DTrhkpk+UkRQUXgCeoa4xadO7xzE5Zjwq0tuh5It4hIhYJIia5IIUq98QMYni1mVm8oSX
+	 pc2npO+x8BGHqr/JChxiohU5WLphCbiwPwjDkhmogLFD+Bnkait9u/HEhlidHjTfDILAz
+	 mtO5urAu0LGEyBvOrOY8nKxGHmBVd5oXU56/89bV2zW3YDUJ4yKb+PXdJ/hA7oqiJsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796663365;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796726725;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
 	 References:User-Agent:Date:Message-ID:MIME-Version:Content-Type:
-	 X-GND-Sasl:X-GND-State:X-GND-Score:X-GND-Cause;
-	bh=d+XuRgM++VYJDqq2QxhTy3gpAtKNBLjz1peIFU61TmI=;
-	b=Bo9deHyKrakBfy7hh4aq12W0lKbYKJTrEe6HBMUSxuZg12r7zW8EKf5bT9XgAID7NjEv
-	 9qsFiId8RWomkBWD5ZmHPANLggJWEn73/1Tw3pui93qptfPJ9KwrgeNGvAXIUFGvWELrM
-	 eT+FvdYrS9wWCWPOojObaKytPZQEI6YFfHWbeLEOQzlkleJYLYx7TEb56/IjV1ynblycA
-	 O32WXh/aN/g0CIeygcO756je6HMwVYBo9JVbXeN4XOr4Ym5+8OSq+4X/vJq9kjfc5RIfT
-	 w1hpUXEvqscbGayLFLdMofLf6QNEBdnE0TwS3fHwkSClIrUjLKj6JEe3+XwddX+nGTg==
+	 X-GND-Sasl:X-GND-Score:X-GND-Cause:X-GND-State;
+	bh=WqzHAL0KcYnHYl3NKt9mLHuVFFeROlzYaKORUpbhl0c=;
+	b=BOjo7aXRE+B1N1lhiVQIOwVBqY6s9yUW/KlYjpqURWeD9roWPqcRE+FMJgwvoeaxdlw4
+	 p8OF0oR/43gcGOqkZxhs2k6x0L1VmKfgjTCGcsVkGK3umgqDyrwK00/mBaN1diuAjvAWE
+	 dB+SEgQ//CEcLZ/Kn4eYp3XFpnu4jAvH8zNMJHcm+lRrnmMTOw/iSJIeeT23bgASuvtP3
+	 LiJKn9MG9CYk2pxBY1q3SshOXRvKcFm1OXaWZd6nD4aGNmrPQUdEPiVTQ9gTTvPn3iuy8
+	 JpjIoSMan37K4g9F40YBoIrn4d+QLdW0xxls8LpXbXdjmT8P+3LIpcwRMnknsHdfdBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=xenomai.org;
 	spf=pass smtp.mailfrom=xenomai.org;
-	dkim=pass header.d=xenomai.org header.i=@xenomai.org header.a=rsa-sha256 header.s=gm1 header.b=EPAlzkPf;
-	arc=none smtp.remote-ip=217.70.183.197
-Received: from relay5-d.mail.gandi.net (relay5-d.mail.gandi.net [217.70.183.197])
+	dkim=pass header.d=xenomai.org header.i=@xenomai.org header.a=rsa-sha256 header.s=gm1 header.b=EUHw9Nvi;
+	arc=none smtp.remote-ip=217.70.183.193
+Received: from relay1-d.mail.gandi.net (relay1-d.mail.gandi.net [217.70.183.193])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1A77606A337
-	for <xenomai@lists.linux.dev>; Mon,  7 Dec 2026 17:09:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1A77606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F26D4606A330
+	for <xenomai@lists.linux.dev>; Tue,  8 Dec 2026 10:45:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F26D4606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=xenomai.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xenomai.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=xenomai.org header.i=@xenomai.org header.a=rsa-sha256 header.s=gm1 header.b=EPAlzkPf
-Received: by mail.gandi.net (Postfix) with ESMTPSA id BA9843E80A;
-	Mon,  7 Dec 2026 17:09:15 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=xenomai.org header.i=@xenomai.org header.a=rsa-sha256 header.s=gm1 header.b=EUHw9Nvi
+Received: by mail.gandi.net (Postfix) with ESMTPSA id 4AE783EBEF;
+	Tue,  8 Dec 2026 10:45:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=xenomai.org; s=gm1;
-	t=1796663356;
+	t=1796726716;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=d+XuRgM++VYJDqq2QxhTy3gpAtKNBLjz1peIFU61TmI=;
-	b=EPAlzkPf4FFa2J8PKYbgdg1JKrKQczS3jx2DVRg00x4lt6aQ99Y93c40nxn+zvZMCm5+Qi
-	JdVVLeaMj/n8kDfdhDxwlI9KGb0UZQ7WlAHrNic8q3Bm+jdWf5jkYjUPdkeArZYKeaHExl
-	rOsCaKyXuiGaQjxvDKnEHMPywNQClZVv4YdcPl5cFqQzPjbGcDFwrxQZ6EwC39skzGGyff
-	3u3F/FfUYTHTu4iQMEA5PTdMgvpnxbc8n7D5Gl/q64egcUdKtl8s24x2CaKuYP59WpMsL3
-	QmHt/Gtu8I28EzlCaSHxAN1ITlX7lHkAmbSd6DwiOmNFppWYsoP5beVQnIoAgg==
+	bh=WqzHAL0KcYnHYl3NKt9mLHuVFFeROlzYaKORUpbhl0c=;
+	b=EUHw9Nvi/qw3f3G25RJ+n8CMQ10xBlr3CdkkBboJ156geo12TRligcEnAGnWOZ/TXfJLeU
+	4Lp4+NBG0WBPP9LwqMYz7Cz+5OvnOUSZo3ygwiAHlHu8SNf90a2IQQyR4TpaNtafYR12zs
+	wQ6IGvF6+4J24H9gDGG48DIL8b/Y/RVx7dHvydq1+26YwwYtsUXtEUYOy80bsmSl8b6dWv
+	bpgUlezpgg/NoDtAQPq+xK1YuezYztNVFoUhIS1nWxUysdVDqPwXo7faqd9mQTkpOyvwm3
+	ubRToKxZ0Upcbf+std+pISjcP4aSltAHCFKYKxTbGJjt3g23ei+SVWOUO2I7Dw==
 From: Philippe Gerum <rpm@xenomai.org>
-To: Tobias Schaffner <tobias.schaffner@siemens.com>
-Cc: xenomai@lists.linux.dev,  florian.bezdeka@siemens.com,
-  jan.kiszka@siemens.com
-Subject: Re: [PATCH v2] lib/ring_ptr: riscv: do not swap entry half of a
- cell alone
-In-Reply-To: <20261204152811.1483298-1-tobias.schaffner@siemens.com> (Tobias
-	Schaffner's message of "Fri, 4 Dec 2026 16:28:11 +0100")
-References: <20261204152811.1483298-1-tobias.schaffner@siemens.com>
+To: Jan Kiszka <jan.kiszka@siemens.com>
+Cc: Xenomai <xenomai@lists.linux.dev>
+Subject: Re: [dovetail 6.18..7.3][PATCH] sched: irq_pipeline: make migration
+ check oob-aware
+In-Reply-To: <59fdd057-e4b2-481f-a4ae-8ea3eb93e475@siemens.com> (Jan Kiszka's
+	message of "Sun, 6 Dec 2026 12:46:51 +0100")
+References: <59fdd057-e4b2-481f-a4ae-8ea3eb93e475@siemens.com>
 User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Mon, 07 Dec 2026 18:09:14 +0100
-Message-ID: <87se092f2d.fsf@xenomai.org>
+Date: Tue, 08 Dec 2026 11:45:13 +0100
+Message-ID: <874icooxty.fsf@xenomai.org>
 X-Mailing-List: xenomai@lists.linux.dev
 List-Id: <xenomai.lists.linux.dev>
 List-Post: <mailto:xenomai@lists.linux.dev>
@@ -69,46 +68,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 X-GND-Sasl: rpm@xenomai.org
-X-GND-State: clean
 X-GND-Score: -100
-X-GND-Cause: dmFkZTFcch+aTdr+mzLl5Y3yPWVefpXAQGlmXIz9bqTn38N98ayZ4ay8AyYa18lCRc1tDqnj0g/OKVjUN/ZhZQD9a1ZGP6lR4siz8fCLF8ZC3cbAyrU7zau9tV1IPKSvio4DgQuJr2TS4VcU9o+n/OWU3FcjbQhqcH76WYd4oRwzOGMRAkkUmYMg2gfSdLJTZwsdo9iVPF9HlRbe+XOon7+YOCRTFVZuBzuyfm097SYzfXSEhrAScxHiCFHZ8Wf4HCSn9J3l8m9rDZS+Dw66rSIRY8uGc2Vbyu+mfeAmoClb07I8ELglMMJ6UxsW06eomM1eUthT8qlaJ8JdiJv9hYmnT4EOD+s+7db+mvPFiQFPDTGofIkx4Om/QdlsAGdL6KHt0w+sJzDGhmpD2ASRhEUTTvmGVOArtdwoMX1+FmBKExbBCKeQfr8jJZnrNy1QFww0JBCPQra3v/5G97SIBARvhW7zNOTh/330PCeW1f9hcsAtxlo+N3hB5zT9w1jOb+nSqQ4sGcssGC+NdTm6IoMYEaH4f8XewahsfqNy64cm6cgvHZx8gSBrGFKXZ2GIuiQYHSGKsRtfxbdqwFPmHhWn9gUyVHKPLuafxELJvqxPAWQupimdtggfrU+KO9VVXhYVAPwzVxEVtjdi7nac18gjWwfkGiNn6WRzDjDxE/rb35HJ0Q
+X-GND-Cause: dmFkZTEI9/PFv4m9xuHsA11vunIDTHkOC5qK4FUjRPfYhbufboy/nQ7nEPbwZgcPipOg8KaduY8GFf3ekT6JVVEhfS2zd2kmODftrtKSDgiJVUe3u+CaaKX2ePB5+2c3fsl2DM7SusHmtD9355zNwkULQb803FrMFvUd1c31cxywKKFMrXJjhPn6FptWQdUn1dRxTGo5C/rXHokCsefM0Vc6ZWxnKr2cNKqGgW7pb2TH82i2zgsVgNqrQyKCvhW12MAvmzcjNMVXQiQ0GxvH44uukQ/xFYjqotXV2ehVYCmZOO0IrOmnYd0MjK8Y5p8ZujbZs1ee5wJaOVt7piehev7BSrSNP785k7HAGJO0zXzbwOzwWjTxW2Y9eKSa41oh//GhVxr60FGpVwiJI1JbFBTZhPIGAChYvQtOEnARgJuJCGv06vMm/5n0r7+pRC1M5vvQ2yQ740hEkpzLF8wANRuHdgiBUt87Ujcf7I3l4Pt1vZmCWOavH+if6/+ZrScK4jmg0zuy+rtKwhZHPkIQaB910PBN3MnQz3x6dLY5pt81wxjUhk9heQMDw+iCu3MDTDD472BIZtnKZB/rAv7mpI8u3aXKJzuEtx9eE5g1da/k0Zh5f2NNe3jp8EOCZvamKvH7lCLuoR4iNVtqJhV5+RNzAuNKsUZItwjFOaqLmc0C6zuFcA
+X-GND-State: clean
 
-Tobias Schaffner <tobias.schaffner@siemens.com> writes:
+Jan Kiszka <jan.kiszka@siemens.com> writes:
 
-> Enqueue updates a 16-byte ring cell with one CAS, dequeue only its
-> entry half with an 8-byte CAS. On riscv gcc and clang always call
-> libatomic for the 16-byte CAS, even with Zacas, and libatomic takes a
-> lock the native 8-byte CAS bypasses: items get lost and ring-stress
-> livelocks. Update the entry with a CAS of the whole cell on riscv, in
-> an arch header which is installed along with evl/ring_ptr.h.
+> From: Philippe Gerum <philippe.gerum@exail.com>
 >
-> Signed-off-by: Tobias Schaffner <tobias.schaffner@siemens.com>
+> Signed-off-by: Philippe Gerum <philippe.gerum@exail.com>
 > ---
->  evl/include/evl/ring_ptr.h                   | 20 ++++++++++--
->  evl/include/meson.build                       |  9 ++++++
->  evl/lib/arch/riscv/include/asm/evl/ring_ptr.h | 32 +++++++++++++++++++
->  3 files changed, 58 insertions(+), 3 deletions(-)
->  create mode 100644 evl/lib/arch/riscv/include/asm/evl/ring_ptr.h
 >
+> The LLM says: "__cant_migrate() lost its oob check in the v6.17 port". 
+> Let's restore it.
+>
+>  kernel/sched/core.c | 3 +++
+>  1 file changed, 3 insertions(+)
+>
+> diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+> index 919cb0e775143..74c457a3e3c18 100644
+> --- a/kernel/sched/core.c
+> +++ b/kernel/sched/core.c
+> @@ -9381,6 +9381,9 @@ void __cant_migrate(const char *file, int line)
+>  {
+>  	static unsigned long prev_jiffy;
+>  
+> +	if (irqs_pipelined() && (running_oob() || hard_irqs_disabled()))
+> +		return;
+> +
+>  	if (irqs_disabled())
+>  		return;
 
-My CI says this patch does work and fixes the bug in the current
-implementation.
-
-However, this uncovered a more general issue with ring_ptr: because C11
-has no portable way to do a double-word CAS, on most 64bit archs
-compilers may call libatomic instead (arm32 inlines instead).  On riscv
-(always) and on arm64 with gcc 12's libatomic (AFAICT, most likely
-earlier as well), libatomic uses a regular pthread mutex under the hood
-to make it atomic, which is obviously a no-go in a dual kernel context.
-
-I don't fancy going for asm helpers all over the place to work around
-this, especially since this would not fix the issue with riscv64 CPUs
-lacking Zacas support anyway, and we cannot detect such support at build
-time either.
-
-So we are left with two options: drop ring_ptr (the sole dword CAS user)
-entirely, or emulate it over a couple of rings, with the pointer being
-the payload. I'm inclined to go for emulation ATM.
+Applied to {dovetail, evl}-7.x. Thanks.
 
 -- 
 Philippe.
