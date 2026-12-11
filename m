@@ -1,11 +1,11 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.49
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.48
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797001257;
-	b=ci/QfLhS42RuWA+PHRal5JopyNizLvp86W6MqDkajxOm2XnGtfCfTVVmTmwufhNva0Jm
-	 /y4oCAPAFc/tlh8d1gI7Rf6sTjF3PnbahwXUifC/WlepNE1WU+XiUZhNEUlaVqTKMPeM4
-	 IZ0UYfqYBwcL7j5hqwxe41Bjig6XiE9IivDjgRtRkU6cUCksAVjnLl7VYV03gCdZUIbNz
-	 YiOy17+xsnhoEEKh2x+sMBDN0pTo53JkIjB7Je7IDCCBkm1O98O5UwzPPkTg7/ydSoTvT
-	 VDhNu7QA+7MqWOWptSwlrzfrg+JRK5nJMt6LVAVcCHThiDRsVa/R+KfcIwNeibDiVXQ==
+	b=JJp7RH6z28TofR5RsERuh/sBnK+bl1drYJNRLOxjQ3SAiBHQMpfrF8d/f6K0SS+/VF5x
+	 H2V+VFaVSThaC59Fh76qywG7dMqwqFJd4ry+y93x4hMdlls3N6X42/FzVxVVZjuYJcpKU
+	 VoTr1RLhwMAiQ9fGOb6kwWQBFruEF1hTu8QLn36IIn4UPFkswIOLBUU4VRdPJvAuomD78
+	 MWj0Q0bsVBIx+8lfev+dYLz9b9E3GBpQ91TSer6147MqjCsEMwQheE+oOZ4mXm1yblqF/
+	 7ueexoFqtEfLsahoJfthf/RcC012XAkJQgO7qur6xxnIuAbHPS5aeYBJe0V34JrAyVQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797001257;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
@@ -26,60 +26,60 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=6jl/QOH6O8oMDdfEKwgof7vo8VIxMWwViSmA+7vP4bs=;
-	b=1LE1g6wCQP+/4lQM3GbXq/+zpgNQ+mxt3aWqf+PdfWjhhkm65bYJh4nzk46nnIBuxOsD
-	 W0WpOHAqGafjT+7Kp9g8K4OYpyH74ewv+DdVSzbeys7C8RI6aAnle0fQHZHG0+shJqopa
-	 5HGSZvG1xcehu7E/ygsU2gprv8t2+GHTTHIx5EWWLCw873/lP27DJbkgSwU3NEiekL4EA
-	 CslIftvEWKAy4r7s/z8zVadWzw8Flcq+BDQW70ryJXTMpZQue6gwuHTm/sL2nUqVnlwCA
-	 7ddSKLVUsOkB04FDah5ETUovcxyxHYKzzFiqhhcSf/kDETuBCh7pihrb961ld2W9PdQ==
+	bh=YYaYzRjHlYiAJPlGQcjN66zt7ZV5mgMUisq2xzF2ggg=;
+	b=KyRP1IFnHE8obhh3DtH/EI4wgdfx1A/GgVbpKE/ufHsp0AiW6Bn2BM2pi61AmmhV9Np4
+	 RIC6stEHfAqmuVdsgA5SLhOOF+dlzFr/VboC8owj38lWLbE+DlBmaVLNkeTbv/LTNxXtx
+	 8MkkFLWBdcEKpDqmi+y9/KIiGJ5Weg5wPBQxiPFzgHF9qPU0GcK1yND9rg3bycBuyxywd
+	 v9LJ/4mfOIBeQiovMrwLiHfmj/hubE+3TIRBH+4vjycmH/LzOWkLgl7a506yJgqQEkYi8
+	 FMPag+fA5YioseD1gT+H6EjQ8v9BDX/58zjnIL0dIrZ7h0v6267tRjjTyPE77Fe/5xw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=siemens.com;
 	spf=pass smtp.mailfrom=siemens.com;
-	dkim=pass header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=B9Wsppl2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.49
-Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011049.outbound.protection.outlook.com [52.101.65.49])
+	dkim=pass header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=PVoc1WT9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.48
+Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013048.outbound.protection.outlook.com [52.101.83.48])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8203A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0DAF606A31A
 	for <xenomai@lists.linux.dev>; Fri, 11 Dec 2026 15:00:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8203A606A31D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0DAF606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=siemens.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=B9Wsppl2
+	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=PVoc1WT9
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dbf8wRUAX5F/9P/4/vTEZJgJf7ixp7UwiB7gQsng/KoFH2oLcVnr0fY7ICepoeD4Yf5fO1evOcT8bNH0D4rvS61/W4YvFSZ42qJJWs3W8d1cq32SLl6usyqtlidvNIIR7R9R6YLGaEkZbCJeztTYVTr0fdI6TwJBPjo+Osg8iS5hFZXYqt3sIeaXkSt6FDJO7dGdXDZmZcRZZ6+5XngPv748Q5195OvPP+CgdjS9pNdq7icD/tAlUZ1RBd/U4NP1+wFwpxI0PT7+bRW4stO8mPwaJbKawfO5euxowMCeJqKkJM0xewgfrUrKxdBoCmi7on1YPw+U+B9Lzoy6UMzHPQ==
+ b=RUff3ncKkDiJczP68DGo2Yr7SUgEMqmO1x7brd5kFrbulsL9bJTHn6iUdGKA6KvCnEJ1SSJAEEs13a/OX/BTWMU1XBZ4IzodA0eeDX4QtysmQr7FDNXiz3QhVsD166Sxv6NR5m4cfWq9U+zvh6oZLUXkxkrmfmZfxqTNJC8EE84I/0E7B7T3kHeAhagnAiOJIuuf/Zk3aOT9JLVpXWaW3Q0/RlLcoS+93AKGZpduMV1avC+FeDlrPDpfx8gaJzcKl18XlFe+BUmO0Qe2z4UBS4gNUVxKXFYr+UkpzEJ7GRBmF34kkybx77hF78YvdxhIfSuAW/w+m6LAVaQ95gfxyw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=6jl/QOH6O8oMDdfEKwgof7vo8VIxMWwViSmA+7vP4bs=;
- b=wpmAG7sK3FNzo7ZYDxc1CqK4xbzcjTb10oziDcBBDoNMOLKCf6UisnJwClAeanMSc3/ZhkPGF/rFxjWyFc46aaqKiNs4jychpD72NIq4bvtuFDE9X0FBmZZ4jSyp2IJvkJeLIdtDA6wow70Q6OjywWOokyPIlYcxJpFJpIvOffXhzYiEiIsHxbh2Nz0xzMq1Hl6mF7+bsHY07jw5k1iVHR5dNXI89WlR6y0MSfDnc07g7gxKMDsmQ5kzLQPhhcIxbf2zqvXmIXqc7/mB72uE8qYlQvKWMoRzVxCPzU9obcd6tD86HjehjnUq5l7yZdXrj0YBuZtM/hqmae+1M7LxxA==
+ bh=YYaYzRjHlYiAJPlGQcjN66zt7ZV5mgMUisq2xzF2ggg=;
+ b=mkyRlHiO4GFaBx2MnNkKmENdcv4s2YZJp6a3DBvydv9t8g1h2pASge7XqQTtrW67pUZ3/LE5W5IMkswVANpPhT8WxmSnNn/kUdRpOK73MHAVE8xpl1vy4ZxfQ5Bry76iWJFORLU+fUbxkeKtVrLkWZCYKZV77yZmlVIaBvrTL9tmeYLcREOCqxM6bf++Ad7AScLPNeq+uyWMszYRTa/vs2pNRy/cJ3/J+ZtX/PGD+lST7xvh77DhbMEQ38E6aVuD5wUZ7YLs4uaMWOqH+mTZn/6cNtj68XJ4ojyGUvJVZXkCz43cLo7zKhCMFj1xM+0YeqrV6Gin2K94YxcsLxt4Yw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=siemens.com; dmarc=pass action=none header.from=siemens.com;
  dkim=pass header.d=siemens.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=siemens.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=6jl/QOH6O8oMDdfEKwgof7vo8VIxMWwViSmA+7vP4bs=;
- b=B9Wsppl2T66FroWNSENk2g+JefJfAQDFj3ABhm1dydB/s8j4A0sj6fWFg55dnw+z4tkOdgxzm4RjD4edaTkIzou/1lgCZFdmuDt4XUjNJR5QPjmDJ/hPUR2136JaRaGQ0S5kcSsQOpTF5u9N5QDhacObO6GeMznfhN0vlN+hHY8Nqehd1k+H9uGPUsTnRDcuEBr5TTI2UaZAxNubVh0JBqrRkVQKMkj3Ui5m72CZ4pNrGf4sKi+3oQ6KQAFCz650cGvfKlc8SQRuMg4jrzzV30c1ksBBLbUCoykbQZzmdL1HGRYKydZBo+ZGz+v4wbtNmh2etyjNwrT3we95lYuTdw==
+ bh=YYaYzRjHlYiAJPlGQcjN66zt7ZV5mgMUisq2xzF2ggg=;
+ b=PVoc1WT9DnXAX1SwOlx4r2mdH3qyTMfV/qdqqjByj3OMlftscrCJfXySoq+8OrgrVoswPjFx96X/4frnBKmvc4gkvr/p4SN4C/Qomsx6ONMS0amjut9PouOUthNOvFY6g+TmEO12Zn9uCgHo1T0ao0joLWUG/B9pWbMJScI/9DxD1E0D/BYSu/BwDPhy8bfPQHZXQj8wGq6lNtY5UU57FpROamI2zZVk88gdNzMrfcgdVSAHyVCDrAfK/t/juQE1D91aavPvPwsT9zB3qJbtvIfTIEliL5WGaky31kdbV2JROn4oGAyrUDJ4i55JZUW7/yUMia3JUMfacXkelDJKeg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=siemens.com;
 Received: from AM9PR10MB4992.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:3dd::5)
- by DU4PR10MB8513.EURPRD10.PROD.OUTLOOK.COM with HTTP via P2P; Fri, 11 Dec
- 2026 15:00:54 +0000
+ by AS2PR10MB6709.EURPRD10.PROD.OUTLOOK.COM with HTTP via P2P; Fri, 11 Dec
+ 2026 15:00:53 +0000
 Received: from AM9PR10MB4992.EURPRD10.PROD.OUTLOOK.COM
  ([fe80::5f49:b0e9:d295:22d8]) by AM9PR10MB4992.EURPRD10.PROD.OUTLOOK.COM
  ([fe80::5f49:b0e9:d295:22d8%6]) with mapi id 15.21.0731.000; Fri, 11 Dec 2026
- 15:00:54 +0000
+ 15:00:53 +0000
 From: Tobias Schaffner <tobias.schaffner@siemens.com>
 To: xenomai@lists.linux.dev
 Cc: Tobias Schaffner <tobias.schaffner@siemens.com>,
 	jan.kiszka@siemens.com,
 	rpm@xenomai.org
-Subject: [RFC PATCH dovetail v3 3/7] rv: add dovetail container and offstage monitor
-Date: Fri, 11 Dec 2026 16:01:02 +0100
-Message-ID: <4208ec47f6ae72fc1bdab237865761602409d6e3.1796046828.git.tobias.schaffner@siemens.com>
+Subject: [RFC PATCH dovetail v3 2/7] dovetail: trace stage switches
+Date: Fri, 11 Dec 2026 16:01:01 +0100
+Message-ID: <9312f01d44dad57a6d7bad56614081394d499368.1796046828.git.tobias.schaffner@siemens.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1796046828.git.tobias.schaffner@siemens.com>
 References: <cover.1796046828.git.tobias.schaffner@siemens.com>
@@ -97,575 +97,172 @@ List-Unsubscribe: <mailto:xenomai+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:xenomai+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM9PR10MB4992:EE_|DU4PR10MB8513:EE_
+X-MS-TrafficTypeDiagnostic: AM9PR10MB4992:EE_|AS2PR10MB6709:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: c4895ca3-cfd1-496d-b4e5-bbd9cb1cd0e6
-request-id: 80b876a6-30fb-4b20-5f68-08df579789de
-X-MS-Office365-Filtering-Correlation-Id: 80b876a6-30fb-4b20-5f68-08df579789de
+client-request-id: 60f9dbda-d3fb-488a-97b5-ddb853c0b8f9
+request-id: dfa2a062-d758-44d7-a69b-08df57978999
+X-MS-Office365-Filtering-Correlation-Id: dfa2a062-d758-44d7-a69b-08df57978999
 X-MS-Exchange-AtpMessageProperties: SA
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|10070799003|366016|23010399003|1800799024|376014|56012099006|11063799006|6133799003|22082099003|18002099003|55112099003|10067099003|261026140227099003|261026121527099003|261028144727099003|261021123027099003|261009221227099003|261009223027099003|261021121427099003|261022105027099003|261022075727099003|261102123227099003;
+	BCL:0;ARA:13230040|10070799003|376014|1800799024|366016|23010399003|11063799006|261009223027099003|55112099003|18002099003|22082099003|56012099006|261026121527099003|261021121427099003|261022105027099003|261102123227099003|261022075727099003|261026140227099003|261028144727099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	GElxTs1cwprMjwKqMoqV4BDsJmzgim36qoG5B+2SMXE4mioupmcnfEuusFxEIw5BVZgs2lJgN0wsupSBzQyQf0C62OagtrZlf+hEtOLUNTARb2qcSCvz+GApCAoRRLw4+rXCQDORdRWGJM4A9YCGruLKdK+inJGlY/t4I34RHFy/7dHnH792tvpmnekLz3fiEF8Ig7LE3+Xt1RPsvBVvVB7CbhZNvuM27wlpJoAr0bRPRG1RcvYDbakpIB3ZWq/ElvhJKB8UKBlYvnGdrcTe+rgnxWaLdBrsn379VWFWrF4BlIGZG7AL496D8ceqP/d8Zr0eTVtBuiS8X8+a8syFlVQX0FLDhP/8Cd319svF4l7fvfcokwT0RvUmyDvZ3SjnqzQokkOnWiAYZy2rjQYBYSpj1/U1ZzKSVHi1/C/FXAOd6MIh6mSw1iczAScWqEr+o2fYZO2hPIHjccQBPsOgzOIJkvDGcWh7ZTkPuTzl932XoRyLKUIOXlUNuKosQnHnnTQHhqicmOKsEwoOZfHOlGn+xRe5VNCXq1LQFs+i+rd7n3+Lg6g4xXNjLVlmxfYM3bbMys8Ob0AiXoYGrfAVbLhcU6eu6zwDVbw5m33aoAwNUPpYE8wXqZZIX8jPz/t4Ch/sqUrg5V4FucqzFV8UE62rKg+4N3DqgxAuKcWnPl4=
+	XPIa89s3UGyHPXYEcm35+FQMJiH+UxrveOTV9Qgyiu56d5HPwd07N8go3t09fBgDiu0wULaFF7W9U6DZqytRnLpxVU7fP9caJls16TpZ2P384tP4m+eDoUp2MMb5/4dqPQJELeavhQX1lr5hmRw8xQnXfVnjIlv3vsF2Xby7r27fIJ1m1dqYhoQBjX/A68u+BcruqxvYhHx/rikpRRJNnteu9igha4uBdkkAa1On6k6Sd3ap41d4U5xwd/Jm0xiDSMciOR3aUVH6m5ZFPjZasjKcoceqqB+3JJwdSrMOG8s0ako9NKIKE7nyaxLOjbsnev+QZbvkZ9lC5sfsQYlMccdcsk0B2dnS2wZGIQmSc/RKHh4hqY0LZOWUb5AIGAB4Ap123B4ktOsumvFfQ+SrRRH6S5LCEqvhqlwTvkcF8kolFYPPJdmZFY+yYNqw/efXUQ6WFJ2oyRDGTWIT+1pzGruLmFI0Pyt+H+cDhT5g3iEKKF5yBfzCPweO/QjqE9byLW7Mq2+lGPq2cGc+Koqx33Z+OnKLG7VZTHEnAq9taFb1LXI3j+hxNwT+x7j8FOgHWaXECJ5lRPaVo5gGXc+Tk/nSQrMLfcbK9AKS0nhkLavaM64zzG6Hvu9tQqmCjO2C4551Lx4c+XZwL2VaIIt4svlsY43b0CExHhV1gi83nco=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(366016)(23010399003)(1800799024)(376014)(56012099006)(11063799006)(6133799003)(22082099003)(18002099003)(55112099003)(10067099003)(261026140227099003)(261026121527099003)(261028144727099003)(261021123027099003)(261009221227099003)(261009223027099003)(261021121427099003)(261022105027099003)(261022075727099003)(261102123227099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(376014)(1800799024)(366016)(23010399003)(11063799006)(261009223027099003)(55112099003)(18002099003)(22082099003)(56012099006)(261026121527099003)(261021121427099003)(261022105027099003)(261102123227099003)(261022075727099003)(261026140227099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?rycGv3MXnlyaUeNGJQiu8xsop9Ck0TkC2xqchWBRwipg2nX20mxGh0YehJdv?=
- =?us-ascii?Q?+NfLUyMSTQMeRb1jaNv4U9RAC1WBfHowIEKflf0Pgx0tUf9Rx6gFX7mcW/v4?=
- =?us-ascii?Q?JOw0+wyWijhNWlw+/rIpgnYz6DKkCVR47vSKST4diL3Y1Wj8SeF1wpf36V3f?=
- =?us-ascii?Q?Vf+9QTomrhedw/nsBtSbNpQb/v69NspZ36fPMJyLumm5mCPtqF2BRUvUZ+Yn?=
- =?us-ascii?Q?NlrGzqtLwp1MrJveMs5o2rUpK/eui6U7URP79CmM6jSB/RDW21OJ+RlnfcZM?=
- =?us-ascii?Q?zx9F9V8OQn5qFud1rJOsJnlyhEzQDQzB9jROCZaoQ3syKCjWuu5rCM2YC6AL?=
- =?us-ascii?Q?DzzFV4Z+WKy0pkZRGDYNQ7NwqF+xa1/b35J8PN8PlzHQ9krJDvG1eC5IM5eH?=
- =?us-ascii?Q?HBplv3mZAa3/XvnbHIVLCTuSB9k1VMdcFen6NmiVTuws3NvZ/KOrd0LdqGVj?=
- =?us-ascii?Q?jie2kKrPE0x2r3Q7TjlqaG6ZjTOJT7MV3jMWHK8zFcZmR0tysqf7Z1tsVcmQ?=
- =?us-ascii?Q?HszMt40KE+oPZ3PC9IKnZEKB/QaxgqSRtuaoPRUYEqb6J3ZjVuZf/kFyDNHG?=
- =?us-ascii?Q?SXe20Ih83ptaDbwXvqv/8XvUjX8/OF4CvnGN6fU/Tf2dKWuZnKXatX0rso16?=
- =?us-ascii?Q?ZGSOEgENAniFFPAdFW7+ISDMvizGtSr29DSIsaBWyzxZBBwAzpT9ILi3gZ6O?=
- =?us-ascii?Q?/VKg9OEdmBD/0ILTa1ZW7mkOsZ3uKA064BWj0Gm2JM9cpBf5PONHzB3PrXw+?=
- =?us-ascii?Q?MLCD+WqTCmVFiZw2/aeyBlLqiZz0DZW7vRXetsOmA9HcEL2hCxEwymTrDjC3?=
- =?us-ascii?Q?ObSZMkR3XE3C06gHKAruGYZ4JPXJ18SMvKaxRi9pt3nuXFEB09Sw9JW9dsv8?=
- =?us-ascii?Q?q6W2hGGdMRk9XFyFbop5IvbMvHlUrweQprKMm1VnuC+1De8JAYAszd+L2+Ob?=
- =?us-ascii?Q?26aY7y799e0Uu94bWJA+MON9hvytWxVJ7Q6B3HECjxqA+TDeLxAg1NySjyEz?=
- =?us-ascii?Q?nvtL4g89f+5gM0zx5WuaipesXEmKRtGj/Blh/xwicTgmORfn1hilOuWrqPpy?=
- =?us-ascii?Q?NxgVesJcV5Br2XLvp7hP6aRW9D+QNqGL1pJCIH17ri737tPFXLEcyaHo29jv?=
- =?us-ascii?Q?Lr+BtLIwE+uksKxT8Pf6Azg38advKdjx50xE5C4PSCjoynarPTWjZavuAKWf?=
- =?us-ascii?Q?Ga+Hf4CpJEvLBR87AaV5ab8ufx1N0UTsg51kpNKnMS/rxCNC1/Pjk4luIaR5?=
- =?us-ascii?Q?GXdfE5H7oHHSc7vEUxJF8RYh6GyNbbCUAiNGMqn2sD/9PSGqYahRddLcZXva?=
- =?us-ascii?Q?CWN2ZWkL9q7qvD/3birDHdVWtxMmsKHnxItEtUgc4QCec05GPYcpo4Tqt21b?=
- =?us-ascii?Q?lQvXAQhCAl/Ak0R+JHCNwUPG5YFVRNmgfe/B3iCLmIjTfgPn0plQmZdMeKfQ?=
- =?us-ascii?Q?XprzafZ8tJMtCsg/UKweCi6yDRRCzTDMgx7uWbqbBg1P+Jp9/LPLv4rhKo76?=
- =?us-ascii?Q?5OoDurhwJJmT6HeCMYl+cENRAfTQu1lnuCQccMS5QQja6pstP94QWxKVHF+z?=
- =?us-ascii?Q?gjmYi7lRKKXQuLS2kj7dzY4ENmbBVZvrwDJIPSUhxio1QsEQbyyLuHcnVYkW?=
- =?us-ascii?Q?bJPeq673KCmAJ6KBBJoVrk1oe+9E0xOFerFzzylfMI3Q3FduMt3GdzmvrCMb?=
- =?us-ascii?Q?BJJcppP1DAu+tnmGWqJ4cR/tVHHVSwIBvTIfDKDDNmIOdnK3XrZ0mOrUXW0T?=
- =?us-ascii?Q?aiQt5+LCxRlWnNvFX22jK0kA5ij5IKIwzqynIUH9IGjOnRLojUJAAtNC5/M2?=
-X-MS-Exchange-AntiSpam-MessageData-1: Q4RUu6LiEZvOHzCv6knP9Jh18cy8EQjpF1M=
+	=?us-ascii?Q?Pr7vFCIRfYjGYmXHkdNNarcEMlkx18QvY49fYkSIoV2iYvWbnhV8yHK9EoVi?=
+ =?us-ascii?Q?3DNoZ23up4i7AbySRlHFShVQcVx0Xq3sSc3Nm6mVnFKgd5xuYJZEMRJIPOTW?=
+ =?us-ascii?Q?ZLM70FTr0CRFlMSgotlNBtaGsTvcDjAkUp/thJCtPYg1ZqYHQC0j74cqtVDH?=
+ =?us-ascii?Q?pMZ1iUFEcF0GwWQuvQH22GQ/OpNx7IHUO/9488uw8qJ0kwcu320uPZ8e1RqV?=
+ =?us-ascii?Q?utmFHF8PvZnhW1e21wPY8/qng210XfVkgRRSSez4c1023GVlpr/nctsc5x0S?=
+ =?us-ascii?Q?g7Vl/TW9ZEoK2sPOOknLDh9+XzsLECFJK/9uFBa+tF1SP1iVqt4QE3eAE5N4?=
+ =?us-ascii?Q?dPu5agU5Lr9XuqfD1DN2SWKnnlJmLPhkx3lExxKs7Zsed15m/AHzxkNWMOKg?=
+ =?us-ascii?Q?3gfNhmdpM4QL+2b0el/uaXEAomtG6foTlSgLwVkE8+j7ATkIfuRGfaI0JNYY?=
+ =?us-ascii?Q?RuhD3qVYCYg/XeOL8etCuB7HcFmP+AqAg4RlIMmjdtLU5F3na/5TuB+FTDET?=
+ =?us-ascii?Q?EzutUgaGg6p/EcZqNBk12Ft0rOt+GlQJRo1mkmy/jLnj55atJDoQnWLjnMS3?=
+ =?us-ascii?Q?ECykuy+chrQpzoybrTipvOFhIC5QGgDzIX9D9TtbiQAG+Zr85iPGK0+Y4IIf?=
+ =?us-ascii?Q?o8T2NlY4dIUFKA6H30ucjpF/b+sFw95CnItyZe797DmqOLU9ZaA6XnEw3TJd?=
+ =?us-ascii?Q?LL0/zvaby6r9HCRcorNMeACYiKpZB/I463F009LSP8qiXb5hS2s5ux2OVlYK?=
+ =?us-ascii?Q?n9b7Hk28FAkZwhPCLudwZyBjXIBn9A5x1rg4fWXw8hnRvpAwR0kCZMJVQLBN?=
+ =?us-ascii?Q?55xqTjJVXLZr0xc8A6BOygukPDJTTTXI0cwDUREMJ6Kvihj0TlPkQbbo4vHZ?=
+ =?us-ascii?Q?1jbcXMtrQ3ki+AhlXn3W6kuz+59oh5p/dg5AUa9bCXEl8zIK2XQjrDT+9Ns0?=
+ =?us-ascii?Q?uzUhaIe6OcK/85i+VGXILBWZM56HnLNlNGKmLNaRBvdghzBqWjYCXl6EIfFp?=
+ =?us-ascii?Q?fDKj12jDMepMMjxjUF4oFSdq3uPt7SoiuMDzOTtartuTJGjU8zcp8CNAYSLk?=
+ =?us-ascii?Q?rR7jyFsC5QDI4A2oEmuYmtgyuukpghl8BAKxepXon8+efAfWX3O8Y8XG1fKB?=
+ =?us-ascii?Q?PLB2hhz5c5+UvgU8eKFVAAvfxxddEm0siksDWBWkpJyY1NjCzdrSDM4m76vz?=
+ =?us-ascii?Q?0T7Q6c/S2XqTkzjHm+Ni/MWTssxi7WfpxogjWGj6JGkRNHaSW83GK93I9NPH?=
+ =?us-ascii?Q?cNbc+5pnF6jTvG/9jKU1vmcydMv5EZLmh0cfACQLYr8usRkYCRch0lM61NgS?=
+ =?us-ascii?Q?IoG4WZIL03TXUPYk6HNGVXuKYB8oCi5RTgX6gxGlAbKDSO2DeNIRtwr9+bVA?=
+ =?us-ascii?Q?Pf8wdHdZPOiBNvFpVhZjQp4Hxh0f4MOk5Lig+/+qOE9bQmF7xBPq99ewjjOX?=
+ =?us-ascii?Q?vL+pjnoTgZunkGTgMP1K3yDT1FrrvICNbZXvcHIP+IHaemZsX+vE+eYlOR7k?=
+ =?us-ascii?Q?Sqof2K7Trm5WCWZYx9iY/K0vMfT7b0qJXg5OrrApinjwsrYZ2OcpCvYE4Flt?=
+ =?us-ascii?Q?HUA32pyrMHxBum3ucU3y335A4HtvbK8EBx+t+Y6nDzNnLACs7NrH6VxVGiwU?=
+ =?us-ascii?Q?KwSDgJb7FbjijpGtNcyPIBK047tneTjcXXsjWjdELXjnGlmh5y3Unq/0fNia?=
+ =?us-ascii?Q?QwoOpVM8H+45HV8Kvcj2tD/LG9ca4T3MaIeyjYQBAgqx/GxBw5MM6WdNZT0v?=
+ =?us-ascii?Q?VQaOp/lBrsqZy2mI5V7Wb3yUjSQ2Og+06FZv/N880ScQpLJIsgixA2LJMoOi?=
+X-MS-Exchange-AntiSpam-MessageData-1: yYUVHHK4j/rCDNIW8WlL1xIqtvs+rVZ076Y=
 X-OriginatorOrg: siemens.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 80b876a6-30fb-4b20-5f68-08df579789de
+X-MS-Exchange-CrossTenant-Network-Message-Id: dfa2a062-d758-44d7-a69b-08df57978999
 X-MS-Exchange-CrossTenant-AuthSource: AM9PR10MB4992.EURPRD10.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 15:00:47.6335
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 15:00:47.1455
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 38ae3bcd-9579-4fd4-adda-b42e1495d55a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Hdte8GjH9lEWgbIMAxlw+Ri4MkbZhsf0uX1+PSPShJ7ZWh99o8FWVQM4nSxJfOz3o34/U0D+AODTeOl+j1PRQhX08UMTmuEiURlqZdqHw0Q=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU4PR10MB8513
+X-MS-Exchange-CrossTenant-UserPrincipalName: yBUf6QonrzIsgJU2tuTo5wa0TiEZ6tTGZSj/lXXPEHeJ0CCTHcvYPPBTi6vZDKwvQBK67eF4vdX4aJwjAHwsKRt1vaGHzHj/hdMGgDhB0vw=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS2PR10MB6709
 
-Add a container for monitors verifying the interaction between Dovetail
-and the companion core, and CONFIG_RV_DOVETAIL to enable it with RV.
-
-Add the offstage monitor checking that Linux neither schedules a task
-nor lets it signal itself while it runs out-of-band.
+Add tracepoints for a task leaving the in-band and the out-of-band stage,
+for use by the Dovetail RV monitors.
 
 Signed-off-by: Tobias Schaffner <tobias.schaffner@siemens.com>
 ---
- Documentation/trace/rv/index.rst              |   1 +
- Documentation/trace/rv/monitor_dovetail.rst   |  64 ++++++++++
- kernel/Kconfig.dovetail                       |  14 +++
- kernel/trace/rv/Kconfig                       |   3 +
- kernel/trace/rv/Makefile                      |   2 +
- kernel/trace/rv/monitors/dovetail/Kconfig     |  13 ++
- kernel/trace/rv/monitors/dovetail/dovetail.c  |  41 +++++++
- kernel/trace/rv/monitors/dovetail/dovetail.h  |   3 +
- kernel/trace/rv/monitors/offstage/Kconfig     |  15 +++
- kernel/trace/rv/monitors/offstage/offstage.c  | 114 ++++++++++++++++++
- kernel/trace/rv/monitors/offstage/offstage.h  |  61 ++++++++++
- .../rv/monitors/offstage/offstage_trace.h     |  15 +++
- kernel/trace/rv/rv_trace.h                    |   1 +
- tools/verification/models/offstage.dot        |  14 +++
- 14 files changed, 361 insertions(+)
- create mode 100644 Documentation/trace/rv/monitor_dovetail.rst
- create mode 100644 kernel/trace/rv/monitors/dovetail/Kconfig
- create mode 100644 kernel/trace/rv/monitors/dovetail/dovetail.c
- create mode 100644 kernel/trace/rv/monitors/dovetail/dovetail.h
- create mode 100644 kernel/trace/rv/monitors/offstage/Kconfig
- create mode 100644 kernel/trace/rv/monitors/offstage/offstage.c
- create mode 100644 kernel/trace/rv/monitors/offstage/offstage.h
- create mode 100644 kernel/trace/rv/monitors/offstage/offstage_trace.h
- create mode 100644 tools/verification/models/offstage.dot
+ include/linux/dovetail.h        |  6 ++++++
+ include/trace/events/dovetail.h | 23 +++++++++++++++++++++++
+ kernel/dovetail.c               |  8 ++++++++
+ kernel/sched/core.c             |  3 +++
+ 4 files changed, 40 insertions(+)
+ create mode 100644 include/trace/events/dovetail.h
 
-diff --git a/Documentation/trace/rv/index.rst b/Documentation/trace/rv/index.rst
-index 29769f06bb0f..8e2b4a270670 100644
---- a/Documentation/trace/rv/index.rst
-+++ b/Documentation/trace/rv/index.rst
-@@ -14,6 +14,7 @@ Runtime Verification
-    da_monitor_instrumentation.rst
-    monitor_wip.rst
-    monitor_wwnr.rst
-+   monitor_dovetail.rst
-    monitor_sched.rst
-    monitor_rtapp.rst
-    monitor_stall.rst
-diff --git a/Documentation/trace/rv/monitor_dovetail.rst b/Documentation/trace/rv/monitor_dovetail.rst
-new file mode 100644
-index 000000000000..e46cd0ab0b8d
---- /dev/null
-+++ b/Documentation/trace/rv/monitor_dovetail.rst
-@@ -0,0 +1,64 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+
-+Dovetail monitors
-+=================
-+
-+- Name: dovetail
-+- Type: container for multiple monitors
-+- Author: Tobias Schaffner <tobias.schaffner@siemens.com>
-+
-+Description
-+-----------
-+
-+Dovetail runs a task either on the in-band stage, scheduled by Linux, or on
-+the out-of-band stage, scheduled by a companion core. The monitors in this
-+container check the contract between Dovetail and the companion core. They
-+are per-task monitors fed by Dovetail and generic tracepoints only, meant for
-+validation: while enabled, they add work to out-of-band hot paths.
-+``CONFIG_RV_DOVETAIL`` enables them with RV and the printk reactor.
-+
-+The Dovetail tracepoints fire in the context given here, so their probes must
-+be safe there:
-+
-+==========================  ======  ============================================
-+Tracepoint                  Stage   Context
-+==========================  ======  ============================================
-+dovetail_leave_inband_tp    oob     after a successful switch; oob stage
-+                                    stalled, hard IRQs off, the core may hold
-+                                    its runqueue lock
-+dovetail_leave_oob_tp       oob     before the switch to in-band, in the core
-+==========================  ======  ============================================
-+
-+Monitor offstage
-+++++++++++++++++
-+
-+Linux leaves a task alone while it runs out-of-band: it neither schedules
-+it nor runs signal code for it, as a trap handler raising a signal before
-+the companion core demoted the task would::
-+
-+                 sched_in
-+                 signal_self    leave_inband
-+                  +--+  ----------------> +-----+
-+                  |  v                    |     |
-+                 +--------+               | oob |
-+                 | inband |               |     |
-+                 +--------+ <------------ +-----+
-+                              leave_oob
-+
-+``sched_in`` is a ``sched_switch`` to the task, ``signal_self`` a
-+``signal_generate`` by the task for itself.
-+
-+Usage
-+-----
-+
-+::
-+
-+  # cd /sys/kernel/tracing/rv
-+  # echo printk > monitors/dovetail/reactors
-+  # echo 1 > monitors/dovetail/enable
-+  # cat enabled_monitors
-+  dovetail
-+  dovetail:offstage
-+
-+Violations are reported by the selected reactor and as ``error_*`` events in
-+``events/rv``. The models are in ``tools/verification/models/``.
-diff --git a/kernel/Kconfig.dovetail b/kernel/Kconfig.dovetail
-index 29c46e06e435..26478d9112d9 100644
---- a/kernel/Kconfig.dovetail
-+++ b/kernel/Kconfig.dovetail
-@@ -18,6 +18,20 @@ config DOVETAIL
- 	  running a high-priority software core on the out-of-band
- 	  pipeline stage (aka "dual kernel" configuration).
+diff --git a/include/linux/dovetail.h b/include/linux/dovetail.h
+index 127d7a680cc7..a78c2c1662b9 100644
+--- a/include/linux/dovetail.h
++++ b/include/linux/dovetail.h
+@@ -18,6 +18,7 @@ struct files_struct;
+ #include <linux/mm.h>
+ #include <linux/thread_info.h>
+ #include <linux/irqstage.h>
++#include <linux/tracepoint-defs.h>
+ #include <uapi/asm-generic/dovetail.h>
+ #include <asm/dovetail.h>
  
-+config RV_DOVETAIL
-+	bool "Runtime verification of the Dovetail interface"
-+	depends on DOVETAIL
-+	select RV
-+	select RV_REACTORS
-+	select RV_REACT_PRINTK
-+	select RV_MON_DOVETAIL
-+	help
-+	  Enable the runtime verification monitors checking the contract
-+	  between Dovetail and the companion core, with the printk reactor.
-+
-+	  For further information, see:
-+	    Documentation/trace/rv/monitor_dovetail.rst
-+
- config DOVETAIL_LEGACY_SYSCALL_RANGE
-        depends on DOVETAIL
-        def_bool y
-diff --git a/kernel/trace/rv/Kconfig b/kernel/trace/rv/Kconfig
-index 3884b14df375..3f43cdfcbb32 100644
---- a/kernel/trace/rv/Kconfig
-+++ b/kernel/trace/rv/Kconfig
-@@ -54,6 +54,7 @@ config RV_PER_TASK_MONITORS
- 	int "Maximum number of per-task monitor"
- 	depends on RV
- 	range 1 8
-+	default 3 if RV_DOVETAIL
- 	default 2
- 	help
- 	  This option configures the maximum number of per-task RV monitors that can run
-@@ -83,6 +84,8 @@ source "kernel/trace/rv/monitors/deadline/Kconfig"
- source "kernel/trace/rv/monitors/nomiss/Kconfig"
- # Add new deadline monitors here
+@@ -163,8 +164,13 @@ void dovetail_stop_altsched(void);
  
-+source "kernel/trace/rv/monitors/dovetail/Kconfig"
-+source "kernel/trace/rv/monitors/offstage/Kconfig"
- # Add new monitors here
+ __must_check int dovetail_leave_inband(void);
  
- config RV_REACTORS
-diff --git a/kernel/trace/rv/Makefile b/kernel/trace/rv/Makefile
-index 94498da35b37..a684b0c9af2f 100644
---- a/kernel/trace/rv/Makefile
-+++ b/kernel/trace/rv/Makefile
-@@ -20,6 +20,8 @@ obj-$(CONFIG_RV_MON_OPID) += monitors/opid/opid.o
- obj-$(CONFIG_RV_MON_STALL) += monitors/stall/stall.o
- obj-$(CONFIG_RV_MON_DEADLINE) += monitors/deadline/deadline.o
- obj-$(CONFIG_RV_MON_NOMISS) += monitors/nomiss/nomiss.o
-+obj-$(CONFIG_RV_MON_DOVETAIL) += monitors/dovetail/dovetail.o
-+obj-$(CONFIG_RV_MON_OFFSTAGE) += monitors/offstage/offstage.o
- # Add new monitors here
- obj-$(CONFIG_RV_REACTORS) += rv_reactors.o
- obj-$(CONFIG_RV_REACT_PRINTK) += reactor_printk.o
-diff --git a/kernel/trace/rv/monitors/dovetail/Kconfig b/kernel/trace/rv/monitors/dovetail/Kconfig
++DECLARE_TRACEPOINT(dovetail_leave_oob_tp);
++void __trace_dovetail_leave_oob(void);
++
+ static inline void dovetail_leave_oob(void)
+ {
++	if (tracepoint_enabled(dovetail_leave_oob_tp))
++		__trace_dovetail_leave_oob();
+ 	clear_thread_local_flags(_TLF_OOB|_TLF_OFFSTAGE);
+ 	clear_thread_flag(TIF_MAYDAY);
+ }
+diff --git a/include/trace/events/dovetail.h b/include/trace/events/dovetail.h
 new file mode 100644
-index 000000000000..59faf165d0ec
+index 000000000000..785a653252d3
 --- /dev/null
-+++ b/kernel/trace/rv/monitors/dovetail/Kconfig
-@@ -0,0 +1,13 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+#
-+config RV_MON_DOVETAIL
-+	depends on RV
-+	depends on DOVETAIL
-+	bool "dovetail monitor"
-+	help
-+	  Collection of per-task monitors checking that Dovetail and its
-+	  companion core keep their contract: stage switches, out-of-band
-+	  traps and signals. Enable this to enable all of them.
-+
-+	  For further information, see:
-+	    Documentation/trace/rv/monitor_dovetail.rst
-diff --git a/kernel/trace/rv/monitors/dovetail/dovetail.c b/kernel/trace/rv/monitors/dovetail/dovetail.c
-new file mode 100644
-index 000000000000..c14e37d0ff17
---- /dev/null
-+++ b/kernel/trace/rv/monitors/dovetail/dovetail.c
-@@ -0,0 +1,41 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * dovetail: container for the Dovetail monitors.
-+ *
-+ * Copyright (C) 2026 Siemens AG
-+ * Author: Tobias Schaffner <tobias.schaffner@siemens.com>
-+ */
-+#include <linux/kernel.h>
-+#include <linux/module.h>
-+#include <linux/init.h>
-+#include <linux/rv.h>
-+
-+#define MODULE_NAME "dovetail"
-+
-+#include "dovetail.h"
-+
-+struct rv_monitor rv_dovetail = {
-+	.name = "dovetail",
-+	.description = "container for the Dovetail monitors",
-+	.enable = NULL,
-+	.disable = NULL,
-+	.reset = NULL,
-+	.enabled = 0,
-+};
-+
-+static int __init register_dovetail(void)
-+{
-+	return rv_register_monitor(&rv_dovetail, NULL);
-+}
-+
-+static void __exit unregister_dovetail(void)
-+{
-+	rv_unregister_monitor(&rv_dovetail);
-+}
-+
-+module_init(register_dovetail);
-+module_exit(unregister_dovetail);
-+
-+MODULE_LICENSE("GPL");
-+MODULE_AUTHOR("Tobias Schaffner <tobias.schaffner@siemens.com>");
-+MODULE_DESCRIPTION("dovetail: container for the Dovetail monitors");
-diff --git a/kernel/trace/rv/monitors/dovetail/dovetail.h b/kernel/trace/rv/monitors/dovetail/dovetail.h
-new file mode 100644
-index 000000000000..279806cd8e00
---- /dev/null
-+++ b/kernel/trace/rv/monitors/dovetail/dovetail.h
-@@ -0,0 +1,3 @@
++++ b/include/trace/events/dovetail.h
+@@ -0,0 +1,23 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
++#undef TRACE_SYSTEM
++#define TRACE_SYSTEM dovetail
 +
-+extern struct rv_monitor rv_dovetail;
-diff --git a/kernel/trace/rv/monitors/offstage/Kconfig b/kernel/trace/rv/monitors/offstage/Kconfig
-new file mode 100644
-index 000000000000..2b9c6869b315
---- /dev/null
-+++ b/kernel/trace/rv/monitors/offstage/Kconfig
-@@ -0,0 +1,15 @@
-+# SPDX-License-Identifier: GPL-2.0-only
-+#
-+config RV_MON_OFFSTAGE
-+	depends on RV
-+	depends on RV_MON_DOVETAIL
-+	default y
-+	select DA_MON_EVENTS_ID
-+	bool "offstage monitor"
-+	help
-+	  Per-task monitor following which stage a dovetailed task runs on,
-+	  in-band or out-of-band. It reports a task that Linux schedules, or
-+	  that raises a signal on itself, while Dovetail has it out-of-band.
++#if !defined(_TRACE_DOVETAIL_H) || defined(TRACE_HEADER_MULTI_READ)
++#define _TRACE_DOVETAIL_H
 +
-+	  For further information, see:
-+	    Documentation/trace/rv/monitor_dovetail.rst
-diff --git a/kernel/trace/rv/monitors/offstage/offstage.c b/kernel/trace/rv/monitors/offstage/offstage.c
-new file mode 100644
-index 000000000000..940c5175e46d
---- /dev/null
-+++ b/kernel/trace/rv/monitors/offstage/offstage.c
-@@ -0,0 +1,114 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * offstage: Linux leaves a task alone while it is out-of-band.
-+ *
-+ * Copyright (C) 2026 Siemens AG
-+ * Author: Tobias Schaffner <tobias.schaffner@siemens.com>
-+ */
-+#include <linux/ftrace.h>
 +#include <linux/tracepoint.h>
-+#include <linux/kernel.h>
-+#include <linux/module.h>
-+#include <linux/init.h>
-+#include <linux/rv.h>
-+#include <linux/dovetail.h>
-+#include <rv/instrumentation.h>
 +
-+#define MODULE_NAME "offstage"
++struct task_struct;
 +
-+#include <trace/events/dovetail.h>
-+#include <trace/events/sched.h>
-+#include <trace/events/signal.h>
-+#include <rv_trace.h>
-+#include <monitors/dovetail/dovetail.h>
++DECLARE_TRACE(dovetail_leave_inband,
++	TP_PROTO(struct task_struct *p),
++	TP_ARGS(p));
 +
-+#define RV_MON_TYPE RV_MON_PER_TASK
-+#include "offstage.h"
-+#include <rv/da_monitor.h>
++DECLARE_TRACE(dovetail_leave_oob,
++	TP_PROTO(struct task_struct *p),
++	TP_ARGS(p));
 +
-+static bool offstage_monitors_task(struct task_struct *p)
-+{
-+	return test_ti_local_flags(task_thread_info(p), _TLF_DOVETAIL);
-+}
++#endif /* _TRACE_DOVETAIL_H */
 +
-+static void handle_leave_inband(void *data, struct task_struct *p)
-+{
-+	da_handle_start_run_event(p, leave_inband_offstage);
-+}
-+
-+static void handle_leave_oob(void *data, struct task_struct *p)
-+{
-+	da_handle_event(p, leave_oob_offstage);
-+}
-+
-+static void handle_sched_switch(void *data, bool preempt,
-+				struct task_struct *prev,
-+				struct task_struct *next,
-+				unsigned int prev_state)
-+{
-+	if (offstage_monitors_task(next))
-+		da_handle_event(next, sched_in_offstage);
-+}
-+
-+static void handle_signal_generate(void *data, int sig,
-+				   struct kernel_siginfo *info,
-+				   struct task_struct *task, int group,
-+				   int result)
-+{
-+	if (task == current && offstage_monitors_task(task))
-+		da_handle_event(task, signal_self_offstage);
-+}
-+
-+static int enable_offstage(void)
-+{
-+	int retval;
-+
-+	retval = da_monitor_init();
-+	if (retval)
-+		return retval;
-+
-+	rv_attach_trace_probe("offstage", dovetail_leave_inband_tp, handle_leave_inband);
-+	rv_attach_trace_probe("offstage", dovetail_leave_oob_tp, handle_leave_oob);
-+	rv_attach_trace_probe("offstage", sched_switch, handle_sched_switch);
-+	rv_attach_trace_probe("offstage", signal_generate, handle_signal_generate);
-+
-+	return 0;
-+}
-+
-+static void disable_offstage(void)
-+{
-+	rv_this.enabled = 0;
-+
-+	rv_detach_trace_probe("offstage", dovetail_leave_inband_tp, handle_leave_inband);
-+	rv_detach_trace_probe("offstage", dovetail_leave_oob_tp, handle_leave_oob);
-+	rv_detach_trace_probe("offstage", sched_switch, handle_sched_switch);
-+	rv_detach_trace_probe("offstage", signal_generate, handle_signal_generate);
-+
-+	da_monitor_destroy();
-+}
-+
-+static struct rv_monitor rv_this = {
-+	.name = "offstage",
-+	.description = "Linux leaves a task alone while it is out-of-band",
-+	.enable = enable_offstage,
-+	.disable = disable_offstage,
-+	.reset = da_monitor_reset_all,
-+	.enabled = 0,
-+};
-+
-+static int __init register_offstage(void)
-+{
-+	return rv_register_monitor(&rv_this, &rv_dovetail);
-+}
-+
-+static void __exit unregister_offstage(void)
-+{
-+	rv_unregister_monitor(&rv_this);
-+}
-+
-+module_init(register_offstage);
-+module_exit(unregister_offstage);
-+
-+MODULE_LICENSE("GPL");
-+MODULE_AUTHOR("Tobias Schaffner <tobias.schaffner@siemens.com>");
-+MODULE_DESCRIPTION("offstage: Linux leaves a task alone while it is out-of-band");
-diff --git a/kernel/trace/rv/monitors/offstage/offstage.h b/kernel/trace/rv/monitors/offstage/offstage.h
-new file mode 100644
-index 000000000000..2b8070ae6d5c
---- /dev/null
-+++ b/kernel/trace/rv/monitors/offstage/offstage.h
-@@ -0,0 +1,61 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/*
-+ * Automatically generated C representation of offstage automaton
-+ * For further information about this format, see kernel documentation:
-+ *   Documentation/trace/rv/deterministic_automata.rst
-+ */
-+
-+#define MONITOR_NAME offstage
-+
-+enum states_offstage {
-+	inband_offstage,
-+	oob_offstage,
-+	state_max_offstage,
-+};
-+
-+#define INVALID_STATE state_max_offstage
-+
-+enum events_offstage {
-+	leave_inband_offstage,
-+	leave_oob_offstage,
-+	sched_in_offstage,
-+	signal_self_offstage,
-+	event_max_offstage,
-+};
-+
-+struct automaton_offstage {
-+	char *state_names[state_max_offstage];
-+	char *event_names[event_max_offstage];
-+	unsigned char function[state_max_offstage][event_max_offstage];
-+	unsigned char initial_state;
-+	bool final_states[state_max_offstage];
-+};
-+
-+static const struct automaton_offstage automaton_offstage = {
-+	.state_names = {
-+		"inband",
-+		"oob",
-+	},
-+	.event_names = {
-+		"leave_inband",
-+		"leave_oob",
-+		"sched_in",
-+		"signal_self",
-+	},
-+	.function = {
-+		{
-+			oob_offstage,
-+			INVALID_STATE,
-+			inband_offstage,
-+			inband_offstage,
-+		},
-+		{
-+			INVALID_STATE,
-+			inband_offstage,
-+			INVALID_STATE,
-+			INVALID_STATE,
-+		},
-+	},
-+	.initial_state = inband_offstage,
-+	.final_states = { 1, 0 },
-+};
-diff --git a/kernel/trace/rv/monitors/offstage/offstage_trace.h b/kernel/trace/rv/monitors/offstage/offstage_trace.h
-new file mode 100644
-index 000000000000..275ba7c78914
---- /dev/null
-+++ b/kernel/trace/rv/monitors/offstage/offstage_trace.h
-@@ -0,0 +1,15 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+
-+/*
-+ * Snippet to be included in rv_trace.h
-+ */
-+
-+#ifdef CONFIG_RV_MON_OFFSTAGE
-+DEFINE_EVENT(event_da_monitor_id, event_offstage,
-+	     TP_PROTO(int id, char *state, char *event, char *next_state, bool final_state),
-+	     TP_ARGS(id, state, event, next_state, final_state));
-+
-+DEFINE_EVENT(error_da_monitor_id, error_offstage,
-+	     TP_PROTO(int id, char *state, char *event),
-+	     TP_ARGS(id, state, event));
-+#endif /* CONFIG_RV_MON_OFFSTAGE */
-diff --git a/kernel/trace/rv/rv_trace.h b/kernel/trace/rv/rv_trace.h
-index 9622c269789c..9bda8ef3b96f 100644
---- a/kernel/trace/rv/rv_trace.h
-+++ b/kernel/trace/rv/rv_trace.h
-@@ -156,6 +156,7 @@ DECLARE_EVENT_CLASS(error_da_monitor_id,
- #include <monitors/snroc/snroc_trace.h>
- #include <monitors/nrp/nrp_trace.h>
- #include <monitors/sssw/sssw_trace.h>
-+#include <monitors/offstage/offstage_trace.h>
- // Add new monitors based on CONFIG_DA_MON_EVENTS_ID here
++/* This part must be outside protection */
++#include <trace/define_trace.h>
+diff --git a/kernel/dovetail.c b/kernel/dovetail.c
+index 77be202217eb..b97406387145 100644
+--- a/kernel/dovetail.c
++++ b/kernel/dovetail.c
+@@ -12,6 +12,14 @@
+ #include <asm/syscall.h>
+ #include <uapi/asm-generic/dovetail.h>
  
- #ifdef CONFIG_HA_MON_EVENTS_ID
-diff --git a/tools/verification/models/offstage.dot b/tools/verification/models/offstage.dot
-new file mode 100644
-index 000000000000..79f36efd430f
---- /dev/null
-+++ b/tools/verification/models/offstage.dot
-@@ -0,0 +1,14 @@
-+digraph state_automaton {
-+	{node [shape = plaintext, style=invis, label=""] "__init_inband"};
-+	{node [shape = ellipse] "inband"};
-+	{node [shape = plaintext] "oob"};
-+	"__init_inband" -> "inband";
-+	"inband" [label = "inband", color = green3];
-+	"inband" -> "inband" [ label = "sched_in\nsignal_self" ];
-+	"inband" -> "oob" [ label = "leave_inband" ];
-+	"oob" -> "inband" [ label = "leave_oob" ];
-+	{ rank = min ;
-+		"__init_inband";
-+		"inband";
-+	}
++#define CREATE_TRACE_POINTS
++#include <trace/events/dovetail.h>
++
++void __trace_dovetail_leave_oob(void)
++{
++	trace_dovetail_leave_oob_tp(current);
 +}
++
+ static bool dovetail_enabled;
+ 
+ void __weak arch_inband_task_init(struct task_struct *p)
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index 3ec77a682c4a..aa742a4a9464 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -88,6 +88,8 @@
+ #include <trace/events/ipi.h>
+ #undef CREATE_TRACE_POINTS
+ 
++#include <trace/events/dovetail.h>
++
+ #include "sched.h"
+ #include "stats.h"
+ 
+@@ -10689,6 +10691,7 @@ int dovetail_leave_inband(void)
+ 	 */
+ 	if (likely(__schedule(SM_NONE))) {
+ 		arch_dovetail_switch_finish(false);
++		trace_dovetail_leave_inband_tp(p);
+ 		return 0;
+ 	}
+ 
 -- 
 2.53.0
 
