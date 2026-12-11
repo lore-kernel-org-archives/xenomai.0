@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.63
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.12
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797001262;
-	b=yN645zh1Ia37EHUS6AZuWrzvNqIUSO19grd9kFf6V/p864tfcTxRpuNn8QzcpNgVBA8C
-	 Gus1dlypgop8Dz2n3hlWtv9xqW7fze3wN5m86i3WJffygMMh1qRxFPJd2fW7HXZFn9fR5
-	 KGOJZosM8TMo1gHGmhKANJWFkWorskpUj37ynhQb5C29BTSrrE4DxMAjrrJ1CmVtXmEuz
-	 6lhglVrc7596yePHH2HjiE5qfRmNZCQ/nRRHM/Do6aWu8NVfnNWyPNUq519eQGsLKD7sa
-	 epSZlQ4zejf2RxEmTFpGPyCuxLa8K91WMP3jy+PBXIvlYP1T3Vw0K3bzPtl4f+///yA==
+	t=1797001267;
+	b=mxfQswaTSahmR2gtFm/An/qFMRYjGakVRqL+RDnHR+qntlynGR/O4rcEQhSocKP5XLdu
+	 5SOu+gufBKsu/OognGPCbaYvQXU8VU0e8FFFmz7rzkmbfY4LltDOrQinUYVk/K8jiqZdw
+	 9d9uYdKcbgECVEh3ARpVRON3+t1HKff0jSKWI4S5FpvbSftFDv/59zZteKdf/ikL/bODA
+	 bFkP/8eHYHZ0MZ1EeGY+Lo2kTWwmFdLnYU6K7xIQi2A7OfOxTiyb1E9wPHlqA4DkwdC11
+	 2d1Z6K1o1C6YTIEBvr7TdDsOF7a563bgM9qQUOXCLs6wB9L8VyRmLOBJISv2YAjSyBQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001262;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797001267;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
@@ -26,60 +26,60 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=2ZPgkqU8bmQ6uP6UBTnh4gUszhgJ6Tp1amOI8dklREw=;
-	b=zsoKYw6Ille4o4NBpQ/xMwSC5cWFyAiGuzGSg41XyeoIHwCjqjqx0uAlC1HJT4udXTRo
-	 W885Jroca/yFVwYQQ6DJ7fbsyqyiIUdZr2WViIEUr7vWmlQ0ySGvSxO9JXXfgqctiJYP4
-	 DFY6rV4Tfnxak0aUM3Pvewz0XatJ4Gk+STmbPvG8r5RYJs0W79e4mfCFFbsCEpFxZd4VN
-	 obQoOVCOjsx9E848hNGGBagvm32RHS9H/QUxijM/x3fjtadQ9cxxtIEVjewlPRckQEVKp
-	 J/ZK0l5Y+20jocrRmGNSRHcfk2dM7kG3SlBx0uH5k5zqOSTopXbrg35XwVZa7sK0rnA==
+	bh=d6P/AYj8t3H8oFKLfVw8MqrAoe0eMYom4pmxD4QZ0v8=;
+	b=mHsAev+Rl5W28M8YLCCt4pZlC1DoFUO0e+i3yx2HwMxgKoShMqnx3Xs5p+sqvHPAccmW
+	 MAZFsYuhRjWhL3vRP1rylECbGiInaBjB+Ur2jqAXcViNMV5e9O7Nni+pnu47Rz4Z/w13w
+	 hOwJ7tI4asJAJGUShZ1uGSN6u1ZQGtPA+Jczv78nVBtde2q8YmzsrsqNR2V6NJ4E8wq8Z
+	 6Wyj64HotEjv8+C5AxI8jNr68c/ZuawlfESetJ8Z/unrIeztl58me70SreafFoWZ4sY0W
+	 WCHMyhBLex91YCte34RH480huFNh/XmURC9cu/zMRo3q8Aw3qdD/TB6RO/ESSo2xTAg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=siemens.com;
 	spf=pass smtp.mailfrom=siemens.com;
-	dkim=pass header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=aJYVq61z;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.63
-Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010063.outbound.protection.outlook.com [52.101.69.63])
+	dkim=pass header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=G25dGd5h;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.12
+Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013012.outbound.protection.outlook.com [52.101.83.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6B25606A31D
-	for <xenomai@lists.linux.dev>; Fri, 11 Dec 2026 15:01:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6B25606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE7DF606A330
+	for <xenomai@lists.linux.dev>; Fri, 11 Dec 2026 15:01:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE7DF606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=siemens.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=aJYVq61z
+	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=G25dGd5h
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=kepHJNFw4JMww1YLUbjOpu/MBl9YeU5zMzGLfN5zBAo+jomcpVA2lJFgRtvd36zdhC/e8zVug3Yc2EWcJO0cyduaH4RDHKhnigoNyGnWn0+XqZnd1uhhMIaCUbWn8iTumBmZ0eEi8lzEkS3fUZdNdvUpQksMqLhwKnff0RpyXkk+bh0eSQaAm7GDZOfezrRXzHynq4en9VvT9UhcZYX89KDtl4K1ntE/WwpZYsCOh5Ygs20v9ySnIsNLIT6HUZeVN3j/skufHK2TRDtiFOLkHxZbmpY3OiHgdJhtJi1d/yyt+So7QnQjWWzU4eVeLM42vjxrZyK1OJE46lkd8HH5+A==
+ b=pqRL5EQ2dC33Tl9Fh9pfgRrh811c+ERoBsj9HRpP8loonRp/1rBFYbNbKiMMr8L1V7Gsg30w3sB2TL8s3txLPxUzRCA1wbgT6/urqSJCBKCmdyI/04WvrsKmEnvweT/JJTCPcsHH7ZDQq1R55NXDC/n41MnePoQThiPJoR4qC78hMEgFg1OXWSaB+cwTl18lIn2PVX7WnBy2DZNFWkAHZtmX3SLOxVnHMCMhy9oqZyLuxvN0ZPnNyLn/n9AtJFYVk4kBMMKu3DGL/RsJQ8YtVTNemnjwm3ij9ECC8dmkJ+1yaLTqpiUX0HDR3AqA6li+HJ1rtdiKrmoVCrD8JOl0KQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=2ZPgkqU8bmQ6uP6UBTnh4gUszhgJ6Tp1amOI8dklREw=;
- b=FZNO5VcVN71CUW8nv5UegLz8++0hF3W7LZ3uGxsFWSHo07j/nUEs7LQa1HypZbd1midzYc5IP6oE2W4rNBMmncAHlyPmkh6RHyaeRBPc/3fFiiELFXB5M4Ki/Gcw3paG2BIrWYRrgrFXl2TwzWyMvpgCmtHB4pfzHIqYtLopUPcY1rHno/5d8vvyEoJPAYFqa182nfDtNA1tVYNPSgXbvOS/sJvNN1/tV8tHtT621kw0R1w9r1lNHDMWFvo2qjn6j8LET+6+ioycG4Kr5A+NojT+kxek3Tjp1e5P0NlYrwzDrdGbVnxv1fN5oXd1xBAPmnGtM6v4d3w9z7A9wNvEag==
+ bh=d6P/AYj8t3H8oFKLfVw8MqrAoe0eMYom4pmxD4QZ0v8=;
+ b=XMA0XnPGYVKN3XcIPKClB7ejuVB9on6Gf3bbSSPF+JuD79ajA+zWVwN8jMuZb7N/iqbc8x8QGyoGit0X4FdOvnMocN9jGFB9JxyfrKRtO1XVR9MLVOIymzLOTqJhmJup0e+KyyvEzBJVCBbYbVCEc1guigA1hLZMKRomz0kha54tk23/N/32UPjb9TCIK+FZxpoAWk8xggOx6+Tfxe52UyQ8XMut3PNEUdyFhgqQuFtKDNcG3difno6Yf/aK4YiGPm9PSGI88mxalTklRmyjoIfDA+VQxihkWgcG3P9Z6QV42MfZP+8Zor4vf9Zwvy/WlPm6tsIk8efaYVvO7l2FJA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=siemens.com; dmarc=pass action=none header.from=siemens.com;
  dkim=pass header.d=siemens.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=siemens.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=2ZPgkqU8bmQ6uP6UBTnh4gUszhgJ6Tp1amOI8dklREw=;
- b=aJYVq61z7465KvYxwZln7VCKKLIhGmW/7OHK2A/6EfybqdgVakqJ5mGHE1Joinm4sT9D+udnUTq2SziXiA+htjdwHvbUPhj2uCwldRCIiY/ty2hXBkGBYJeMNu/+h6EOEB6N+YBVLGzwVS9ntWO2pfU+tunNCYH7vmCWq+6cyBYrtQ7GCzndbI9SdgxlVtDWgttjMNpiDw0czK3mBGKNuo1+CGvNtIHWidhZ8JsKwg/9nXuh+OWkTfxfVFQER7RlFDDbbiwC/leLQrPbeYYkLtovY9ov2xdI1PFNk9HKknn97cbwyJvOj0EkE0mdHW+6jHERhVWmSpJwy4p1fHP7pA==
+ bh=d6P/AYj8t3H8oFKLfVw8MqrAoe0eMYom4pmxD4QZ0v8=;
+ b=G25dGd5hDap+BDABhA0l7UGjRbQJKiYOTd3azl9VAfZzTguVzQjrI6CaealeyVmSnzYL6O/RQ+HU9p46BIo1kwrrTbyB46P/+NN6LpRG1O1d2y4zHPwDv1bpk+iwOVetd8npu1azgPQCnakOUYTOCjDuDjcFSYElhiiMIyw8jKUarlOedrDsB4RFRQ8H2nwDcSDm7ZPCl+Z+b6QHcbi7af/rcgWPvzsWTCk/q8Nyvz02lmF5GtN9fWbaCad0TDCoJR0qKf7iJQ+fFWWAkw23tPHmFO2fE7WhR6++UMdberRBlqVEDJ+prTSHps98p/RDQASIyjI80DNJd+xQnkeCQw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=siemens.com;
 Received: from AM9PR10MB4992.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:3dd::5)
- by AM0PR10MB3521.EURPRD10.PROD.OUTLOOK.COM with HTTP via P2P; Fri, 11 Dec
- 2026 15:00:56 +0000
+ by DU0PR10MB6631.EURPRD10.PROD.OUTLOOK.COM with HTTP via P2P; Fri, 11 Dec
+ 2026 15:00:59 +0000
 Received: from AM9PR10MB4992.EURPRD10.PROD.OUTLOOK.COM
  ([fe80::5f49:b0e9:d295:22d8]) by AM9PR10MB4992.EURPRD10.PROD.OUTLOOK.COM
  ([fe80::5f49:b0e9:d295:22d8%6]) with mapi id 15.21.0731.000; Fri, 11 Dec 2026
- 15:00:55 +0000
+ 15:00:58 +0000
 From: Tobias Schaffner <tobias.schaffner@siemens.com>
 To: xenomai@lists.linux.dev
 Cc: Tobias Schaffner <tobias.schaffner@siemens.com>,
 	jan.kiszka@siemens.com,
 	rpm@xenomai.org
-Subject: [RFC PATCH dovetail v3 5/7] rv: add oob_trap monitor
-Date: Fri, 11 Dec 2026 16:01:04 +0100
-Message-ID: <aabc03bf1af4077b98fd3492b633d836fea20443.1796046828.git.tobias.schaffner@siemens.com>
+Subject: [RFC PATCH dovetail v3 7/7] rv: add oob_signal monitor
+Date: Fri, 11 Dec 2026 16:01:06 +0100
+Message-ID: <98f8a7d58f60f8e5d4ef987887b8e6e71dcb0a2e.1796046828.git.tobias.schaffner@siemens.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1796046828.git.tobias.schaffner@siemens.com>
 References: <cover.1796046828.git.tobias.schaffner@siemens.com>
@@ -97,193 +97,210 @@ List-Unsubscribe: <mailto:xenomai+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:xenomai+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM9PR10MB4992:EE_|AM0PR10MB3521:EE_
+X-MS-TrafficTypeDiagnostic: AM9PR10MB4992:EE_|DU0PR10MB6631:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 8cfca204-8dd4-4b56-97c8-22f8e83d293d
-request-id: 913b9f6a-532c-467e-acbb-08df57978aae
-X-MS-Office365-Filtering-Correlation-Id: 913b9f6a-532c-467e-acbb-08df57978aae
+client-request-id: f28d840c-a07a-49c4-9e52-d347d0bae720
+request-id: b0c67955-d9b2-4235-3e47-08df57978b84
+X-MS-Office365-Filtering-Correlation-Id: b0c67955-d9b2-4235-3e47-08df57978b84
 X-MS-Exchange-AtpMessageProperties: SA
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|366016|23010399003|10070799003|1800799024|22082099003|55112099003|261022105027099003|261026121527099003|10067099003|261102123227099003|261009223027099003|261022075727099003|261026140227099003|261021123027099003|261028144727099003|261021121427099003|18002099003|11063799006|56012099006|6133799003|3023799007;
+	BCL:0;ARA:13230040|23010399003|1800799024|10070799003|366016|376014|18002099003|55112099003|22082099003|10067099003|261026121527099003|261026140227099003|261021121427099003|261022075727099003|261022105027099003|261021123027099003|261028144727099003|261102123227099003|56012099006|261009223027099003|6133799003|11063799006;
 X-Microsoft-Antispam-Message-Info:
-	3ZDfFn/wVr7paRpComc6b6Jl/RVsRxLDNHDk5eGvduAJicNAT17YE0zn3xLaUCc8ohCNYpvGgpKkEcbxIPAaIZTdj3QFVXjWxie7a8p4URpi0A3pVyPtzTDatxzM+XgcUiajqD5yT8KH+y0QtyOnkTuisCIjz83kEuOMDxWt63EcG0uDGe51KSvMoQ+po+jJk2+mplOtUPAVPj5JHXLV1y2dadl8GaT2I3W18HA2DvO0t5upcsttOqxuOGKty4SV9nQ38a7jjAEId6/pcuYR4kxYkF94WL0Lq4Z7F1w0ujKjOlVgbFUez6Oqu+ImgXYZjqTsLjb+s+1z/SnW69IG96iYRG6WqfGqW2IzTIsEon3LDE4kpb22xGmbNwpQ3RB0Rg9f/siOvBy8oLf0pIViRlKczrqzmHZtL6vDdP8PPEafe7RmsLTdskDC2d7/Oew1tLpSJf3f9z+k3/F4+a7KxaqgzPQf/rcPfdYhUSPuXyWx7psfuEqcm8Q3icuDVG/wSvKxQxTAquE8JCNnRKBfbaEQ+QEw1qdS7Ydfv3U28svy1cQzdo4bnazS+G9cDROhDk1NSRe/E3FroKp2cG1lLXnsHd7XLO/cqCZ+p9ko8yMKtwzcv8KXgvscwyLQtEAZM8VDnPYvAf2Wtn1UEgeUkWKl1cMCYOJhyP+816ciI3Q=
+	qVVMV78ovzwC/IYoCosvdCb7ZXDPgJaoC3/ouMzFM8km90JbobZt8+l2NKm9NWHj8pfPzYlY+db7hxoEzSCf/HvUEGnEwcdJ4Iq3930dh/4qVzY9leZ9mNxwOO1RYPdcjvvc6vbpHlFyXU+2DxGxZXQQt+lVUxAvpZUWC5WxzXfmTYReDrp4kHPWx1K4EQBxNlduJPp0ePF0H1BI9mJqwEyEg7lMSIO1g66UfQxHeyW49i6f8YyIdH3i0bgrx1E0v/H/asUj6ujinViKINY4681h5yaLCkxBSq8P9REEtg+qDdbaEaB0cDl3OO/5wDIDyOiHyBb6UR/Ibtj3Rdfm0qNHzycb3U+6diJC4rropDVlVOtoTvPyxqf3Q5OnlB4LRmHaKnzJQtGi49bWfeMc+txYIf6nqgcscitzOVDgllJS3eAD/zFbmlkNtJmp2ehFiDDUcLQEkRD8n0NhgBGArVhKnop6aIzqI8h9earX0j7jlsrEOBHtXJ6idNnwzw3R4IQRTwp225nkaiCElNQNUrGFGZSxX+WJkKkubjsKZlSbPPGVPGryCqWAQqp7hFks892MOIFCR8YeOCKt0Qk4eSGKANrwU0ew8p3eC6AQakM/SXWvJUjqf5XOxOSicSdduChBmVZF4kfTyOQi6LgjlTCSf7iq1CFIVp46rvN9rqc=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(23010399003)(10070799003)(1800799024)(22082099003)(55112099003)(261022105027099003)(261026121527099003)(10067099003)(261102123227099003)(261009223027099003)(261022075727099003)(261026140227099003)(261021123027099003)(261028144727099003)(261021121427099003)(18002099003)(11063799006)(56012099006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(10070799003)(366016)(376014)(18002099003)(55112099003)(22082099003)(10067099003)(261026121527099003)(261026140227099003)(261021121427099003)(261022075727099003)(261022105027099003)(261021123027099003)(261028144727099003)(261102123227099003)(56012099006)(261009223027099003)(6133799003)(11063799006);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?3zwV9EcJPb4Qstnx6PV3dbLl4pfO6E9g2AAoZKBgTRlR5+8p6uX8pmXdD0/V?=
- =?us-ascii?Q?62sObphIeGkhseG95bNclw0ywYLmx2zGrXmRSQFpYCEgAAFTZ886CDwE5dV3?=
- =?us-ascii?Q?20ihH1qUYAZCncTCWNTTP0Cf7sT//oASkntQkAKUkIPzMlIXGX9HZ6DUhFaB?=
- =?us-ascii?Q?lStGDzffWB9P06wJOH4Cu/1aaUU/aHCNMsaiTwHg1o6FWqC8TXj2rMXM9/sl?=
- =?us-ascii?Q?4zPv5MCt8VyF5EoJXzPyhJgvEeVcl+elzaB4GhgncNFltGXLSivNzhEEpkzA?=
- =?us-ascii?Q?I2Sxb2lmGSS+WxxdUu+NM9h0tbd5CcAgvZXQlhTcLKK62CA7+m0jxxvUqCvh?=
- =?us-ascii?Q?X5YQPpPR+v5NYYFplQeWCebS8+/1wjOHyWQhyW6gtJ8DODuEzdzbXvSsi2cj?=
- =?us-ascii?Q?A/qhlTimks2xRUGjpQjh7330HaVimlTQrP0UFDyIZCryPmCIdATChNgWgNL9?=
- =?us-ascii?Q?euerHcoJJd6yGp/JRWMuutzUFS3WbGRIiFWZ7UWfdLsadKxcS4SEAUJZLd3v?=
- =?us-ascii?Q?AwasWIkY48SOPD/WGLcoboB/47H+DdGOKrg+omp+SW1khZu20Y2z8/INFgIS?=
- =?us-ascii?Q?wqc6Y5/ykAmWT8QYWu3NJpf/IVMhaMX0l56vq+fLUixbAN19NTDj/XAAL5dy?=
- =?us-ascii?Q?pkNbupEQ+OTNR1ASpJHaDSCcA7IGRaKchH0mU9e1OAcB2WQbZM+8Yyd6pjaw?=
- =?us-ascii?Q?AtZI3NemKaExBiZBtjyA2ueawAXgubMtSd/G+DuUrfTQKPBERZgjfKgJKZro?=
- =?us-ascii?Q?zlo3RCuBW93yNbBwUNbar6PyyBrwKnaTD5CSEForvjIvW1dKATpRZ36EonEi?=
- =?us-ascii?Q?RM3J1buVZKYe8vgXwDZOBPyudjsl7/yEEdbibK8tK1wG1ytXT0DTXuxyUwe0?=
- =?us-ascii?Q?CL4AwVbcmDZUKyEExcxYGi2tx337LROcfFiwfi53EZAmPNGR4hLATDGTBioy?=
- =?us-ascii?Q?dQH9sv2vwPE9ZiKLmvfKk2A/27gwNiH0QHPMpJoYv99HO8ej1EDdMb4hSAYp?=
- =?us-ascii?Q?E2vG5N4p49oiZysW9sKCSQj24G4cnDDYn3nwkEKU1hJYRx0K+dRCv0jA6tKK?=
- =?us-ascii?Q?Jqf1iL62YhWSN4OCu1MoBTjeyba0PKBtjR5wxzEfeDwbm02e5tZz/x3J5UOZ?=
- =?us-ascii?Q?HbPQvshQFvl9shSu8+nnTkV2Pebfs/5p0+dkUIEAxiyvFujCnvEfOZTQqqtH?=
- =?us-ascii?Q?bVC/NAOtOB7b2b2lhUatWih1je5hmgC+aW6LKT1YwTrBxYFOOZRgoSzhLaNd?=
- =?us-ascii?Q?lb8KCRPxZ04SE9dTlxCOnTmn9MGzELoQfm6KHsdP/9DLrhyAM41xQ+QnBNva?=
- =?us-ascii?Q?M7ws58YnDTRC7KcKs+Bj8B1V7/twanUIdUOH56MS9GsCxtr7Q/UTgoGNtSzo?=
- =?us-ascii?Q?fVeE3zhgf+c2u3IHoldS/sCswEulNYcbYbBU6sHLlLSKbH1yjzNIWkgBMAFZ?=
- =?us-ascii?Q?A9SAxihWBdddo5KWcCXNJmREl5zqRVVNg/ZmM0mMploTSLbUmH3TrLDARunY?=
- =?us-ascii?Q?L9azTzez9nJuaUXX1Rc6tcxfaFx8/Qr9NPJrSizqfLHux15lGicnh/+J1Gko?=
- =?us-ascii?Q?6F4Latf0Dhi+VxmNBiZsdl1BFZDQ5LOB7yVfa625Iuxa24R3ZdS8GrGNAXt/?=
- =?us-ascii?Q?tA8D9WaIpYJsZ9W7b9Xj93QLa9Kit/wvtT2AsUE961ZeDYUJUkSd0m14r8te?=
- =?us-ascii?Q?lppyMw9AjzQnma9iilbXniLj7rWg4yN91a3q6453VRECaFW3YRYfRFDxYgp5?=
- =?us-ascii?Q?XRdiK1SpEFfEAQ/JeH5FkpsvtTxvUCUDtLo9YL870zuLAWkrWfrzA7mNE43Z?=
-X-MS-Exchange-AntiSpam-MessageData-1: 81BCk1QGsJN2MIZWI5TXx2vBXK78zIadE3U=
+	=?us-ascii?Q?6bgjs+X8OVZQKOrlb3+L1t8oGJPusO1EC9pnwrwkioDWlYB4+mHRvbxOkY/3?=
+ =?us-ascii?Q?s7B3BMk9vaeJGKbqwIdcWbZBHUyiEHp3zX/iN0LTCKuS5IrA/RnEZSRqpEju?=
+ =?us-ascii?Q?GIbFyqo3Sp3jwxKLHVleZ8DBVHKZr5Thfmo7gPOQ/Gqe6gs4odr7D6zR4tgV?=
+ =?us-ascii?Q?XMq8UHze7Pi1Y2+WD+8Q1S2T9szLCZ8P+IS2J0sc1xi8Zfrjsr9X7rrIDdkT?=
+ =?us-ascii?Q?hBrJIL8YlnrHvSfc/0FwNxL9eAinhAHzMT3WPJrFnQXgfM9Q5yZwhe+7Oh3I?=
+ =?us-ascii?Q?W0RoAOjzFwSAFZRS7/xETYQO/y1QDyxEZu8jexiuRBjrrBTtApLDH0zDk7Jl?=
+ =?us-ascii?Q?wmUgESrWB3uLXJvGYSffkPzRcEsGobxA/ONuIxyHQe8uxn9RBtjE1QMBGdlQ?=
+ =?us-ascii?Q?AilFtURjCJOiZvnjdLAiqr6beP3RBWwwuDUqdeTmf6cK/MC1wOpg4nWfDzCA?=
+ =?us-ascii?Q?z4Y62NqQoXjRjtkf7tqrfGO/GPEQSr2kNckX5VmjvQ0XaKzOB+8ye/N0QXkP?=
+ =?us-ascii?Q?3IsYJPtDHU5X7iwTuKY2dwzOPXamIw8shTSY/eRowU51AUh9uA7sGsgX4Y1a?=
+ =?us-ascii?Q?V4K/lU1I81sBYcj2/UpinxtOCwqe5sEL13E8kD6GMAe6MW8uvtxB/1qw77CX?=
+ =?us-ascii?Q?c9ElS2E0jY22UlCB3qBEsA5Rmp9Gzqwojl3ilATCFvOSP6GGa4gkBAlGdQV7?=
+ =?us-ascii?Q?ZLDrTR2IPSdsyKY90smKE58+KFmXlyPQsIrxkw4xuunj9BZzfIACHdmVfm7B?=
+ =?us-ascii?Q?cG7JZQV6lEuIyAz9pM5W6G4d6fqWhIdtrDsaaHEWYkhpFLT820f7+iQtl/5U?=
+ =?us-ascii?Q?LccjqkHbKFTzKlxoNDOJfrtVOyzxPH37oGwuw9H0qIeKCe6Y7a28/RZKrJRe?=
+ =?us-ascii?Q?SnnikkkcMs5ePuC9vafGiFKMSehy7Nrl3csgLz1Xuf7wOMK7TUuFLJ2AYQHq?=
+ =?us-ascii?Q?IrUfWE4trzJ2atuxgEdGfMinhqx08D5OQ8dTbzSB9YgarhaVNWstfCcltXjw?=
+ =?us-ascii?Q?uQAchWgQUN6ZU6RR33rKO8eRfBJer6UqNCQxweWq3OlnZ7Abaj8uUNl9Bdyy?=
+ =?us-ascii?Q?tBvU8BcrrUEE5tfGoEfk/lDkne1qVzyxrLjxbXmEI9BGsBCBUEQ0kz4btAdT?=
+ =?us-ascii?Q?Ql3Z8TorWeRwYORMKKpuV+voHunWLYVUIlxGkYFA0X7LBCo3W5waHi/BUiig?=
+ =?us-ascii?Q?6F6scKWiGdN1UPaQMIuyK8Tz6RbRD+mvd2u9mkdOTpCQP4nbmPrGbohGS1PE?=
+ =?us-ascii?Q?tZ2zdpdDg5DnllUVYAimOiE3Cr847E/VhVit3THYFYIaXQF/oYo7J6xP36Ae?=
+ =?us-ascii?Q?bO2MGXzOzo61lx29qOqFBTTpFjndVG8q79V7i8nt7N6p2aZJJaxaYCngvT6l?=
+ =?us-ascii?Q?tu0ABxuuz0QtHirxvihbuyumIOOn4tOVXHgli9KpYCDiX1nmAd2mzje4LmrY?=
+ =?us-ascii?Q?+javjwSI3ORnO4DqG3Q8vFk7r+fNUGzpbIyXj2/4fXAtLYkgl5K5VLPN7VSU?=
+ =?us-ascii?Q?mGmhatSeiI+xXl3i4FJc9TUajG+/2olGmqRO5JcVX1BwwZtGD5RVXpAvNPMK?=
+ =?us-ascii?Q?dsgPIfW86ERTwHuW68Z+NNLRk0slLUfqctEmSow0XJ+foXP56B35fmmkMB/s?=
+ =?us-ascii?Q?JjkszGA1QESnt7UUD7+bMYEenv8vCp4OLohleiq8iDaXTY6QdWF7pqDdUbro?=
+ =?us-ascii?Q?c/Xuf19TJhSywlOMSh93B2husUDGO9SUz5/T1y+IpIJ4+bYysaP0eK5SFlG8?=
+ =?us-ascii?Q?pkmgQ69PFoLAnojCuc05kiXQgxU7fbO6iF3ZuRf99hobOtk7kOlq4HjhwQz8?=
+X-MS-Exchange-AntiSpam-MessageData-1: CmTRXXDV2DOlqb2J93J4ecE2wNJ/KnTdUPI=
 X-OriginatorOrg: siemens.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 913b9f6a-532c-467e-acbb-08df57978aae
+X-MS-Exchange-CrossTenant-Network-Message-Id: b0c67955-d9b2-4235-3e47-08df57978b84
 X-MS-Exchange-CrossTenant-AuthSource: AM9PR10MB4992.EURPRD10.PROD.OUTLOOK.COM
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 15:00:49.1975
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 15:00:50.3985
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 38ae3bcd-9579-4fd4-adda-b42e1495d55a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: hHkEA6WKv0qciOfZzwe2qiNlSsht7ByDnPrYy+ZRjSCaOXfIR3npBQfZc944hFjcXKD6s763blBgLAEHc7kUucWH0NanatmaZdtTzAJ/VSk=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM0PR10MB3521
+X-MS-Exchange-CrossTenant-UserPrincipalName: UhG2woJmaZYfQQT1Rq4cI3YI9XH8EGVe8ryTXS2Hs/3uOvSAUNwtxSlauQDvf839rId5B2hKlnmO9hv75r3VS6TNWQ8Sb5HP2r5d3x6l80c=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU0PR10MB6631
 
-A trap handler missing oob_trap_unwind() leaves _TLF_OOBTRAP set and the
-companion core is no longer notified about traps of that task.
+Signals are delivered in-band only, so the companion core has to kick a
+task receiving a signal out-of-band, usually with a mayday.
 
-Add a monitor checking that every out-of-band trap is unwound for the same
-trap, by number and frame, before the task resumes out-of-band.
+Add a monitor checking that such a task does not return to user mode
+out-of-band without a mayday pending.
 
 Signed-off-by: Tobias Schaffner <tobias.schaffner@siemens.com>
 ---
- Documentation/trace/rv/monitor_dovetail.rst   |  26 ++++
+ Documentation/trace/rv/monitor_dovetail.rst   |  34 ++++++
  kernel/trace/rv/Kconfig                       |   1 +
  kernel/trace/rv/Makefile                      |   1 +
- kernel/trace/rv/monitors/oob_trap/Kconfig     |  14 ++
- kernel/trace/rv/monitors/oob_trap/oob_trap.c  | 144 ++++++++++++++++++
- kernel/trace/rv/monitors/oob_trap/oob_trap.h  |  61 ++++++++
- .../rv/monitors/oob_trap/oob_trap_trace.h     |  19 +++
+ kernel/trace/rv/monitors/oob_signal/Kconfig   |  16 +++
+ .../trace/rv/monitors/oob_signal/oob_signal.c | 114 ++++++++++++++++++
+ .../trace/rv/monitors/oob_signal/oob_signal.h |  74 ++++++++++++
+ .../rv/monitors/oob_signal/oob_signal_trace.h |  15 +++
  kernel/trace/rv/rv_trace.h                    |   1 +
- tools/verification/models/oob_trap.dot        |  14 ++
- 9 files changed, 281 insertions(+)
- create mode 100644 kernel/trace/rv/monitors/oob_trap/Kconfig
- create mode 100644 kernel/trace/rv/monitors/oob_trap/oob_trap.c
- create mode 100644 kernel/trace/rv/monitors/oob_trap/oob_trap.h
- create mode 100644 kernel/trace/rv/monitors/oob_trap/oob_trap_trace.h
- create mode 100644 tools/verification/models/oob_trap.dot
+ tools/verification/models/oob_signal.dot      |  23 ++++
+ 9 files changed, 279 insertions(+)
+ create mode 100644 kernel/trace/rv/monitors/oob_signal/Kconfig
+ create mode 100644 kernel/trace/rv/monitors/oob_signal/oob_signal.c
+ create mode 100644 kernel/trace/rv/monitors/oob_signal/oob_signal.h
+ create mode 100644 kernel/trace/rv/monitors/oob_signal/oob_signal_trace.h
+ create mode 100644 tools/verification/models/oob_signal.dot
 
 diff --git a/Documentation/trace/rv/monitor_dovetail.rst b/Documentation/trace/rv/monitor_dovetail.rst
-index e46cd0ab0b8d..e660b5c9a1ea 100644
+index e660b5c9a1ea..de9f6f05db24 100644
 --- a/Documentation/trace/rv/monitor_dovetail.rst
 +++ b/Documentation/trace/rv/monitor_dovetail.rst
-@@ -27,6 +27,8 @@ dovetail_leave_inband_tp    oob     after a successful switch; oob stage
-                                     stalled, hard IRQs off, the core may hold
-                                     its runqueue lock
+@@ -17,6 +17,10 @@ are per-task monitors fed by Dovetail and generic tracepoints only, meant for
+ validation: while enabled, they add work to out-of-band hot paths.
+ ``CONFIG_RV_DOVETAIL`` enables them with RV and the printk reactor.
+ 
++Each monitor takes one of ``CONFIG_RV_PER_TASK_MONITORS`` slots while
++enabled, so the container needs at least three, the default with
++``CONFIG_RV_DOVETAIL``.
++
+ The Dovetail tracepoints fire in the context given here, so their probes must
+ be safe there:
+ 
+@@ -29,6 +33,11 @@ dovetail_leave_inband_tp    oob     after a successful switch; oob stage
  dovetail_leave_oob_tp       oob     before the switch to in-band, in the core
-+dovetail_trap_notify_tp     oob     hard IRQs off, before the core is notified
-+dovetail_trap_unwind_tp     either  hard IRQs off, before the core is notified
+ dovetail_trap_notify_tp     oob     hard IRQs off, before the core is notified
+ dovetail_trap_unwind_tp     either  hard IRQs off, before the core is notified
++dovetail_oob_return_tp      oob     on return to user mode from an interrupt
++                                    or an oob syscall; hard IRQs on at the oob
++                                    syscall return
++dovetail_signal_notify_tp   inband  after the core handled the notification,
++                                    siglock held
  ==========================  ======  ============================================
  
  Monitor offstage
-@@ -48,6 +50,29 @@ the companion core demoted the task would::
- ``sched_in`` is a ``sched_switch`` to the task, ``signal_self`` a
- ``signal_generate`` by the task for itself.
+@@ -73,6 +82,30 @@ out-of-band again. Traps taken in NMI context are ignored. The model uses no
+ clock, so the hybrid automaton core arms no timer and is safe on the
+ out-of-band stage.
  
-+Monitor oob_trap
-+++++++++++++++++
++Monitor oob_signal
++++++++++++++++++++
 +
-+Every out-of-band trap notification is unwound for the same trap before the
-+task goes out-of-band again. A handler missing the unwind leaves
-+``_TLF_OOBTRAP`` set, and the companion core is no longer told about the
-+traps of that task::
++Signals are delivered in-band, so the companion core has to kick a task
++signaled out-of-band, with a mayday if the task may return to user mode
++there. Once the core handled the notification, the task must not return to
++user mode out-of-band without a mayday pending. A task reaching the
++out-of-band stage with a signal pending is held to the same rule::
 +
-+                  trap_notify; reset(same_trap)
-+          +-------+   ------------------------>   +---------+
-+          | idle  |                               | trapped |
-+          +-------+   <------------------------   +---------+
-+           |     ^    trap_unwind; same_trap == 1
-+           +-----+
-+         leave_inband
++    state     leave_   leave_  oob_    oob_return_  signal
++              inband   oob     return  mayday
++    inband    oob      -       -       -            inband
++    oob       -        inband  oob     oob          signaled
++    signaled  -        inband  -       signaled     signaled
 +
-+A trap is identified by its number and register frame, so an unwind with the
-+wrong number, and the unwind of a trap nested in the in-band handling of
-+another one, are reported too. A leak is only seen once the task goes
-+out-of-band again. Traps taken in NMI context are ignored. The model uses no
-+clock, so the hybrid automaton core arms no timer and is safe on the
-+out-of-band stage.
++The monitor takes no lock. The core sets ``TIF_MAYDAY`` in its
++``INBAND_TASK_SIGNAL`` handler, before the notification moves the task to
++signaled, and a return reads ``TIF_MAYDAY`` only once it sees signaled. As the
++notifier holds ``siglock``, the task cannot consume the signal and come back
++out-of-band before the notification is seen. A return from a trap the core
++does not demote, or after a RETUSER switch, is not seen. The monitor is not
++available on 32-bit arm, whose out-of-band syscall fast path is not
++instrumented.
 +
  Usage
  -----
  
-@@ -59,6 +84,7 @@ Usage
-   # cat enabled_monitors
+@@ -85,6 +118,7 @@ Usage
    dovetail
    dovetail:offstage
-+  dovetail:oob_trap
+   dovetail:oob_trap
++  dovetail:oob_signal
  
  Violations are reported by the selected reactor and as ``error_*`` events in
  ``events/rv``. The models are in ``tools/verification/models/``.
 diff --git a/kernel/trace/rv/Kconfig b/kernel/trace/rv/Kconfig
-index 3f43cdfcbb32..d7207d7e9892 100644
+index d7207d7e9892..cf1c81e3df3f 100644
 --- a/kernel/trace/rv/Kconfig
 +++ b/kernel/trace/rv/Kconfig
-@@ -86,6 +86,7 @@ source "kernel/trace/rv/monitors/nomiss/Kconfig"
- 
+@@ -87,6 +87,7 @@ source "kernel/trace/rv/monitors/nomiss/Kconfig"
  source "kernel/trace/rv/monitors/dovetail/Kconfig"
  source "kernel/trace/rv/monitors/offstage/Kconfig"
-+source "kernel/trace/rv/monitors/oob_trap/Kconfig"
+ source "kernel/trace/rv/monitors/oob_trap/Kconfig"
++source "kernel/trace/rv/monitors/oob_signal/Kconfig"
  # Add new monitors here
  
  config RV_REACTORS
 diff --git a/kernel/trace/rv/Makefile b/kernel/trace/rv/Makefile
-index a684b0c9af2f..c5848be60f5b 100644
+index c5848be60f5b..46bc8bf33e33 100644
 --- a/kernel/trace/rv/Makefile
 +++ b/kernel/trace/rv/Makefile
-@@ -22,6 +22,7 @@ obj-$(CONFIG_RV_MON_DEADLINE) += monitors/deadline/deadline.o
- obj-$(CONFIG_RV_MON_NOMISS) += monitors/nomiss/nomiss.o
+@@ -23,6 +23,7 @@ obj-$(CONFIG_RV_MON_NOMISS) += monitors/nomiss/nomiss.o
  obj-$(CONFIG_RV_MON_DOVETAIL) += monitors/dovetail/dovetail.o
  obj-$(CONFIG_RV_MON_OFFSTAGE) += monitors/offstage/offstage.o
-+obj-$(CONFIG_RV_MON_OOB_TRAP) += monitors/oob_trap/oob_trap.o
+ obj-$(CONFIG_RV_MON_OOB_TRAP) += monitors/oob_trap/oob_trap.o
++obj-$(CONFIG_RV_MON_OOB_SIGNAL) += monitors/oob_signal/oob_signal.o
  # Add new monitors here
  obj-$(CONFIG_RV_REACTORS) += rv_reactors.o
  obj-$(CONFIG_RV_REACT_PRINTK) += reactor_printk.o
-diff --git a/kernel/trace/rv/monitors/oob_trap/Kconfig b/kernel/trace/rv/monitors/oob_trap/Kconfig
+diff --git a/kernel/trace/rv/monitors/oob_signal/Kconfig b/kernel/trace/rv/monitors/oob_signal/Kconfig
 new file mode 100644
-index 000000000000..7a1709d3a8f3
+index 000000000000..82d3ca1dbed7
 --- /dev/null
-+++ b/kernel/trace/rv/monitors/oob_trap/Kconfig
-@@ -0,0 +1,14 @@
++++ b/kernel/trace/rv/monitors/oob_signal/Kconfig
+@@ -0,0 +1,16 @@
 +# SPDX-License-Identifier: GPL-2.0-only
 +#
-+config RV_MON_OOB_TRAP
++config RV_MON_OOB_SIGNAL
 +	depends on RV
 +	depends on RV_MON_DOVETAIL
++	depends on !ARM
 +	default y
-+	select HA_MON_EVENTS_ID
-+	bool "oob_trap monitor"
++	select DA_MON_EVENTS_ID
++	bool "oob_signal monitor"
 +	help
-+	  Per-task monitor checking that every out-of-band trap notification
-+	  is unwound for the same trap before the task goes out-of-band again.
++	  Per-task monitor checking that a dovetailed task which receives a
++	  signal while out-of-band does not return to user mode out-of-band
++	  without a mayday pending, since signals are delivered in-band only.
 +
 +	  For further information, see:
 +	    Documentation/trace/rv/monitor_dovetail.rst
-diff --git a/kernel/trace/rv/monitors/oob_trap/oob_trap.c b/kernel/trace/rv/monitors/oob_trap/oob_trap.c
+diff --git a/kernel/trace/rv/monitors/oob_signal/oob_signal.c b/kernel/trace/rv/monitors/oob_signal/oob_signal.c
 new file mode 100644
-index 000000000000..47e7ddd95aa1
+index 000000000000..44c3d53d9366
 --- /dev/null
-+++ b/kernel/trace/rv/monitors/oob_trap/oob_trap.c
-@@ -0,0 +1,144 @@
++++ b/kernel/trace/rv/monitors/oob_signal/oob_signal.c
+@@ -0,0 +1,114 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * oob_trap: out-of-band trap notifications are balanced.
++ * oob_signal: a signaled task does not return to user mode out-of-band.
 + *
 + * Copyright (C) 2026 Siemens AG
 + * Author: Tobias Schaffner <tobias.schaffner@siemens.com>
@@ -294,259 +311,247 @@ index 000000000000..47e7ddd95aa1
 +#include <linux/module.h>
 +#include <linux/init.h>
 +#include <linux/rv.h>
++#include <linux/dovetail.h>
 +#include <rv/instrumentation.h>
 +
-+#define MODULE_NAME "oob_trap"
++#define MODULE_NAME "oob_signal"
 +
 +#include <trace/events/dovetail.h>
-+#include <trace/events/sched.h>
 +#include <rv_trace.h>
 +#include <monitors/dovetail/dovetail.h>
 +
 +#define RV_MON_TYPE RV_MON_PER_TASK
-+#include "oob_trap.h"
-+#include <rv/ha_monitor.h>
++#include "oob_signal.h"
++#include <rv/da_monitor.h>
 +
 +/*
-+ * Both trap tracepoints fire with hard IRQs off, and NMIs are ignored. A trap
-+ * is identified by its number and frame; on 64-bit, kernel addresses share
-+ * their top byte.
++ * No locking: the core sets TIF_MAYDAY before the notification moves the task
++ * to signaled, and a return reads TIF_MAYDAY only after seeing signaled.
 + */
-+static DEFINE_PER_CPU(u64, oob_trap_key);
-+
-+static u64 oob_trap_key_of(unsigned int trapnr, struct pt_regs *regs)
-+{
-+	return ((u64)trapnr << 56) ^ (unsigned long)regs;
-+}
-+
-+static u64 ha_get_env(struct ha_monitor *ha_mon, enum envs_oob_trap env, u64 time_ns)
-+{
-+	if (env == same_trap_oob_trap)
-+		return READ_ONCE(ha_mon->env_store[env]) == __this_cpu_read(oob_trap_key);
-+	return ENV_INVALID_VALUE;
-+}
-+
-+static void ha_reset_env(struct ha_monitor *ha_mon, enum envs_oob_trap env, u64 time_ns)
-+{
-+	if (env == same_trap_oob_trap)
-+		WRITE_ONCE(ha_mon->env_store[env], __this_cpu_read(oob_trap_key));
-+}
-+
-+static inline bool ha_verify_guards(struct ha_monitor *ha_mon,
-+				    enum states curr_state, enum events event,
-+				    enum states next_state, u64 time_ns)
-+{
-+	bool res = true;
-+
-+	if (curr_state == idle_oob_trap && event == trap_notify_oob_trap)
-+		ha_reset_env(ha_mon, same_trap_oob_trap, time_ns);
-+	else if (curr_state == trapped_oob_trap && event == trap_unwind_oob_trap)
-+		res = ha_monitor_env_invalid(ha_mon, same_trap_oob_trap) ||
-+		      ha_get_env(ha_mon, same_trap_oob_trap, time_ns) == 1ull;
-+	return res;
-+}
-+
-+static bool ha_verify_constraint(struct ha_monitor *ha_mon,
-+				 enum states curr_state, enum events event,
-+				 enum states next_state, u64 time_ns)
-+{
-+	return ha_verify_guards(ha_mon, curr_state, event, next_state, time_ns);
-+}
-+
-+static void handle_trap_notify(void *data, unsigned int trapnr, struct pt_regs *regs)
-+{
-+	if (in_nmi())
-+		return;
-+	__this_cpu_write(oob_trap_key, oob_trap_key_of(trapnr, regs));
-+	da_handle_start_run_event(current, trap_notify_oob_trap);
-+}
-+
-+static void handle_trap_unwind(void *data, unsigned int trapnr, struct pt_regs *regs)
-+{
-+	if (in_nmi())
-+		return;
-+	__this_cpu_write(oob_trap_key, oob_trap_key_of(trapnr, regs));
-+	da_handle_event(current, trap_unwind_oob_trap);
-+}
-+
 +static void handle_leave_inband(void *data, struct task_struct *p)
 +{
-+	da_handle_start_run_event(p, leave_inband_oob_trap);
++	da_handle_start_run_event(p, leave_inband_oob_signal);
++	/* A signal notified before the switch is seen here, a later one finds oob. */
++	if (task_sigpending(p))
++		da_handle_event(p, signal_oob_signal);
 +}
 +
-+static int enable_oob_trap(void)
++static void handle_leave_oob(void *data, struct task_struct *p)
++{
++	da_handle_event(p, leave_oob_oob_signal);
++}
++
++static void handle_oob_return(void *data, struct task_struct *p)
++{
++	struct da_monitor *da_mon = da_get_monitor(p);
++
++	if (!da_monitoring(da_mon))
++		return;
++	/* Pairs with the cmpxchg of the notification moving to signaled. */
++	if (smp_load_acquire(&da_mon->curr_state) != signaled_oob_signal)
++		return;
++	da_handle_event(p, test_ti_thread_flag(task_thread_info(p), TIF_MAYDAY) ?
++			oob_return_mayday_oob_signal : oob_return_oob_signal);
++}
++
++static void handle_signal_notify(void *data, struct task_struct *p)
++{
++	da_handle_event(p, signal_oob_signal);
++}
++
++static int enable_oob_signal(void)
 +{
 +	int retval;
 +
-+	retval = ha_monitor_init();
++	retval = da_monitor_init();
 +	if (retval)
 +		return retval;
 +
-+	rv_attach_trace_probe("oob_trap", dovetail_trap_notify_tp, handle_trap_notify);
-+	rv_attach_trace_probe("oob_trap", dovetail_trap_unwind_tp, handle_trap_unwind);
-+	rv_attach_trace_probe("oob_trap", dovetail_leave_inband_tp, handle_leave_inband);
++	rv_attach_trace_probe("oob_signal", dovetail_leave_inband_tp, handle_leave_inband);
++	rv_attach_trace_probe("oob_signal", dovetail_leave_oob_tp, handle_leave_oob);
++	rv_attach_trace_probe("oob_signal", dovetail_oob_return_tp, handle_oob_return);
++	rv_attach_trace_probe("oob_signal", dovetail_signal_notify_tp, handle_signal_notify);
 +
 +	return 0;
 +}
 +
-+static void disable_oob_trap(void)
++static void disable_oob_signal(void)
 +{
 +	rv_this.enabled = 0;
 +
-+	rv_detach_trace_probe("oob_trap", dovetail_trap_notify_tp, handle_trap_notify);
-+	rv_detach_trace_probe("oob_trap", dovetail_trap_unwind_tp, handle_trap_unwind);
-+	rv_detach_trace_probe("oob_trap", dovetail_leave_inband_tp, handle_leave_inband);
++	rv_detach_trace_probe("oob_signal", dovetail_leave_inband_tp, handle_leave_inband);
++	rv_detach_trace_probe("oob_signal", dovetail_leave_oob_tp, handle_leave_oob);
++	rv_detach_trace_probe("oob_signal", dovetail_oob_return_tp, handle_oob_return);
++	rv_detach_trace_probe("oob_signal", dovetail_signal_notify_tp, handle_signal_notify);
 +
-+	ha_monitor_destroy();
++	da_monitor_destroy();
 +}
 +
 +static struct rv_monitor rv_this = {
-+	.name = "oob_trap",
-+	.description = "out-of-band trap notifications are balanced",
-+	.enable = enable_oob_trap,
-+	.disable = disable_oob_trap,
++	.name = "oob_signal",
++	.description = "a signaled task does not return to user mode out-of-band",
++	.enable = enable_oob_signal,
++	.disable = disable_oob_signal,
 +	.reset = da_monitor_reset_all,
 +	.enabled = 0,
 +};
 +
-+static int __init register_oob_trap(void)
++static int __init register_oob_signal(void)
 +{
 +	return rv_register_monitor(&rv_this, &rv_dovetail);
 +}
 +
-+static void __exit unregister_oob_trap(void)
++static void __exit unregister_oob_signal(void)
 +{
 +	rv_unregister_monitor(&rv_this);
 +}
 +
-+module_init(register_oob_trap);
-+module_exit(unregister_oob_trap);
++module_init(register_oob_signal);
++module_exit(unregister_oob_signal);
 +
 +MODULE_LICENSE("GPL");
 +MODULE_AUTHOR("Tobias Schaffner <tobias.schaffner@siemens.com>");
-+MODULE_DESCRIPTION("oob_trap: out-of-band trap notifications are balanced");
-diff --git a/kernel/trace/rv/monitors/oob_trap/oob_trap.h b/kernel/trace/rv/monitors/oob_trap/oob_trap.h
++MODULE_DESCRIPTION("oob_signal: a signaled task does not return to user mode out-of-band");
+diff --git a/kernel/trace/rv/monitors/oob_signal/oob_signal.h b/kernel/trace/rv/monitors/oob_signal/oob_signal.h
 new file mode 100644
-index 000000000000..7d73dc10560f
+index 000000000000..655636a0cdef
 --- /dev/null
-+++ b/kernel/trace/rv/monitors/oob_trap/oob_trap.h
-@@ -0,0 +1,61 @@
++++ b/kernel/trace/rv/monitors/oob_signal/oob_signal.h
+@@ -0,0 +1,74 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +/*
-+ * Automatically generated C representation of oob_trap automaton
++ * Automatically generated C representation of oob_signal automaton
 + * For further information about this format, see kernel documentation:
 + *   Documentation/trace/rv/deterministic_automata.rst
 + */
 +
-+#define MONITOR_NAME oob_trap
++#define MONITOR_NAME oob_signal
 +
-+enum states_oob_trap {
-+	idle_oob_trap,
-+	trapped_oob_trap,
-+	state_max_oob_trap,
++enum states_oob_signal {
++	inband_oob_signal,
++	oob_oob_signal,
++	signaled_oob_signal,
++	state_max_oob_signal,
 +};
 +
-+#define INVALID_STATE state_max_oob_trap
++#define INVALID_STATE state_max_oob_signal
 +
-+enum events_oob_trap {
-+	leave_inband_oob_trap,
-+	trap_notify_oob_trap,
-+	trap_unwind_oob_trap,
-+	event_max_oob_trap,
++enum events_oob_signal {
++	leave_inband_oob_signal,
++	leave_oob_oob_signal,
++	oob_return_oob_signal,
++	oob_return_mayday_oob_signal,
++	signal_oob_signal,
++	event_max_oob_signal,
 +};
 +
-+enum envs_oob_trap {
-+	same_trap_oob_trap,
-+	env_max_oob_trap,
-+	env_max_stored_oob_trap = env_max_oob_trap,
-+};
-+
-+_Static_assert(env_max_stored_oob_trap <= MAX_HA_ENV_LEN, "Not enough slots");
-+
-+struct automaton_oob_trap {
-+	char *state_names[state_max_oob_trap];
-+	char *event_names[event_max_oob_trap];
-+	char *env_names[env_max_oob_trap];
-+	unsigned char function[state_max_oob_trap][event_max_oob_trap];
++struct automaton_oob_signal {
++	char *state_names[state_max_oob_signal];
++	char *event_names[event_max_oob_signal];
++	unsigned char function[state_max_oob_signal][event_max_oob_signal];
 +	unsigned char initial_state;
-+	bool final_states[state_max_oob_trap];
++	bool final_states[state_max_oob_signal];
 +};
 +
-+static const struct automaton_oob_trap automaton_oob_trap = {
++static const struct automaton_oob_signal automaton_oob_signal = {
 +	.state_names = {
-+		"idle",
-+		"trapped",
++		"inband",
++		"oob",
++		"signaled",
 +	},
 +	.event_names = {
 +		"leave_inband",
-+		"trap_notify",
-+		"trap_unwind",
-+	},
-+	.env_names = {
-+		"same_trap",
++		"leave_oob",
++		"oob_return",
++		"oob_return_mayday",
++		"signal",
 +	},
 +	.function = {
-+		{          idle_oob_trap,       trapped_oob_trap,          INVALID_STATE },
-+		{          INVALID_STATE,          INVALID_STATE,          idle_oob_trap },
++		{
++			oob_oob_signal,
++			INVALID_STATE,
++			INVALID_STATE,
++			INVALID_STATE,
++			inband_oob_signal,
++		},
++		{
++			INVALID_STATE,
++			inband_oob_signal,
++			oob_oob_signal,
++			oob_oob_signal,
++			signaled_oob_signal,
++		},
++		{
++			INVALID_STATE,
++			inband_oob_signal,
++			INVALID_STATE,
++			signaled_oob_signal,
++			signaled_oob_signal,
++		},
 +	},
-+	.initial_state = idle_oob_trap,
-+	.final_states = { 1, 0 },
++	.initial_state = inband_oob_signal,
++	.final_states = { 1, 0, 0 },
 +};
-diff --git a/kernel/trace/rv/monitors/oob_trap/oob_trap_trace.h b/kernel/trace/rv/monitors/oob_trap/oob_trap_trace.h
+diff --git a/kernel/trace/rv/monitors/oob_signal/oob_signal_trace.h b/kernel/trace/rv/monitors/oob_signal/oob_signal_trace.h
 new file mode 100644
-index 000000000000..fcb2f5bc6965
+index 000000000000..63842f32effb
 --- /dev/null
-+++ b/kernel/trace/rv/monitors/oob_trap/oob_trap_trace.h
-@@ -0,0 +1,19 @@
++++ b/kernel/trace/rv/monitors/oob_signal/oob_signal_trace.h
+@@ -0,0 +1,15 @@
 +/* SPDX-License-Identifier: GPL-2.0 */
 +
 +/*
 + * Snippet to be included in rv_trace.h
 + */
 +
-+#ifdef CONFIG_RV_MON_OOB_TRAP
-+DEFINE_EVENT(event_da_monitor_id, event_oob_trap,
++#ifdef CONFIG_RV_MON_OOB_SIGNAL
++DEFINE_EVENT(event_da_monitor_id, event_oob_signal,
 +	     TP_PROTO(int id, char *state, char *event, char *next_state, bool final_state),
 +	     TP_ARGS(id, state, event, next_state, final_state));
 +
-+DEFINE_EVENT(error_da_monitor_id, error_oob_trap,
++DEFINE_EVENT(error_da_monitor_id, error_oob_signal,
 +	     TP_PROTO(int id, char *state, char *event),
 +	     TP_ARGS(id, state, event));
-+
-+DEFINE_EVENT(error_env_da_monitor_id, error_env_oob_trap,
-+	     TP_PROTO(int id, char *state, char *event, char *env),
-+	     TP_ARGS(id, state, event, env));
-+#endif /* CONFIG_RV_MON_OOB_TRAP */
++#endif /* CONFIG_RV_MON_OOB_SIGNAL */
 diff --git a/kernel/trace/rv/rv_trace.h b/kernel/trace/rv/rv_trace.h
-index 9bda8ef3b96f..bcd7ee424e89 100644
+index bcd7ee424e89..e590b753beab 100644
 --- a/kernel/trace/rv/rv_trace.h
 +++ b/kernel/trace/rv/rv_trace.h
-@@ -190,6 +190,7 @@ DECLARE_EVENT_CLASS(error_env_da_monitor_id,
+@@ -157,6 +157,7 @@ DECLARE_EVENT_CLASS(error_da_monitor_id,
+ #include <monitors/nrp/nrp_trace.h>
+ #include <monitors/sssw/sssw_trace.h>
+ #include <monitors/offstage/offstage_trace.h>
++#include <monitors/oob_signal/oob_signal_trace.h>
+ // Add new monitors based on CONFIG_DA_MON_EVENTS_ID here
  
- #include <monitors/stall/stall_trace.h>
- #include <monitors/nomiss/nomiss_trace.h>
-+#include <monitors/oob_trap/oob_trap_trace.h>
- // Add new monitors based on CONFIG_HA_MON_EVENTS_ID here
- 
- #endif
-diff --git a/tools/verification/models/oob_trap.dot b/tools/verification/models/oob_trap.dot
+ #ifdef CONFIG_HA_MON_EVENTS_ID
+diff --git a/tools/verification/models/oob_signal.dot b/tools/verification/models/oob_signal.dot
 new file mode 100644
-index 000000000000..97ef5c3b9431
+index 000000000000..1a9e9b5c9e17
 --- /dev/null
-+++ b/tools/verification/models/oob_trap.dot
-@@ -0,0 +1,14 @@
++++ b/tools/verification/models/oob_signal.dot
+@@ -0,0 +1,23 @@
 +digraph state_automaton {
-+	{node [shape = plaintext, style=invis, label=""] "__init_idle"};
-+	{node [shape = ellipse] "idle"};
-+	{node [shape = plaintext] "trapped"};
-+	"__init_idle" -> "idle";
-+	"idle" [label = "idle", color = green3];
-+	"idle" -> "trapped" [ label = "trap_notify;reset(same_trap)" ];
-+	"trapped" -> "idle" [ label = "trap_unwind;same_trap == 1" ];
-+	"idle" -> "idle" [ label = "leave_inband" ];
++	center = true;
++	size = "7,11";
++	{node [shape = plaintext, style=invis, label=""] "__init_inband"};
++	{node [shape = doublecircle] "inband"};
++	{node [shape = circle] "oob"};
++	{node [shape = circle] "signaled"};
++	"__init_inband" -> "inband";
++	"inband" [label = "inband", color = green3];
++	"oob" [label = "oob"];
++	"signaled" [label = "signaled"];
++	"inband" -> "inband" [ label = "signal" ];
++	"inband" -> "oob" [ label = "leave_inband" ];
++	"oob" -> "inband" [ label = "leave_oob" ];
++	"oob" -> "oob" [ label = "oob_return\noob_return_mayday" ];
++	"oob" -> "signaled" [ label = "signal" ];
++	"signaled" -> "inband" [ label = "leave_oob" ];
++	"signaled" -> "signaled" [ label = "signal\noob_return_mayday" ];
 +	{ rank = min ;
-+		"__init_idle";
-+		"idle";
++		"__init_inband";
++		"inband";
 +	}
 +}
 -- 
