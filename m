@@ -1,95 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797063127;
-	b=t87mnzw7mU9lTg12FTHbq9EXnqdocMxFOHkodyCrh26RlvBuaU1MYXCd+JHCIuY0qTep
-	 N5ZQoOrL2NBsbEnMW8sUSyz8/4hstzgx3lYdhhI2YabFUxrzQJMbq1JGpgmVSmVWA2Gep
-	 s7xTRGM1fHTeWLne0o7Nml2dxclSqUl5VqKBeoGlVocD2oflTi/T+Y6sKZkjoMjmrZrwS
-	 Jl45N5vzjbPdXywN9w0WZeoJ1UWUPZoMOeaNmtpSJYYvETPu7a1vD9DjqpFU4yZFjItVw
-	 WdBUAeEvoAjiY2vgGg12/MsBz3ebBZCfNd/9f0LGz1lViqRVikBSPsgymD9zN/Cb+bg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797063127;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=9Q7C6r2AsZpnSSrl8vcXUD0ceKKWMUfWyjBGtKImwPw=;
-	b=b2Ndf7W7XD8QpeB+8Oj4SBGLAOHYQFH4RKoOG0fbwRMNKaOlMzpSSkdDQy9djr9IjotR
-	 HseTcZwil9qoAkQEVX8TBiawagJqJJPlPQ8ueBTwofuJ+aRpPv3pK0iuW5KOhOMdznVKO
-	 Lc8JD2efzpB1B4FZJfQlwH9GHYuivQeBFjeNkERWkBxLZLJgn1SXQ60Q3Ag1IMFhqyAgp
-	 vpfdf3C70c8Fw/t8WfQx7y+4rVYDaeYDKBWylXDWokqGAQQ8kWjDRFfy+ZINS7NupRAjN
-	 /4fQFzyO3BoPJaWDirwtDegLTuws4w7gJq6olQmmdX7cEw2vFpXGOag06kGTWGJnCQQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=siemens.com;
-	spf=pass smtp.mailfrom=siemens.com;
-	dkim=pass header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=NnnwiNsC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.47
-Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010047.outbound.protection.outlook.com [52.101.69.47])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797065481;
+	b=TUzdJm4P/fQle57qd+ZH7hGd5oZiPMq6n1RG/e8tyX9ptPIRysWfxdg0MJNacE74OJo+
+	 W0BfC6XVKp0a5LCd/WhledQczwP8N7lZS29yj7t1LhwN4aXUHzPk15sbUpoTCCHmFdruS
+	 mzlur/T6NrMf2uhR1jBawK9dsBCcy8EsS7rusVh8zYPFQn1JCPzZxDbi3nv8hWZqBGRYB
+	 DISIietADVmbB1G6iFjL0bIWJsbuAzoXkhFC1AQfE6Br5HFdH4GLZ2h0pGlspiECeUDBp
+	 qdj7QGHS8vemXGxEBGk8YlXlS7D+nW8eoIXjsz69dxYXvIV61A4TTHIG/nSOAQVONlQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797065481;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=M6WM1EeVBZxXMIFM3N/xxuQVBUkXwwTd7HwUcplh8Ww=;
+	b=hmNP15te0DstfIiLUlblsHOJjjM9rsZgIuQM7yTAKVpngcjLui0C7hRm4IkXKQbdNU9d
+	 uXEmRyFTeWmFUCToFPu+4bCc5F6o+bCNk0SD25VeCXYx790wJ+FjN0YCbIjVV2LxhuLCP
+	 PEOKtH/wWNvfis0xdgNeMkS3IoAXsRzKiGRBDg7qUcv04qzFRpLeeWBv/oP+kGk6HiS/B
+	 Yqme7bUHWuYIpXZNpy7gjD8c76ky+u/rjhxMhkg/wQAtlsE11YY5B8AYAAVzGcUR7dQso
+	 w1Yz5rsFodgp5P6vpHCniCQG9ZQHl/TSvObB+Nmkb5d+1wRDVKd2lpxTDy+WdD6kbfw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=sigma-star.at;
+	spf=pass smtp.mailfrom=sigma-star.at;
+	dkim=pass header.d=sigma-star.at header.i=@sigma-star.at header.a=rsa-sha256 header.s=google header.b=Wt1p+D8d;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4805E606A31A
-	for <xenomai@lists.linux.dev>; Sat, 12 Dec 2026 08:12:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4805E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=siemens.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C15E606A31A
+	for <xenomai@lists.linux.dev>; Sat, 12 Dec 2026 08:51:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C15E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sigma-star.at
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sigma-star.at
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=NnnwiNsC
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=I1syoBhiH/HhKtxvM5jecQgmXA8dxlXYJ3CxDrzyN696BohEXudV1I5ph2VTcKdjWyEUIuDRFX4dyfwoRXvheIfrUSP6rIlp62eFCYnCHT4fdLsKJlSXIebKuhD5jxTQYiPBCqP4SLoyOg3oJvGPRyNWiBmtIrDjUmIPiWAOfvSAdG937Y491QdkAYQVUYRB6GsNAPR5U42DxlcDnwFa7mdQzs+DvWnHrK7S8lNRpjEIMCm1siRsF1fO93pzmVa+pm12zIAI3t5H6OF3758iK7D8jiWOWpWholNn1BjtMzXCT8yBHlnIWu7o+M2hks895EY73mLnLWueHSPSJVoKkg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=9Q7C6r2AsZpnSSrl8vcXUD0ceKKWMUfWyjBGtKImwPw=;
- b=Wu+q2lXqzTIilxpHYPZBDb+vaiircNYjec1A9BWH5ZA9PkNPgnTWcrfHGVvH3Ox+B9a5rCd/Sk6Du2x41Ry/kuzBu1hrlGeGT8vEBm292lQTaGZSN3rTmMU68U1T6pm/sHYBdp7rtx/51u1XozZfj5deULqTybklWX4k1dKNKEro0J7q8h5SN+uosexe/aLoxb7sFqH/lv+PsfWw87Noe6PmbYLlJ92LvHT3nkJhviBLydYuSZMpOLQNCWrGM6uYlxof5lTjWcC2Yfz4eoNrVRzU3ET1pahd840K2BH7a1LBM/F6i624yhdpYXIrBxSaQXuY2wexNydqt4N+T95cCg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=siemens.com; dmarc=pass action=none header.from=siemens.com;
- dkim=pass header.d=siemens.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=siemens.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=9Q7C6r2AsZpnSSrl8vcXUD0ceKKWMUfWyjBGtKImwPw=;
- b=NnnwiNsCZpvzjavK7rNPSy8uGrFVgD51qD36ybwTrHcP3wqq4Ej3Ygzy1kh7gU0oSqlCsN2t/rbJaFKGqZNci9w6a7dtOmaiL4jSgymc93JKWIFqgQfXPhrgQmSEsBAnLJneaisJ5WmVLB5UEWUgubU78EzyjSr0iYEZmoH99Gba6VxBcIfJodqvcKw9hnMe5NIX0W8ayHOXGTOSr1WL4RyDqG8aHt+PLIdD7AQV2ctDCBF5vafNb0x0IgoCrjKccQzl7AJIBUU1Oo+gJs5yjbzqBRIJLd3FWk6m3QIDPCijHunqv7PLMJ3nshKnIaNdbTB4tWqpCCMuqe/oW99QZQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=siemens.com;
-Received: from AM9PR10MB4992.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:3dd::5)
- by GVXPR10MB8583.EURPRD10.PROD.OUTLOOK.COM with HTTP via P2P; Sat, 12 Dec
- 2026 08:12:03 +0000
-Received: from AM9PR10MB4992.EURPRD10.PROD.OUTLOOK.COM
- ([fe80::5f49:b0e9:d295:22d8]) by AM9PR10MB4992.EURPRD10.PROD.OUTLOOK.COM
- ([fe80::5f49:b0e9:d295:22d8%6]) with mapi id 15.21.0731.000; Sat, 12 Dec 2026
- 08:12:02 +0000
-Message-ID: <617459db-d943-4a5b-b4a3-9ab454f8d375@siemens.com>
-Date: Sat, 12 Dec 2026 09:12:33 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH xenomai-images 0/7] speed up the CI builds
-To: Jan Kiszka <jan.kiszka@siemens.com>, xenomai@lists.linux.dev
-Cc: Quirin Gylstorff <quirin.gylstorff@siemens.com>,
- Felix Moessbauer <felix.moessbauer@siemens.com>
-References: <20261211123932.568075-1-tobias.schaffner@siemens.com>
- <b023a8d5-d920-4db9-ba96-2a079cbd3808@siemens.com>
- <8cd98bad-33af-439a-858f-986325dc0d3d@siemens.com>
-Content-Language: en-US
-From: Tobias Schaffner <tobias.schaffner@siemens.com>
-In-Reply-To: <8cd98bad-33af-439a-858f-986325dc0d3d@siemens.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR4P281CA0319.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:eb::17) To AM9PR10MB4992.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:20b:3dd::5)
+	dkim=pass (2048-bit key, unprotected) header.d=sigma-star.at header.i=@sigma-star.at header.a=rsa-sha256 header.s=google header.b=Wt1p+D8d
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-490d59c3edaso963373f8f.1
+        for <xenomai@lists.linux.dev>; Sat, 12 Dec 2026 00:51:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=sigma-star.at; s=google; t=1797065479; x=1797670279; darn=lists.linux.dev;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=M6WM1EeVBZxXMIFM3N/xxuQVBUkXwwTd7HwUcplh8Ww=;
+        b=Wt1p+D8de+Un0nUZMMVgbWrVHtxEnDT0VpnIKRMYJxmRNdqYGCLZyx3wZbJ7bRhP+w
+         8Ct9EqnXSbquaulZI0cByalVvvGBFpWJEnSImr9YKY3BqX43OYpHrBLoKX51crdJds2E
+         JjP3vwGmVdlD3UUADKRQo2ABvlGaaDnxcTep2fRQfxRRDEOpifn8zivd4zvFjo/5daZq
+         9ALt4gfpGLbmzLNAI66qDj+h0hISnpXWLgkz3EtLaGFdcaemQF2IaRNYPFPsNLQFcqiF
+         lFFTMOXYqgkLG51LjfGTbOm1gOV/m5if8pY+eMBrJHdRLG6jsZlVBG2Pp1+hKj/GymWn
+         UboA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797065479; x=1797670279;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=M6WM1EeVBZxXMIFM3N/xxuQVBUkXwwTd7HwUcplh8Ww=;
+        b=FqkEDfGs3dEiXFTXlvflnP8O54+9+GGIeCkp4OC/TEbjzMFSiDMEZoSH6MMHo47P08
+         uY3OEJliTEatMhZSWb/ZpIH9tWiuuGohSh0YjUu8MC9iRPWDdGTyDTAHLFRqulgBFVLd
+         hCFn6GTyCQcruYKS6W/mBM06eezHEMkwpw3XTE60i/yFCWJtAWfBeZPDdrWxAkPqlIj5
+         EK5HidXPnvWQckY4AHucs8IQ6qcvqsQU+Tz5FJpoYGvU15iLAQBKig5A2nxE5uz1QjFm
+         3G2eedDzU9rJrqbHioVr0aWPQa7ejl+2K4zKq2HqZfOUx3v8umDl/GHpdYEZxB7IC7zk
+         oIHQ==
+X-Gm-Message-State: AB4q+uEsUZI+r3dvPYJg7n3Lx2MPx5QCOBg5ZyfWoPCC6910vBD83UFB
+	b0/lGNmqD4+QwteC4dyCBjiOU/xe2kKJ4x4qvAfmUOWThoRg1EBCe6XXo4KYlysvGGi+WWLpcxj
+	nHvih
+X-Gm-Gg: AZFdTZdz60FsNH1qfDC8vCTUgW96s+6u8xp1snJh2eVTznlcjyjqZP+GUjOypGnU2d2
+	iyQ6ui5IcWB1KvUAdbxohz6cNPFxWgJbqRsaVduu3Vrr3GWsKiYabKSntzC/HjjkNdHt3ZZieaa
+	i9QKcWf2gc1i76LYprq+ajwG3M1Lr+ipUJYBjik5KPiywLjQGyi8Rr1acs/4NfqYY+YQ8x0EiJE
+	AFy5Uz5urZxLlNaK3P2u8CVDpr4RNioIDpz8rBOGt4fo8WrmSkDysfvuUetxnVwU+FW4p/+PheD
+	60JBbCDtc/l0mVfJCy189qw2Bt1Z3YuzATggegPlneQQ6Gdqt9HCx68T3ZqNaGKW7gpoBGQhpT1
+	v77+SUN5D+8L0Xc3zzwpZ+U2XzKrcUCMMyfgsyUo6ziCOiYg2/DUv3CutnbYXJApKCLSCg1bSad
+	2fznyVR4uuJO0Xq6GbQsyVCTpFPkWrMEh9N7vly/f8jc6f9v2qve1bGtfFs3X9qtS9WbIYjjwaJ
+	/Tp+3WeEse6XvBdzi/iJFZbrwjAkLjYEkdjC2JEfGuNxnMnsNg1gVidbn8V8vWdrNmYh1SwCQFy
+	Dpiwa/zpmEnwE/RBTtLNTCNLzcgzHXG5O/qyiMupNQqQ7liA8xSbSwSUYOC3wj7pUW2efEZ/Cmb
+	ShX2X+MmLMSAB8T5Q
+X-Received: by 2002:a05:6000:4916:b0:4e1:4a7b:d489 with SMTP id ffacd0b85a97d-4e4b7c83be7mr3754057f8f.28.1797065478635;
+        Sat, 12 Dec 2026 00:51:18 -0800 (PST)
+Received: from somecomputer (85-127-104-29.dsl.dynamic.surfer.at. [85.127.104.29])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b1e7bsm11228485f8f.10.2026.12.12.00.51.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 12 Dec 2026 00:51:18 -0800 (PST)
+From: Richard Weinberger <richard@sigma-star.at>
+To: xenomai@lists.linux.dev, upstream@sigma-star.at
+Cc: upstream+xenomai@sigma-star.at, Richard Weinberger <richard@nod.at>
+Subject: Re: [RFC PATCH] dovetail: Account out-of-band time as steal time
+Date: Sat, 12 Dec 2026 09:51:17 +0100
+Message-ID: <IGZGWBbrR_2k23QPzLW16w@sigma-star.at>
+In-Reply-To: <20261211221143.3854560-2-rw@kernel.org>
+References:
+ <20261211221143.3854560-1-rw@kernel.org>
+ <20261211221143.3854560-2-rw@kernel.org>
 X-Mailing-List: xenomai@lists.linux.dev
 List-Id: <xenomai.lists.linux.dev>
 List-Post: <mailto:xenomai@lists.linux.dev>
@@ -99,189 +99,104 @@ List-Unsubscribe: <mailto:xenomai+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:xenomai+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM9PR10MB4992:EE_|GVXPR10MB8583:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: ffc38ddd-e8ee-4ce4-b07b-2a33cb5054eb
-request-id: 0d46f788-769e-41ff-133f-08df58279a46
-X-MS-Office365-Filtering-Correlation-Id: 0d46f788-769e-41ff-133f-08df58279a46
-X-MS-Exchange-AtpMessageProperties: SA
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|10070799003|1800799024|366016|23010399003|376014|56012099006|4143699003|11063799006|6133799003|55112099003|18002099003|22082099003|261028144727099003|261022105027099003|260925021911599003|260925022911599003|260925021311599003|261026121527099003|261022115727099003|261022075727099003|261021121427099003|261021123027099003|261102123227099003|261026140227099003|10067099003|261009223027099003|261021135927099003;
-X-Microsoft-Antispam-Message-Info:
-	VhqboEuwzDd1TH6DvJWImCIZSrOOyowDRoO9a7ICCTviJPVKNx1shLLD402ZlNHEM+XDOnTtE6ESy0KV2QSHkwyhby8RlXMHAJRmg7FBbZK/+/jtN6zof877HbjRqlAplsruYlt+iQmFYyBe7FsEF03jHZjjJLWa239Q0molzTdOWal6tUDeKqNktcN1U65+5B1IotwaIfwglmOPcNA8l0w97OXCjoQCxQfGPEwxpDCjVEJfLBsGS5DndYltt/J1BxyViTYY9733fqmUnpZ2rMzxzLyym9uOpRSZ0VJvePdE0rEfyIrMW0fzU36QEXCWRA+AkwmsImDa91UCRhpKsibJiejQps+7ix1k6rhhxtjMzmPZ4b/S3Inuw+DZfrl7znSCyperMdT8Lfl3rkc6Xg9fmv7xWY7DVzqVxHjYUEMbBK4355FP7g3R0sYWPVth7qUBeRx6uFBkIn0Z9tZgojOISRU9lHNp0W9yJkxduyh3pTBCQnSrHchLWFJC++L2VxxCWsmf/fBag9D/dotvPO8digY5IbAl5rkvHPvaj7mD4n5Aybvi/ZFGJyiZEw5HfJoQv1n3lCK+gP7xWqRIUH/JbggtHzL46aWPdbUqxxeRdHnIFSDqu4xW+j9o7LxQ3UQNooLXOT3rGo5OlW3By5uuv4+pZONc4C/j0DLZOO8=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(1800799024)(366016)(23010399003)(376014)(56012099006)(4143699003)(11063799006)(6133799003)(55112099003)(18002099003)(22082099003)(261028144727099003)(261022105027099003)(260925021911599003)(260925022911599003)(260925021311599003)(261026121527099003)(261022115727099003)(261022075727099003)(261021121427099003)(261021123027099003)(261102123227099003)(261026140227099003)(10067099003)(261009223027099003)(261021135927099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?ZDZGOHJ2U3NVMFdMV282VzVhOTZDeWNkdUNrMTFhUTJHZUdPYTIrYzJBclJ4?=
- =?utf-8?B?ZzAydklXb0o5UTVpanhwTWhRSHJkTWVOL1dORTk2dmZWNnhOQ25uUy95OTFs?=
- =?utf-8?B?K0VmVEh2LzgwNytDSmVGZGtEbFBzMHpwc2wvRDZzYlNvYkMzK29uRjF2TnlB?=
- =?utf-8?B?ZFB3dTBnaDBsWTJ3WnhkUVFVUGxua25YVVNsTHJxazYvc054RUpxajYvQTkz?=
- =?utf-8?B?VFRXZUQzMklpSUpuRnJ3RHdDMzU2MWlTOE5hM3VJY3FabUh3YTF0bTZvQ2cw?=
- =?utf-8?B?YkJGYWo2Q01yd2huNy9MZUZiL3NHcHFTanQwZk91aVdEbkJrd0MrUXMrTU9Z?=
- =?utf-8?B?YnRtV2pLUFlLMGJJU24yY0V4ZzZndGRvYS9qMWgxY2lTMWMyNnJhU0grV3pj?=
- =?utf-8?B?Yk1lN1c5SXlKR01vMjhyaHpWdmlPUDZmN0ZYOTFVV0UzK0lrWUpVU3R2ZFhx?=
- =?utf-8?B?aU1Pdmkva1NnZXFFNmdPY2kvbU52Myt4dmRaNWV1akwvSlZKS3MvYmhFQ2Ur?=
- =?utf-8?B?V3BUcWpZdWwvODlFS2FyellNbm5tUGEzZWVWTC9qYkNkU0ZjRWl6QU1kK0gy?=
- =?utf-8?B?YlhuMXNwaEpiZmJ6c3ZVZFVTT3BaSGVueVFVaE1mZVBkbGFwRklrcU92OEZC?=
- =?utf-8?B?NFZVcWQ5Mk14RkRPVWNWMDhSQUdsVE00aSs3MGVORUZjUFFjd25GWjBIRWt3?=
- =?utf-8?B?Q1Q0NDJCUTR2bUVyTi9udHZsak5RRklUYmFONXVpdVlDTFFaZ3FUSXpWWTB4?=
- =?utf-8?B?c0srZ29Ib29DK3F6dG9QZkJMaHZ3ZlF3OGdSSU9MNkxZQWFmdmtwaE5oU3du?=
- =?utf-8?B?REVwOVE2OTFib0NqNUxCQW9BRmJZdXl0YXNydVNjSktJVFJqTGRQb3YydkQ2?=
- =?utf-8?B?YUUxWVl6YTVBeXlMT0x2ODhTRDF4MDQ5TDJkQzNOQkdwaXdCRlk1dmRSODhM?=
- =?utf-8?B?NE5pNmlZSk9mYnM5bFh4VExxZDM0bVkvWDZCbUl4SEhDRm9FRUgrTUZlV3hl?=
- =?utf-8?B?elJDb3ZjZGFFTG54SmZQNnhaQXk5SjdDdUJJY2xaYmFJdUkzaXdUUjBkd3lF?=
- =?utf-8?B?eTRMNW41c2UyZHQwU2pKWUNMVEllZGZhTFdtUUdDSDllRW1lWGdHM3psd2ho?=
- =?utf-8?B?Smo1c3k2eGZLV1NUaHJma2w2dlN2Zk1xSzdOcjUySXdnTUYwUVhlQUV6eHlM?=
- =?utf-8?B?akQ5YnUvU2R3a0J0dlFQWW1qVi9MU3pMYmdqM1ZsM0ptZllzVHNETGlselFZ?=
- =?utf-8?B?Q0duNWhaUm4xU3QrenBQcnFESWJXZWorbkJUOStSSFZZVzcyZzdQSHdyQjZz?=
- =?utf-8?B?ak1YbkIvVG9uYVo5NUI1SkhzMHlLdlJNUG9IMmdQTGlYNktmSTV6RWhoZmwv?=
- =?utf-8?B?TnVDUnNxdWtFaVowZ2pKR1dxMm5EMzNGV0tHZ2pycHB5dnZHSk9lZHhpaXhx?=
- =?utf-8?B?akUwQWZNWWROWWhQeVRQaXdReU45VitRak9tSzU4Nk4vVVJYNEFCVHdMVnhO?=
- =?utf-8?B?bmZUZXBQK0wwT0hJVVZFaVBWVXNsWWJJa25rcWdmck9VY1N2aXB2UWJ3aVpn?=
- =?utf-8?B?eDFESU5MZWlwbi8vRzZ1aWdYa21naDR2V204KzVEMXc1cWVYRVlZVkd5VTZW?=
- =?utf-8?B?alVTS0c4T3dueFlnc2p0N3FUTVh3a1N0OFZZejVkcVhCemkzc1VtY1BydFpx?=
- =?utf-8?B?enhldVdnYVpZSGRlaEptbGl5Wmd6aFE3UGtaTEo1Y3dmTS9QR0pFZG9aTTIy?=
- =?utf-8?B?ZEVDRUc2R1ZCVk5JSGt6WHYvVEF6Z05NL1ZOZTJsSnJBWTh4RnRXUnhQTDBx?=
- =?utf-8?B?dW5oQWxUb3ZHTFdRaCtISzhtNmExU1lldERKWjd5b2JadmJ5ZUMzbU16cExi?=
- =?utf-8?B?VXJ4YStqUWpKU0ZSNlRla2RiZmMzaERZcmhsbkp0T0hlVFlrQWluSGtmcVdE?=
- =?utf-8?B?QzBYYXk3bTU3blE4ZHdGeXJTa2doUmFHY0xNOFlYM1VycGRxcFZxQlpLeER2?=
- =?utf-8?B?eDNETlliUVNqMVdzSFF2SzZvZGs4aWNVTk5xdjNnSUZEczBuaGJ4QStpckN3?=
- =?utf-8?B?RzdEQ1crbDhSajhKSlRQQ1dHMGdEYnBic1c1bHN2dUtDYVczTlFBckpqdEIy?=
- =?utf-8?B?N1RFQ3lOanlHT2hsWVdQV1ZIN2xKQktHWHB5MWZ6YUJOL1dnbWllOGdVeGpl?=
- =?utf-8?B?djI0K3U0K2VYazVBSFdZMjZKckduTFZhNWVJZ2NXL0FCUk9JQXdSNWZvNm9N?=
- =?utf-8?B?RUhEZERKSXlReks3OGJ1OG9MdGR4UmFDVGJqMjNjNWU0L0hqQ3dSTzlhVXhG?=
- =?utf-8?B?dHR5Q1ZMWFZWWHErUklRQnVFWFdZc0R6YTZyTVFOcFhMMmRURm5oQndJOUMz?=
- =?utf-8?Q?2DtGNvqKBIWLN1HiPYATrFe5CrksW1orc+zLQEzD2AVcF?=
-X-MS-Exchange-AntiSpam-MessageData-1: hapBdo7V4fXDdygAW8CkA+KzIBKJ5PZDdU4=
-X-OriginatorOrg: siemens.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0d46f788-769e-41ff-133f-08df58279a46
-X-MS-Exchange-CrossTenant-AuthSource: AM9PR10MB4992.EURPRD10.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 12 Dec 2026 08:12:02.7276
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 38ae3bcd-9579-4fd4-adda-b42e1495d55a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: repNI4pJQybOZlgREMXlwLUtsonHixG5TFu2fVoGvrXJ4c2Etu1xSdi8Cxm6T/1+we61meN+Wd+t6IzftJcxPR8GkFZISM0GBh3iDqsumjQ=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR10MB8583
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-On 12/12/26 08:07, Jan Kiszka wrote:
-> On 11.12.26 13:58, Jan Kiszka wrote:
->> On 11.12.26 13:39, Tobias Schaffner wrote:
->>> Hi all,
->>>
->>> this series cuts the time of the CI build jobs. On our runners, a
->>> rebuild of an unchanged state took 14 minutes and a cold build 49.
->>> Most of that was spent outside of the build itself:
->>>
->>>   * three full listings of the remote sstate cache per job (~3 min each)
->>>   * one aws process per sstate object (~20-30 s each)
->>>   * gzip -9 of the image (1:30)
->>>   * the kernel compile after every new commit, as ccache was lost with
->>>     each job
->>>
->>> Patches 1 and 2 drop the sstate listings from the build jobs: the
->>> statistics only come with SSTATE_DEBUG, and the cleanup moves into its
->>> own pipeline (ONLY_RUN=sstate-clean), which should be scheduled nightly.
->>>
->>> Patch 3 compresses the test images with multi-threaded zstd. LAVA
->>> supports it, and lava-dispatcher depends on zstd. In a local test,
->>> gzip -9 took 524 s on a 5.8 GB tar, zstd -T0 7 s, with a 6% smaller
->>> result.
->>>
->>> Patch 4 skips fsync in dpkg and the man pages in the CI images to speed
->>> up the rootfs preperations in the ci build.
->>>
->>> Patch 5 reads the sstate cache through the existing CloudFront
->>> distribution instead of aws, so builds without AWS credentials can use
->>> it as well. Uploads still go to s3://.
->>>
->>> Patches 6 and 7 keep the ccache of each build job in the S3 cache, next
->>> to the downloads. Doing this per arch does not really pay off so I decided
->>> do it per job which brings great improvements even with the limit to 2 GB
->>> Still this comes at the price of 2GB of ccache per Job which results in a
->>> maximum of ~170 GiB of space used on aws as well as generated traffic in
->>> this order of magnitude of download/upload for a full pipeline.
->>> Feel free to drop this if this will get to expensive.
->>>
->>> Note that patch 4 changes the sstate hash of all rootfs, so the first
->>> pipeline after it rebuilds everything once.
->>>
->>> Tested with internal runners.
->>>
->>> Best,
->>> Tobias
->>>
->>> Tobias Schaffner (7):
->>>    ci: print the sstate statistics only with SSTATE_DEBUG
->>>    ci: clean the remote sstate cache in a separate pipeline
->>>    ci: compress the test images with zstd instead of gzip
->>>    ci: speed up the rootfs installation of the CI images
->>>    ci: read the sstate cache over https
->>>    scripts: s3-cache: take the cache name and directory as arguments
->>>    ci: keep the ccache of each build job in the S3 cache
->>>
->>>   .gitlab-ci.yml                              |  8 +++++
->>>   ci/lib/gitlab-ci-base.yml                   | 17 +++++-----
->>>   ci/sstate_clean.yml                         | 25 +++++++++++++++
->>>   kas/opt/ci.yaml                             |  8 ++++-
->>>   scripts/deploy_to_aws.sh                    |  6 ++--
->>>   scripts/run-lava-tests.sh                   |  2 +-
->>>   scripts/s3-cache.sh                         | 35 +++++++++++----------
->>>   tests/README.md                             |  3 ++
->>>   tests/jobs/xenomai-beagle-bone-black.yml    |  4 +--
->>>   tests/jobs/xenomai-hikey.yml                |  4 +--
->>>   tests/jobs/xenomai-qemu-amd64.yml           |  4 +--
->>>   tests/jobs/xenomai-qemu-arm64.yml           |  4 +--
->>>   tests/jobs/xenomai-qemu-armhf.yml           |  4 +--
->>>   tests/jobs/xenomai-qemu-riscv64.yml         |  4 +--
->>>   tests/jobs/xenomai-rpi4.yml                 |  4 +--
->>>   tests/jobs/xenomai-starfive-visionfive2.yml |  4 +--
->>>   tests/jobs/xenomai-x86-64-efi.yml           |  4 +--
->>>   17 files changed, 94 insertions(+), 46 deletions(-)
->>>   create mode 100644 ci/sstate_clean.yml
->>>
->>
->> Nice! Let me give this a try soon - I have workload...
->>
-> 
-> Applied the following:
->   - 1
->   - 2 with further cleanup
->   - 3
->   - 5
->   - 6 with fix
-> 
-> I factored out the man-page removal from patch 4. Its rest needs to go
-> via Isar. Patch 7 has been rewritten.
+On Freitag, 11. Dezember 2026 23:11 'Richard Weinberger (sigma star gmbh)' =
+via upstream wrote:
+> From: Richard Weinberger <richard@nod.at>
+>=20
+> While an out-of-band thread runs on a CPU, the in-band kernel is
+> frozen on that CPU. Linux's CPU statistics do not show this time as
+> such, so tools like top(1) give no hint that out-of-band load is
+> eating Linux's share of the CPU.
+>=20
+> Report the time spent out-of-band as steal time. A high out-of-band
+> load then shows up in the steal field of /proc/stat and in the "st"
+> column of top(1).
+>=20
+> Signed-off-by: Richard Weinberger <richard@nod.at>
+> ---
+>  include/linux/dovetail.h |  4 ++++
+>  kernel/dovetail.c        |  5 +++++
+>  kernel/sched/cputime.c   | 17 +++++++++++------
+>  3 files changed, 20 insertions(+), 6 deletions(-)
 
-Thanks for polishing this.
+I forgot about the tickless case. A change like this is needed too.
+Otherwise idle and steal time have an overlap and top(1) reports not enough
+steal time.
 
-> I still have the feeling that our cluster runs with breaks-on most of
-> the time. Startup of instances is often taking minutes. And then the
-> nodes are overloaded, either compute or I/O-wise. An uncached build
-> should take 20 min. at most, not 40 or more.
+diff --git a/kernel/time/tick-sched.c b/kernel/time/tick-sched.c
+index d1f27df1e60ef..e01292371326c 100644
+=2D-- a/kernel/time/tick-sched.c
++++ b/kernel/time/tick-sched.c
+@@ -753,14 +753,25 @@ static void tick_nohz_update_jiffies(ktime_t now)
+=20
+ static void tick_nohz_stop_idle(struct tick_sched *ts, ktime_t now)
+ {
++	u64 oob, deduct;
+ 	ktime_t delta;
+=20
+ 	if (WARN_ON_ONCE(!tick_sched_flag_test(ts, TS_FLAG_IDLE_ACTIVE)))
+ 		return;
+=20
+ 	delta =3D ktime_sub(now, ts->idle_entrytime);
++	oob =3D oob_steal_time(smp_processor_id()) - ts->idle_oob_entry;
+=20
+ 	write_seqcount_begin(&ts->idle_sleeptime_seq);
++
++	/* out-of-band time of earlier periods, as much as fits in this one. */
++	deduct =3D min_t(u64, ts->idle_oob_pending, ktime_to_ns(delta));
++	delta =3D ktime_sub_ns(delta, deduct);
++	ts->idle_oob_pending -=3D deduct;
++
++	/* out-of-band time of this period, to be deducted from later ones. */
++	ts->idle_oob_pending +=3D oob;
++
+ 	if (nr_iowait_cpu(smp_processor_id()) > 0)
+ 		ts->iowait_sleeptime =3D ktime_add(ts->iowait_sleeptime, delta);
+ 	else
+@@ -777,6 +788,7 @@ static void tick_nohz_start_idle(struct tick_sched *ts)
+ {
+ 	write_seqcount_begin(&ts->idle_sleeptime_seq);
+ 	ts->idle_entrytime =3D ktime_get();
++	ts->idle_oob_entry =3D oob_steal_time(smp_processor_id());
+ 	tick_sched_flag_set(ts, TS_FLAG_IDLE_ACTIVE);
+ 	write_seqcount_end(&ts->idle_sleeptime_seq);
+=20
+@@ -802,6 +814,8 @@ static u64 get_cpu_sleep_time_us(struct tick_sched *ts,=
+ ktime_t *sleeptime,
+ 		if (tick_sched_flag_test(ts, TS_FLAG_IDLE_ACTIVE) && compute_delta) {
+ 			ktime_t delta =3D ktime_sub(now, ts->idle_entrytime);
+=20
++			delta =3D ktime_sub_ns(delta, min_t(u64, ts->idle_oob_pending,
++					     ktime_to_ns(delta)));
+ 			idle =3D ktime_add(*sleeptime, delta);
+ 		} else {
+ 			idle =3D *sleeptime;
+diff --git a/kernel/time/tick-sched.h b/kernel/time/tick-sched.h
+index b4a7822f495d3..253094c218a01 100644
+=2D-- a/kernel/time/tick-sched.h
++++ b/kernel/time/tick-sched.h
+@@ -100,6 +100,11 @@ struct tick_sched {
+=20
+ 	/* Clocksource changes */
+ 	unsigned long			check_clocks;
++
++	/* OOB time counter when idle was entered (ns) */
++	u64				idle_oob_entry;
++	/* OOB time not yet deducted from idle time (ns) */
++	u64				idle_oob_pending;
+ };
+=20
+ extern struct tick_sched *tick_get_tick_sched(int cpu);
 
-That's a limitation of the AWS cluster and out of our control right now
-right?
+Thanks,
+//richard
 
-> In order to test ccache, I ran sstate-clean with MAX_AGE=0, dropping all
-> artifacts [1]. The result were failing builds, e.g. [2], because the
-> sstate database is apparently still pointing to some of the dropped
-> bits. Looks like an Isar issue as well.
+=2D-=20
+=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8Bsigma star gmbh | Eduard-Bodem=
+=2DGasse 6, 6020 Innsbruck, AUT UID/VAT Nr:
+ATU 66964118 | FN: 374287y
 
-I will have a look at that next week.
-
-Best,
-Tobias
-
-> Thanks,
-> Jan
-> 
-> [1] https://gitlab.com/Xenomai/xenomai-images/-/jobs/18907733447
-> [2] https://gitlab.com/Xenomai/xenomai-images/-/jobs/18898211079
-> 
 
