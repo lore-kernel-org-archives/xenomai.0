@@ -1,64 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.183.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.65.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797530865;
-	b=veFegZxbkkkr5I9aHknUTcJIxscTqffTs7JwdzmDMGW/2yqBVs90NbmauevIJpvy+iY4
-	 pi45P+WqaJmc+jlsnjXWOnlRyAqhPZX2oKSCJVQVZkosaDHnqyPAkGWmp5M1xnOMdSbwD
-	 rZf/7tXqoteVxbCTWHPUrm8a4hYAJqUfXAfF2wcVncCwopiDZTxY1hsNmOdkn8N0BAZ0h
-	 ZJ5VGE958A/JxH8zsY/CorI/1RHr8nbs/MlgxhS7f0OeLM3lJ1L20b+dAZHGIhIGzTA4f
-	 h0sxOd9Hon3QxjnPncBKgYntMChJASpg1z6yU7TZoBjAr/wPYze8Ny2nmLqoXTzpioQ==
+	t=1797542552;
+	b=vu6qWYK5VIphH5NU7YFcHybfskLA22bIMqUPqnkrFxUhht20IautzL5g2FU2Uem4PEcT
+	 t/4+djcbVas2VuSj0UhyPBb+M9AQfYkI47YK45JInA0+Rm1vovcd2Yr1dNlyhLQQzadwx
+	 fB7LbvCNtlXI7ZC7Q/fSKyN+w4br5u7b8I/WNzz66z/lvPdrb7OQT5eQhr8fWNM2QEXBG
+	 7ZaGYv0uQ5Qkp9nPxQiZ5m1751twF4CKVdm95WtGZodZLsaU0LohSP1NZ7Nvd9/nOfaBo
+	 xhE5d6roz3ch794KGpTwMxesEYII31lJF7gefgEXPTl9cvnj91knVlQHySY1lrLt9kQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797530865;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
-	 References:User-Agent:Date:Message-ID:MIME-Version:Content-Type:
-	 X-GND-Sasl:X-GND-State:X-GND-Score:X-GND-Cause;
-	bh=XeoEYx/r2+xA5H68fxRpgvnfby1+wxuRLAFcHw3Bjwg=;
-	b=5kT0gG+cuwqmO+lt+0/bqLALH/Z0FyRBhHYmO3fYAZtoKXAhwSkXJ20+Eyl4+lY7GOn6
-	 q6ZZwzXLZj14C3XiomRSTbKGuv1yDbHWl7RECdLG7OAMs9fDg5fbmdDAt87RvfrUCmLa6
-	 GZPwTlKFIfagd8PP/BLE+Gae3S0bsMMh+lnhvPWQqa7VVsh1GKBEprOHr1DdnG/WKbdiD
-	 WofQuafa5DS97XAIeziqBw4/8N2JpTRH3JLhFUjNj3V5V/k+fR1Z+nj4C5GDYVFnHam4f
-	 7ou3OgkzRI41oO4qQCXG/0mwnfJld7+GufQkJ1Ou7hW4Rcd2JAS0r/ldxGWHhjRrfSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797542552;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:X-Flowmailer-Platform:Feedback-ID;
+	bh=qQ45K4MQuCjh16PsDkpmVibnGlCInuFN7WlIbzPOh/A=;
+	b=EbX7CIifSOg7yiFAoOnN2RMcOfLuHwHdVsYU8kaTYajkf3Ie4Km690RhR/PTbaag04gz
+	 AqiIikaCgENa9nGXzd/tFh59NgzlTGF93l21UUugvPzugJsGzzX85v2NKMQdoMgX5XMBd
+	 1x93X/wc6dsDNg43c2mQhgVAL6Kk++GRYoPzLlTSyGJQ2VzZXzaykMrdVNjJllHMBRQa1
+	 DaTOQsJVIJaog+4prTL4X3WYgWvZ6qWtIxcTyaB47zfCyMbgEGIhtmZRosrPue+MqtBNg
+	 vZdgT2KmFOBFAJJMDH+w8edq/uKki62bxpBEfQgyEWIJm/f3JkbY6NnNh3UMPB1LvAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=xenomai.org;
-	spf=pass smtp.mailfrom=xenomai.org;
-	dkim=pass header.d=xenomai.org header.i=@xenomai.org header.a=rsa-sha256 header.s=gm1 header.b=Q065ejGz;
-	arc=none smtp.remote-ip=217.70.183.200
-Received: from relay7-d.mail.gandi.net (relay7-d.mail.gandi.net [217.70.183.200])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=siemens.com;
+	spf=pass smtp.mailfrom=rts-flowmailer.siemens.com;
+	dkim=pass header.d=siemens.com header.i=florian.bezdeka@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=GglF3tBL;
+	arc=none smtp.remote-ip=185.136.65.227
+Received: from mta-65-227.siemens.flowmailer.net (mta-65-227.siemens.flowmailer.net [185.136.65.227])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B938606A31D
-	for <xenomai@lists.linux.dev>; Thu, 17 Dec 2026 18:07:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B938606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=xenomai.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xenomai.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA181606A31D
+	for <xenomai@lists.linux.dev>; Thu, 17 Dec 2026 21:22:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA181606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rts-flowmailer.siemens.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=xenomai.org header.i=@xenomai.org header.a=rsa-sha256 header.s=gm1 header.b=Q065ejGz
-Received: by mail.gandi.net (Postfix) with ESMTPSA id EA2DA3F463;
-	Thu, 17 Dec 2026 18:07:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=xenomai.org; s=gm1;
-	t=1797530856;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=XeoEYx/r2+xA5H68fxRpgvnfby1+wxuRLAFcHw3Bjwg=;
-	b=Q065ejGz/nzYK6DlMXo7NjGLrg11x/oIO7tga7/Z2xoEGOoJGDNrxtjN35xM4ZwYWFukwf
-	8InJ/Kineq+eq92WuFsQ32fY11VdF3ofq2hjnKfAIbiy0GflaB8JaUAvYXoigNL4zlkQlq
-	+VVzzRFwY++phtPgo9P1Fkv+KpR8kiomvOO+tD/17kKnibKOW3DZqdK3C4vCiczUC8gY/w
-	nbLxa5qktqqJBtyJ5Km3LpG+u5AMHgkJg077QwVrO5Wp+w8ceB+S6OeMSDw6gLeGZR+XRM
-	xVVL9nTt3ES2DOKqcXz0qI9Cnw/ppxclNd/XB8GmMT/pWkFmc/e5AT2Qd5RMKA==
-From: Philippe Gerum <rpm@xenomai.org>
-To: "Richard Weinberger (sigma star gmbh)" <rw@kernel.org>
-Cc: xenomai@lists.linux.dev,  upstream+xenomai@sigma-star.at,  Richard
- Weinberger <richard@nod.at>
-Subject: Re: [PATCH 3/5] cobalt/sched-sporadic: stop budget accounting on RT
- throttling
-In-Reply-To: <20261201141207.2876277-4-rw@kernel.org> (Richard Weinberger's
-	message of "Tue, 1 Dec 2026 15:12:05 +0100")
-References: <20261201141207.2876277-1-rw@kernel.org>
-	<20261201141207.2876277-4-rw@kernel.org>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Thu, 17 Dec 2026 19:07:35 +0100
-Message-ID: <87jyl7wzko.fsf@xenomai.org>
+	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=florian.bezdeka@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=GglF3tBL
+Received: by mta-65-227.siemens.flowmailer.net with ESMTPSA id 202612172122276137100a2300020718
+        for <xenomai@lists.linux.dev>;
+        Thu, 17 Dec 2026 22:22:27 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
+ d=siemens.com; i=florian.bezdeka@siemens.com;
+ h=from:from:sender:to:to:cc:subject:subject:content-type:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
+ bh=qQ45K4MQuCjh16PsDkpmVibnGlCInuFN7WlIbzPOh/A=;
+ b=GglF3tBLfLob3ZygR+oa5vPQMhp7s9Svd0Ih/jS8Hc5+mGk3kDfa5eZapweaMtgvW+VJXP
+ 3tjLS3koQmjssiuiJKiyUVAvpUlPRMKNeJkwYsKx46U1pA2I6sJWaJVoV9lQP4Hod2dPl6XJ
+ 2+buFSlXDEKy+DJ8FSM5V+Qn2sxZZTXbd66QUdtTKVR7S7Wo/PFNfRg6gPHkfJHvEvrSqbEh
+ iHyAlKNCdm9n1x0bpsJ+AM8cwtDkrSxIMP0M30FzSX2YfT0Wtdh16xOjw4HNcZJ8x/1B1zax
+ sFxKH2fy1a7LjLUE7clxUmmvxqf3VXRZ6wREWR2BKoB4lILCwhwbItVA==;
+Message-ID: <e06abdf67a57c12f29d5be15a629b798628181e6.camel@siemens.com>
+Subject: Re: [PATCH] entry: irq_pipeline: synchronize in-band irqs on user
+ exit
+From: Florian Bezdeka <florian.bezdeka@siemens.com>
+To: Philippe Gerum <rpm@xenomai.org>, Xenomai <xenomai@lists.linux.dev>
+Date: Thu, 17 Dec 2026 22:22:27 +0100
+In-Reply-To: <87a4m3yg7a.fsf@xenomai.org>
+References: <87a4m3yg7a.fsf@xenomai.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: xenomai@lists.linux.dev
 List-Id: <xenomai.lists.linux.dev>
 List-Post: <mailto:xenomai@lists.linux.dev>
@@ -68,50 +63,81 @@ List-Unsubscribe: <mailto:xenomai+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:xenomai+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-GND-Sasl: rpm@xenomai.org
-X-GND-State: clean
-X-GND-Score: -100
-X-GND-Cause: dmFkZTFb+US/e1fG55ICZ9IQLCkRC2lUjCE24HUsXcVr0jK9ou72r5k5+pEBP0B1NwpuA4JezvjsT/hV+7ura7DOSRtc3Oj3nuy6QJY2b3HJWoRYe/ze0PK3oTK8RZntBRJqJ/0iV2zwSV9bHjj418+FyejptpZ38sw/sw04c7TO7/OljUnvlZdK6N7AmpY0Vc3L8htFga7G436K/4bMM/4yHBUlqWQDcfsIxt74+JNLFZikAL3185KGYRNp9UPvBX8d83lMJb/xRlynQGxGDYHt5WAffdhm7zrpL32bWLUI/ytrt0ZDYL4tl72YHLIEQlkqG4lLlxQcSKi8Ljcez5501cv7CSJygYm/1s5RkbmTNw+TIECGCGUqzvElW9dUi/oRqoPynsqmvaypji33EJzUiUC2t1RpPsb4xo5Ew1X7gWdb2JHtXosl8Ym4Wb4Q7qWFCJHO7lED+fACaWY7TKUvtBOJzF7qI5XXbAIAWzHvQKGuonC85rc+4ZgM8sOnq9JO5tDmDEUEVOcQy+MSaPqYfUpN2tg0/79FFqjuFDstacXK/kcY04/9fsTBQCquflwSAXjDprevs3VtT62EZ5r3c/lkBRvAy6rta6YGHW9uF9ks9W0etx52H/WKSyYMThIZHoV7d72RfcJDv2z/FT0b8k0cpEmYZTQyCUbSGjh1Ed9JtQ
+X-Flowmailer-Platform: Siemens
+Feedback-ID: 519:519-68982:519-21489:flowmailer
 
-"Richard Weinberger (sigma star gmbh)" <rw@kernel.org> writes:
-
-> From: Richard Weinberger <richard@nod.at>
->
-> When RT throttling switches a sporadic thread out, sched_pick() is
-> bypassed and sporadic_suspend_activity() is not called. The drop
-> timer keeps running while the CPU is throttled, charging the thread
-> for time it did not run and possibly demoting it to its low priority.
->
-> Implement the sched_throttle hook to suspend budget accounting.
->
-> Signed-off-by: Richard Weinberger <richard@nod.at>
+On Thu, 2026-12-17 at 16:01 +0100, Philippe Gerum wrote:
+> In-band interrupts may be logged while the in-band stage is stalled
+> with hard irqs on before returning to user mode. For instance, the
+> core may turn hard irqs on from its RETUSER handler, with the in-band
+> stage stalled.
+>=20
+> Synchronize the log on the exit path to user mode, the way we already
+> do on return to kernel mode.
+>=20
+> Signed-off-by: Philippe Gerum <rpm@xenomai.org>
 > ---
->  kernel/cobalt/sched-sporadic.c | 7 +++++++
->  1 file changed, 7 insertions(+)
->
-> diff --git a/kernel/cobalt/sched-sporadic.c b/kernel/cobalt/sched-sporadic.c
-> index bec8dcb53..78687bf92 100644
-> --- a/kernel/cobalt/sched-sporadic.c
-> +++ b/kernel/cobalt/sched-sporadic.c
-> @@ -395,6 +395,12 @@ swap:
->  	return next;
->  }
->  
-> +static void xnsched_sporadic_throttle(struct xnthread *curr)
+>  include/linux/irq-entry-common.h | 24 +++++++++++++++++++++++-
+>  1 file changed, 23 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/include/linux/irq-entry-common.h b/include/linux/irq-entry-c=
+ommon.h
+> index 5e91fbc60d502..1cc43d1cde3f1 100644
+> --- a/include/linux/irq-entry-common.h
+> +++ b/include/linux/irq-entry-common.h
+> @@ -179,6 +179,22 @@ void arch_do_signal_or_restart(struct pt_regs *regs)=
+;
+>  /* Handle pending TIF work */
+>  unsigned long exit_to_user_mode_loop(struct pt_regs *regs, unsigned long=
+ ti_work);
+> =20
+> +/*
+> + * In-band interrupts may have been logged while the in-band stage was
+> + * stalled with hard irqs on, play them back before leaving to user
+> + * mode.
+> + */
+> +static __always_inline void sync_inband_log(void) /* inband, hard irqs o=
+ff */
 > +{
-> +	if (curr->pss)
-> +		sporadic_suspend_activity(curr);
+> +#ifdef CONFIG_IRQ_PIPELINE
+> +=09if (unlikely(stage_irqs_pending(this_inband_staged()))) {
+> +=09=09hard_local_irq_enable();
+> +=09=09local_irq_enable();
+> +=09=09local_irq_disable_full();
+> +=09}
+> +#endif
 > +}
 > +
+>  static __always_inline bool do_retuser(unsigned long ti_work)
+>  {
+>  #ifdef CONFIG_DOVETAIL
+> @@ -216,10 +232,16 @@ static __always_inline void __exit_to_user_mode_pre=
+pare(struct pt_regs *regs,
+> =20
+>  =09lockdep_assert_irqs_disabled();
+> =20
+> +again:
+> +=09/*
+> +=09 * Synchronize the interrupt log before the work flags are
+> +=09 * read, since an interrupt handler may ask for rescheduling.
+> +=09 */
+> +=09sync_inband_log();
+> +
 
-This may not do what you want it to do: suspending activity in this
-context means planning for a budget refill right before yielding the
-CPU. When the replenishment timer goes off, the thread switches back to
-normal priority if it was lowered. I'm under the impression that the
-generic code which calls the throttling handler would expect the policy
-module to actually freeze the target thread in its own way, which it
-won't in that case, but pile up runtime credit recharges instead.
+If I'm not mistaken:
 
--- 
-Philippe.
+syscall_exit_to_user_mode
+  syscall_exit_to_user_mode_prepare
+    __exit_to_user_mode_prepare
+       sync_inband_log
+
+At least in this call stack I couldn't find a running_inband() filter.
+
+Only looking at sync_inband_log(), without following all the call
+chains, maybe we can express somehow that this function is only called
+over user space, and when running inband.
+
+Callers - maybe except the one above - seem to take care about that, but
+maybe a WARN(), BUG(), ... would help to express that.
+
+Florian
