@@ -1,56 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.183.196
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.183.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797528363;
-	b=DdUQIEhCCGORat2jAS0n+KNLoyu7/lDvZr/5F84Zh5HsTDMYQbZmsHrZKE3fKLTT9zND
-	 eqeBR3fNqbKi6PxEQyw/QVbGibY65OLIyUXhh/c8dNVpi2gLUBVK1M+vb0aS8Gmxbw2kc
-	 UUFck9SmfcUr5FMsi8K3M7iSbnW5Mn/SN3itaICybjMenlYWra4egFxkCghz/e+6QgOqS
-	 pkdnTIAy81l7y3MJJSJ/EixziU9bXcwIrKTd1n+YkhRWFGmZLZbGSnEHTTwWjp9L6Sn5h
-	 zPxdW+6AASoVAq10k65K39cs8Sitdd767tujcmVPs68He1Gaq7qlB920Fumzeny9OQA==
+	t=1797530865;
+	b=veFegZxbkkkr5I9aHknUTcJIxscTqffTs7JwdzmDMGW/2yqBVs90NbmauevIJpvy+iY4
+	 pi45P+WqaJmc+jlsnjXWOnlRyAqhPZX2oKSCJVQVZkosaDHnqyPAkGWmp5M1xnOMdSbwD
+	 rZf/7tXqoteVxbCTWHPUrm8a4hYAJqUfXAfF2wcVncCwopiDZTxY1hsNmOdkn8N0BAZ0h
+	 ZJ5VGE958A/JxH8zsY/CorI/1RHr8nbs/MlgxhS7f0OeLM3lJ1L20b+dAZHGIhIGzTA4f
+	 h0sxOd9Hon3QxjnPncBKgYntMChJASpg1z6yU7TZoBjAr/wPYze8Ny2nmLqoXTzpioQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797528363;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Subject:User-Agent:Date:
-	 Message-ID:MIME-Version:Content-Type:X-GND-Sasl:X-GND-Score:
-	 X-GND-Cause:X-GND-State;
-	bh=KFNxctI0tpObLtEsg5xo/sc5DR5sKl7V0WJgsx8ohC4=;
-	b=Rc8+1H31hRCBdOBtD96U+fSjBPbszpZxhDqBr/emC3nrEfLPddMDq8gxpfamrOxDhGv/
-	 HghRMiT/QZ8Jfv5lXMmciFmlt8ra5mQHNY6wKTb91kFDjbsLAce7TPiZUTz2VU7ke8yTV
-	 3Dcgspx+Nwbzxb6fSWFZeJEzhIp9ME2UaQ+wlBXyGrh03OOlN+0+Up1Laj21cxCA9CSD4
-	 ZH4Ys3j2EsSyfcjFgfacx7HaOjl/YbZu++cM6+3NjVzFlLMkhjuTEk6jBJ/ebHq7NqWJT
-	 sp5KNTfZlIWHq30efPoqcUSQH5y9NMQWULRTTKq9VGziq3O9wicXoey/VZ+x8A9a8og==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797530865;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
+	 References:User-Agent:Date:Message-ID:MIME-Version:Content-Type:
+	 X-GND-Sasl:X-GND-State:X-GND-Score:X-GND-Cause;
+	bh=XeoEYx/r2+xA5H68fxRpgvnfby1+wxuRLAFcHw3Bjwg=;
+	b=5kT0gG+cuwqmO+lt+0/bqLALH/Z0FyRBhHYmO3fYAZtoKXAhwSkXJ20+Eyl4+lY7GOn6
+	 q6ZZwzXLZj14C3XiomRSTbKGuv1yDbHWl7RECdLG7OAMs9fDg5fbmdDAt87RvfrUCmLa6
+	 GZPwTlKFIfagd8PP/BLE+Gae3S0bsMMh+lnhvPWQqa7VVsh1GKBEprOHr1DdnG/WKbdiD
+	 WofQuafa5DS97XAIeziqBw4/8N2JpTRH3JLhFUjNj3V5V/k+fR1Z+nj4C5GDYVFnHam4f
+	 7ou3OgkzRI41oO4qQCXG/0mwnfJld7+GufQkJ1Ou7hW4Rcd2JAS0r/ldxGWHhjRrfSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=xenomai.org;
 	spf=pass smtp.mailfrom=xenomai.org;
-	dkim=pass header.d=xenomai.org header.i=@xenomai.org header.a=rsa-sha256 header.s=gm1 header.b=ihYpX78i;
-	arc=none smtp.remote-ip=217.70.183.196
-Received: from relay4-d.mail.gandi.net (relay4-d.mail.gandi.net [217.70.183.196])
+	dkim=pass header.d=xenomai.org header.i=@xenomai.org header.a=rsa-sha256 header.s=gm1 header.b=Q065ejGz;
+	arc=none smtp.remote-ip=217.70.183.200
+Received: from relay7-d.mail.gandi.net (relay7-d.mail.gandi.net [217.70.183.200])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBFF1606A334
-	for <xenomai@lists.linux.dev>; Thu, 17 Dec 2026 17:26:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBFF1606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B938606A31D
+	for <xenomai@lists.linux.dev>; Thu, 17 Dec 2026 18:07:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B938606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=xenomai.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xenomai.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=xenomai.org header.i=@xenomai.org header.a=rsa-sha256 header.s=gm1 header.b=ihYpX78i
-Received: by mail.gandi.net (Postfix) with ESMTPSA id 193D13EDDA
-	for <xenomai@lists.linux.dev>; Thu, 17 Dec 2026 17:26:00 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=xenomai.org header.i=@xenomai.org header.a=rsa-sha256 header.s=gm1 header.b=Q065ejGz
+Received: by mail.gandi.net (Postfix) with ESMTPSA id EA2DA3F463;
+	Thu, 17 Dec 2026 18:07:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=xenomai.org; s=gm1;
-	t=1797528361;
+	t=1797530856;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:mime-version:mime-version:content-type:content-type;
-	bh=KFNxctI0tpObLtEsg5xo/sc5DR5sKl7V0WJgsx8ohC4=;
-	b=ihYpX78iMFxI9riYjYGZeNYtLq+3F5aO6RJc7Y0NIxTx6qbFWZKZs5PBYj0CtRNmq1RY6/
-	YIGgbYDMJryttvndoR2GXu8EIZUWGAyAg/jRmUY1RKJrhROG30eYZH2wlPawxW5vGudkiI
-	DdzwCLY2UE9utEb4IXGE2QStJ00ZHqMF5ZQRgv0yfk8TfTWNnuYde/PhCjItPOwZW5C7NR
-	irgJbEu6WRtZmQE7RMdin2H4k6XJ+Q++LWhO5gLoSDPuPpjQj04wa3tT/0b2wFHa9V9lc0
-	nJLrZ7+EbfPA+8CuK00yxxCSxTRUOAjjeDc8LiXiwkjOVxjid7UiSiGoKrLYNA==
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=XeoEYx/r2+xA5H68fxRpgvnfby1+wxuRLAFcHw3Bjwg=;
+	b=Q065ejGz/nzYK6DlMXo7NjGLrg11x/oIO7tga7/Z2xoEGOoJGDNrxtjN35xM4ZwYWFukwf
+	8InJ/Kineq+eq92WuFsQ32fY11VdF3ofq2hjnKfAIbiy0GflaB8JaUAvYXoigNL4zlkQlq
+	+VVzzRFwY++phtPgo9P1Fkv+KpR8kiomvOO+tD/17kKnibKOW3DZqdK3C4vCiczUC8gY/w
+	nbLxa5qktqqJBtyJ5Km3LpG+u5AMHgkJg077QwVrO5Wp+w8ceB+S6OeMSDw6gLeGZR+XRM
+	xVVL9nTt3ES2DOKqcXz0qI9Cnw/ppxclNd/XB8GmMT/pWkFmc/e5AT2Qd5RMKA==
 From: Philippe Gerum <rpm@xenomai.org>
-To: Xenomai <xenomai@lists.linux.dev>
-Subject: [PATCH] riscv: dovetail: fix endless trap on oob warning
+To: "Richard Weinberger (sigma star gmbh)" <rw@kernel.org>
+Cc: xenomai@lists.linux.dev,  upstream+xenomai@sigma-star.at,  Richard
+ Weinberger <richard@nod.at>
+Subject: Re: [PATCH 3/5] cobalt/sched-sporadic: stop budget accounting on RT
+ throttling
+In-Reply-To: <20261201141207.2876277-4-rw@kernel.org> (Richard Weinberger's
+	message of "Tue, 1 Dec 2026 15:12:05 +0100")
+References: <20261201141207.2876277-1-rw@kernel.org>
+	<20261201141207.2876277-4-rw@kernel.org>
 User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Thu, 17 Dec 2026 17:39:40 +0100
-Message-ID: <87pkuzx1hz.fsf@xenomai.org>
+Date: Thu, 17 Dec 2026 19:07:35 +0100
+Message-ID: <87jyl7wzko.fsf@xenomai.org>
 X-Mailing-List: xenomai@lists.linux.dev
 List-Id: <xenomai.lists.linux.dev>
 List-Post: <mailto:xenomai@lists.linux.dev>
@@ -62,86 +70,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
 X-GND-Sasl: rpm@xenomai.org
-X-GND-Score: 0
-X-GND-Cause: dmFkZTG3dBsh/g/3+zN8g6pL2AAS2UUnNF/lQuw5L2iCNVaGzZzSFuErp6aEhtWV+/0juT9YYYHaqIbbOih3f0o55PXWUeihAaaMlZFPJv3N4i0A6MxjhT0lZP5Jz8vdp3qdcjhKOUKi08RSa75DONJd8uSpJM7KQA7NJ+rYOF0jmakj0gxv8J3zHjLv93ltkhBBrQR88as0zXvHb7cO1r4pylKAqcRCDcLXpll1tyBdB9nq7A7zenBitN4XTtbyg10S3HJn5ReugXuP/zNtZOSNrG2yLunWahzDwqKDr5OASJDBp0ylu9LDnmOsyXiA9COyxb6G7HOe2uh2lwEGi/EfRLS0GgIFbZ+69pIXI7Qj07NKrBbZCKUKOKCsWx/hGSbl0wyag6Oe5nIFYXrtUM7QSqxL/hHRHurXARxzI/ZQE8wXD4aYJ0N1Dp54VKr2W5WyA7tEyj29GXwS3JPMF50zyx0YBpbVMB1riCuiBnI1rvXER0QWMvY+KbcZSVjlltvyaTciSaWxdbHn9aaauaWisOofaMpedXDbt08qgi1ySSZ5dljG+6lbGYHfaK6p3qiqT/KA+sz+vVSeQIWRuDJRILIX761SbOwKkb1A3pPvtt7rTfAwwO2/0OI2Glnwpvqr39+kC8hkQQJH+0rXnxNIpq7AD0V/h6vm5NFbH7ZQcUAUvQ
 X-GND-State: clean
+X-GND-Score: -100
+X-GND-Cause: dmFkZTFb+US/e1fG55ICZ9IQLCkRC2lUjCE24HUsXcVr0jK9ou72r5k5+pEBP0B1NwpuA4JezvjsT/hV+7ura7DOSRtc3Oj3nuy6QJY2b3HJWoRYe/ze0PK3oTK8RZntBRJqJ/0iV2zwSV9bHjj418+FyejptpZ38sw/sw04c7TO7/OljUnvlZdK6N7AmpY0Vc3L8htFga7G436K/4bMM/4yHBUlqWQDcfsIxt74+JNLFZikAL3185KGYRNp9UPvBX8d83lMJb/xRlynQGxGDYHt5WAffdhm7zrpL32bWLUI/ytrt0ZDYL4tl72YHLIEQlkqG4lLlxQcSKi8Ljcez5501cv7CSJygYm/1s5RkbmTNw+TIECGCGUqzvElW9dUi/oRqoPynsqmvaypji33EJzUiUC2t1RpPsb4xo5Ew1X7gWdb2JHtXosl8Ym4Wb4Q7qWFCJHO7lED+fACaWY7TKUvtBOJzF7qI5XXbAIAWzHvQKGuonC85rc+4ZgM8sOnq9JO5tDmDEUEVOcQy+MSaPqYfUpN2tg0/79FFqjuFDstacXK/kcY04/9fsTBQCquflwSAXjDprevs3VtT62EZ5r3c/lkBRvAy6rta6YGHW9uF9ks9W0etx52H/WKSyYMThIZHoV7d72RfcJDv2z/FT0b8k0cpEmYZTQyCUbSGjh1Ed9JtQ
 
-A failed __WARN assertion on the oob stage locks up the CPU, trapping
-forever on the same break instruction with hard irqs off.
+"Richard Weinberger (sigma star gmbh)" <rw@kernel.org> writes:
 
-do_trap_break() runs handle_break() only if the companion core switched
-the current context to the in-band stage. This never happens for a
-kernel trap, which is handled as an NMI, in which case the core denies
-the switch. As a result, the assertion is not reported, and epc still
-points at the break instruction on return.
+> From: Richard Weinberger <richard@nod.at>
+>
+> When RT throttling switches a sporadic thread out, sched_pick() is
+> bypassed and sporadic_suspend_activity() is not called. The drop
+> timer keeps running while the CPU is throttled, charging the thread
+> for time it did not run and possibly demoting it to its low priority.
+>
+> Implement the sched_throttle hook to suspend budget accounting.
+>
+> Signed-off-by: Richard Weinberger <richard@nod.at>
+> ---
+>  kernel/cobalt/sched-sporadic.c | 7 +++++++
+>  1 file changed, 7 insertions(+)
+>
+> diff --git a/kernel/cobalt/sched-sporadic.c b/kernel/cobalt/sched-sporadic.c
+> index bec8dcb53..78687bf92 100644
+> --- a/kernel/cobalt/sched-sporadic.c
+> +++ b/kernel/cobalt/sched-sporadic.c
+> @@ -395,6 +395,12 @@ swap:
+>  	return next;
+>  }
+>  
+> +static void xnsched_sporadic_throttle(struct xnthread *curr)
+> +{
+> +	if (curr->pss)
+> +		sporadic_suspend_activity(curr);
+> +}
+> +
 
-Report a failed __WARN assertion directly from the oob stage, then
-resume past the break instruction, the way x86 does.
-
-Signed-off-by: Philippe Gerum <rpm@xenomai.org>
----
- arch/riscv/kernel/traps.c | 41 ++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 40 insertions(+), 1 deletion(-)
-
-diff --git a/arch/riscv/kernel/traps.c b/arch/riscv/kernel/traps.c
-index 897fb63ff10b3..c3e43196dd2a6 100644
---- a/arch/riscv/kernel/traps.c
-+++ b/arch/riscv/kernel/traps.c
-@@ -356,6 +356,45 @@ void handle_break(struct pt_regs *regs)
- }
- NOKPROBE_SYMBOL(handle_break);
- 
-+#ifdef CONFIG_IRQ_PIPELINE
-+/*
-+ * We do not switch in-band upon a failed __WARN assertion, since it
-+ * might have tripped in a section of code which would not be happy to
-+ * switch stage. Report it from the oob stage, then resume past the
-+ * break instruction.
-+ */
-+static noinstr bool handle_oob_warn(struct pt_regs *regs)
-+{
-+	bool handled = false;
-+
-+	if (likely(running_inband()))
-+		return false;
-+
-+	instrumentation_begin();
-+
-+	if (!regs_irqs_disabled(regs))
-+		hard_local_irq_enable();
-+
-+	if (report_bug(regs->epc, regs) == BUG_TRAP_TYPE_WARN ||
-+		handle_cfi_failure(regs) == BUG_TRAP_TYPE_WARN) {
-+		regs->epc += get_break_insn_length(regs->epc);
-+		handled = true;
-+	}
-+
-+	if (!regs_irqs_disabled(regs))
-+		hard_local_irq_disable();
-+
-+	instrumentation_end();
-+
-+	return handled;
-+}
-+#else
-+static __always_inline bool handle_oob_warn(struct pt_regs *regs)
-+{
-+	return false;
-+}
-+#endif
-+
- asmlinkage __visible __trap_section void do_trap_break(struct pt_regs *regs)
- {
- 	if (user_mode(regs)) {
-@@ -369,7 +408,7 @@ asmlinkage __visible __trap_section void do_trap_break(struct pt_regs *regs)
- 			mark_trap_exit(regs);
- 		}
- 		irqentry_exit_to_user_mode(regs);
--	} else {
-+	} else if (!handle_oob_warn(regs)) {
- 		irqentry_state_t state = irqentry_nmi_enter(regs);
- 		if (mark_trap_entry(regs)) {
- 			handle_break(regs);
+This may not do what you want it to do: suspending activity in this
+context means planning for a budget refill right before yielding the
+CPU. When the replenishment timer goes off, the thread switches back to
+normal priority if it was lowered. I'm under the impression that the
+generic code which calls the throttling handler would expect the policy
+module to actually freeze the target thread in its own way, which it
+won't in that case, but pile up runtime credit recharges instead.
 
 -- 
 Philippe.
