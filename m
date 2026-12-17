@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.183.201
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.183.196
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797528213;
-	b=Slii8IRW5+ZBzDGZEY7MzEx6SPjmTfVgrzXRZbArP2N63u4ZOl35gMshBw+G/mODrnTD
-	 I4mKfMv5Ejgf49UDxbOZJVooMAxFenIs0w3uuVUWl49raqQnseW0Qj+G1PWEU8WC65FjV
-	 sJ77SvEWuVvKJOLS/OttvEiPiTye3eMBxKLzExuuxkJfceE4efoZqU1sZ6lwlqml395Fu
-	 c+sFWWXWCM7XepOff4UYqaz3DDg3wNWfebaf/IXKCK/ohh2P8KM9DP+kPaCCekHATFZXn
-	 z6qDEvuMuppfF33qgvDnPcSAeK5W9YNfRF+Bz1XMpaDhFFas/0H7lbvbQrpqVoXF9nw==
+	t=1797528363;
+	b=DdUQIEhCCGORat2jAS0n+KNLoyu7/lDvZr/5F84Zh5HsTDMYQbZmsHrZKE3fKLTT9zND
+	 eqeBR3fNqbKi6PxEQyw/QVbGibY65OLIyUXhh/c8dNVpi2gLUBVK1M+vb0aS8Gmxbw2kc
+	 UUFck9SmfcUr5FMsi8K3M7iSbnW5Mn/SN3itaICybjMenlYWra4egFxkCghz/e+6QgOqS
+	 pkdnTIAy81l7y3MJJSJ/EixziU9bXcwIrKTd1n+YkhRWFGmZLZbGSnEHTTwWjp9L6Sn5h
+	 zPxdW+6AASoVAq10k65K39cs8Sitdd767tujcmVPs68He1Gaq7qlB920Fumzeny9OQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797528213;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797528363;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Subject:User-Agent:Date:
 	 Message-ID:MIME-Version:Content-Type:X-GND-Sasl:X-GND-Score:
 	 X-GND-Cause:X-GND-State;
-	bh=wuyEv5ee6SwkXHOV19byps1tlgk3HYEqG7PLhRlh/As=;
-	b=bnhwjVp70oSrG8QdfZ2HJ1S5hzMmtCaEqOhNFlJwugbWZezDIGWRcXB6MSt5tiymf3/f
-	 xvEmlp1vf3Jxonfv+cVd/sxGAf7hEmLZdgEz34A/DbwXYd9p/jBiDx9Mn3wkyVuRqjZWB
-	 coeyI96e26efjEprPajRs7R61+KiMrEm4zQg9qnd5lmezHdwt4c2an8Jrs8x28CljSssz
-	 BcLE5Jm0Uy0F3IKSYU08JSIIMFzf80LwIyeaQEnIh7FfHFZ3RPIrrjic5hnuZAMCtBPWD
-	 CJOg83YYbMo+4lOn/XoLVrxb/7WMlIfGjWNjm06V26BWVnVWnQS3UbvdjeT02f215vA==
+	bh=KFNxctI0tpObLtEsg5xo/sc5DR5sKl7V0WJgsx8ohC4=;
+	b=Rc8+1H31hRCBdOBtD96U+fSjBPbszpZxhDqBr/emC3nrEfLPddMDq8gxpfamrOxDhGv/
+	 HghRMiT/QZ8Jfv5lXMmciFmlt8ra5mQHNY6wKTb91kFDjbsLAce7TPiZUTz2VU7ke8yTV
+	 3Dcgspx+Nwbzxb6fSWFZeJEzhIp9ME2UaQ+wlBXyGrh03OOlN+0+Up1Laj21cxCA9CSD4
+	 ZH4Ys3j2EsSyfcjFgfacx7HaOjl/YbZu++cM6+3NjVzFlLMkhjuTEk6jBJ/ebHq7NqWJT
+	 sp5KNTfZlIWHq30efPoqcUSQH5y9NMQWULRTTKq9VGziq3O9wicXoey/VZ+x8A9a8og==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=xenomai.org;
 	spf=pass smtp.mailfrom=xenomai.org;
-	dkim=pass header.d=xenomai.org header.i=@xenomai.org header.a=rsa-sha256 header.s=gm1 header.b=X31aUAwN;
-	arc=none smtp.remote-ip=217.70.183.201
-Received: from relay8-d.mail.gandi.net (relay8-d.mail.gandi.net [217.70.183.201])
+	dkim=pass header.d=xenomai.org header.i=@xenomai.org header.a=rsa-sha256 header.s=gm1 header.b=ihYpX78i;
+	arc=none smtp.remote-ip=217.70.183.196
+Received: from relay4-d.mail.gandi.net (relay4-d.mail.gandi.net [217.70.183.196])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A874606A33B
-	for <xenomai@lists.linux.dev>; Thu, 17 Dec 2026 17:23:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A874606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBFF1606A334
+	for <xenomai@lists.linux.dev>; Thu, 17 Dec 2026 17:26:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBFF1606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=xenomai.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xenomai.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=xenomai.org header.i=@xenomai.org header.a=rsa-sha256 header.s=gm1 header.b=X31aUAwN
-Received: by mail.gandi.net (Postfix) with ESMTPSA id 0F8BC3F50C
-	for <xenomai@lists.linux.dev>; Thu, 17 Dec 2026 17:23:30 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=xenomai.org header.i=@xenomai.org header.a=rsa-sha256 header.s=gm1 header.b=ihYpX78i
+Received: by mail.gandi.net (Postfix) with ESMTPSA id 193D13EDDA
+	for <xenomai@lists.linux.dev>; Thu, 17 Dec 2026 17:26:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=xenomai.org; s=gm1;
-	t=1797528211;
+	t=1797528361;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:mime-version:mime-version:content-type:content-type;
-	bh=wuyEv5ee6SwkXHOV19byps1tlgk3HYEqG7PLhRlh/As=;
-	b=X31aUAwNTWh/qtIo/ucNc/dkalbPbEd9emszCmPbhULDiigtzVtl4le0Y3il+KleQ+IhIC
-	Gf+P1m59p72L7aU5TUIZ1KyZHu5p6Ss3IGnnBFBFkhWYNkWFbCirTRoI3bzZuQwmIa2OnK
-	axj+K3UDJLjQMLkfqwSa0V5rUqL+MuoN6vcVfXxHh8odb6SbfM9Gu6PSEX29XQDhemBTes
-	t9VfYY2WcGppxwv3CVKFRXA2r2QyAXfK+VBdex7S9ZZm8Ste+ZeG9le4vqCkr0qpmcthH3
-	RGnOuey6v2FIkzf2LqaRnVl+c+hY5LMN0jEA3bcJI2yBzKaDQDvsTTcgTz7TJA==
+	bh=KFNxctI0tpObLtEsg5xo/sc5DR5sKl7V0WJgsx8ohC4=;
+	b=ihYpX78iMFxI9riYjYGZeNYtLq+3F5aO6RJc7Y0NIxTx6qbFWZKZs5PBYj0CtRNmq1RY6/
+	YIGgbYDMJryttvndoR2GXu8EIZUWGAyAg/jRmUY1RKJrhROG30eYZH2wlPawxW5vGudkiI
+	DdzwCLY2UE9utEb4IXGE2QStJ00ZHqMF5ZQRgv0yfk8TfTWNnuYde/PhCjItPOwZW5C7NR
+	irgJbEu6WRtZmQE7RMdin2H4k6XJ+Q++LWhO5gLoSDPuPpjQj04wa3tT/0b2wFHa9V9lc0
+	nJLrZ7+EbfPA+8CuK00yxxCSxTRUOAjjeDc8LiXiwkjOVxjid7UiSiGoKrLYNA==
 From: Philippe Gerum <rpm@xenomai.org>
 To: Xenomai <xenomai@lists.linux.dev>
-Subject: [PATCH] entry: irq_pipeline: don't check in-band state from oob
+Subject: [PATCH] riscv: dovetail: fix endless trap on oob warning
 User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Thu, 17 Dec 2026 18:02:40 +0100
-Message-ID: <871p7fyg6l.fsf@xenomai.org>
+Date: Thu, 17 Dec 2026 17:39:40 +0100
+Message-ID: <87pkuzx1hz.fsf@xenomai.org>
 X-Mailing-List: xenomai@lists.linux.dev
 List-Id: <xenomai.lists.linux.dev>
 List-Post: <mailto:xenomai@lists.linux.dev>
@@ -63,35 +63,85 @@ MIME-Version: 1.0
 Content-Type: text/plain
 X-GND-Sasl: rpm@xenomai.org
 X-GND-Score: 0
-X-GND-Cause: dmFkZTE3Qw2W/zMR/fjNcVFMQ+F8CMr2TaiY4MMSEc21rsoEcxlf5GXccufePVws3Ui0t3HIjncKcfg2OjBQUFnvn5m2RSXdS7Kq43bTsf2tRydK6ppmCQRHspqdnJOuxaFW+iI7SWA3zukM+g6Em8fgcLDafBKZQp8jojBsJ/bPp5SHZ2X2gTEHihKqOytZWKJEcdeVS+MKYGIRbF68pUp9haYl/hiyWEf01l92QhPomojx2YcRxLdp8MjhVem/8uGj1Mu4ll2G3kU1a5N3k5EpcQUaA+F2FG2ikg3G9aXHaZvDFk3KPBd+Drqx7kKZF9lKUqapbAufALYgplUf8STiducLO9jGsxZ/Cv7fVHsdPh7pIDs3RQunoPxd6QVRX04BgR45mtPosVXVyC16eo4h/aQdKHmamAC5hTI02tPXeNAOYs6XVIW8zPHvkUkYc7dCHjK7q/51GQMB6Kcuc6aeQ5dJiCTHFfVCOetuXDs6UhG2tawolgTVD0HJ3WOWWpEka9v+T5LjB8Fp8CllD2zcxNu35MmTIcsEUVRyXtihPOyQHXwEEzmn/hmPHqN0hPBzOw08UQ0J6SVWybezdIxd0D+UDbMfg4VoGXfTH3vyDx01RwWEztLyaW57bMsgM/UnaDcrlg/58G99pL/izUlKfQ4qfOw9BkUIefWzDASLuuI9BA
+X-GND-Cause: dmFkZTG3dBsh/g/3+zN8g6pL2AAS2UUnNF/lQuw5L2iCNVaGzZzSFuErp6aEhtWV+/0juT9YYYHaqIbbOih3f0o55PXWUeihAaaMlZFPJv3N4i0A6MxjhT0lZP5Jz8vdp3qdcjhKOUKi08RSa75DONJd8uSpJM7KQA7NJ+rYOF0jmakj0gxv8J3zHjLv93ltkhBBrQR88as0zXvHb7cO1r4pylKAqcRCDcLXpll1tyBdB9nq7A7zenBitN4XTtbyg10S3HJn5ReugXuP/zNtZOSNrG2yLunWahzDwqKDr5OASJDBp0ylu9LDnmOsyXiA9COyxb6G7HOe2uh2lwEGi/EfRLS0GgIFbZ+69pIXI7Qj07NKrBbZCKUKOKCsWx/hGSbl0wyag6Oe5nIFYXrtUM7QSqxL/hHRHurXARxzI/ZQE8wXD4aYJ0N1Dp54VKr2W5WyA7tEyj29GXwS3JPMF50zyx0YBpbVMB1riCuiBnI1rvXER0QWMvY+KbcZSVjlltvyaTciSaWxdbHn9aaauaWisOofaMpedXDbt08qgi1ySSZ5dljG+6lbGYHfaK6p3qiqT/KA+sz+vVSeQIWRuDJRILIX761SbOwKkb1A3pPvtt7rTfAwwO2/0OI2Glnwpvqr39+kC8hkQQJH+0rXnxNIpq7AD0V/h6vm5NFbH7ZQcUAUvQ
 X-GND-State: clean
 
-This issue may cause false positive on user entry since the in-band
-state is not relevant in that case.
+A failed __WARN assertion on the oob stage locks up the CPU, trapping
+forever on the same break instruction with hard irqs off.
+
+do_trap_break() runs handle_break() only if the companion core switched
+the current context to the in-band stage. This never happens for a
+kernel trap, which is handled as an NMI, in which case the core denies
+the switch. As a result, the assertion is not reported, and epc still
+points at the break instruction on return.
+
+Report a failed __WARN assertion directly from the oob stage, then
+resume past the break instruction, the way x86 does.
 
 Signed-off-by: Philippe Gerum <rpm@xenomai.org>
 ---
- include/linux/irq-entry-common.h | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ arch/riscv/kernel/traps.c | 41 ++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 40 insertions(+), 1 deletion(-)
 
-diff --git a/include/linux/irq-entry-common.h b/include/linux/irq-entry-common.h
-index 1cc43d1cde3f1..eb1720d6c75a4 100644
---- a/include/linux/irq-entry-common.h
-+++ b/include/linux/irq-entry-common.h
-@@ -337,11 +337,11 @@ static __always_inline void exit_to_user_mode(void)
-  */
- static __always_inline void irqentry_enter_from_user_mode(struct pt_regs *regs)
- {
--	WARN_ON_ONCE(irq_pipeline_debug() && irqs_disabled());
--
- 	if (running_oob())
- 		return;
+diff --git a/arch/riscv/kernel/traps.c b/arch/riscv/kernel/traps.c
+index 897fb63ff10b3..c3e43196dd2a6 100644
+--- a/arch/riscv/kernel/traps.c
++++ b/arch/riscv/kernel/traps.c
+@@ -356,6 +356,45 @@ void handle_break(struct pt_regs *regs)
+ }
+ NOKPROBE_SYMBOL(handle_break);
  
-+	WARN_ON_ONCE(irq_pipeline_debug() && irqs_disabled());
++#ifdef CONFIG_IRQ_PIPELINE
++/*
++ * We do not switch in-band upon a failed __WARN assertion, since it
++ * might have tripped in a section of code which would not be happy to
++ * switch stage. Report it from the oob stage, then resume past the
++ * break instruction.
++ */
++static noinstr bool handle_oob_warn(struct pt_regs *regs)
++{
++	bool handled = false;
 +
- 	stall_inband_nocheck();
- 	enter_from_user_mode(regs);
- 	rseq_note_user_irq_entry();
++	if (likely(running_inband()))
++		return false;
++
++	instrumentation_begin();
++
++	if (!regs_irqs_disabled(regs))
++		hard_local_irq_enable();
++
++	if (report_bug(regs->epc, regs) == BUG_TRAP_TYPE_WARN ||
++		handle_cfi_failure(regs) == BUG_TRAP_TYPE_WARN) {
++		regs->epc += get_break_insn_length(regs->epc);
++		handled = true;
++	}
++
++	if (!regs_irqs_disabled(regs))
++		hard_local_irq_disable();
++
++	instrumentation_end();
++
++	return handled;
++}
++#else
++static __always_inline bool handle_oob_warn(struct pt_regs *regs)
++{
++	return false;
++}
++#endif
++
+ asmlinkage __visible __trap_section void do_trap_break(struct pt_regs *regs)
+ {
+ 	if (user_mode(regs)) {
+@@ -369,7 +408,7 @@ asmlinkage __visible __trap_section void do_trap_break(struct pt_regs *regs)
+ 			mark_trap_exit(regs);
+ 		}
+ 		irqentry_exit_to_user_mode(regs);
+-	} else {
++	} else if (!handle_oob_warn(regs)) {
+ 		irqentry_state_t state = irqentry_nmi_enter(regs);
+ 		if (mark_trap_entry(regs)) {
+ 			handle_break(regs);
 
 -- 
 Philippe.
