@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.183.201
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797528189;
-	b=OKBW6kH/xnB6RX/kW5GWsTa4ZHDcK/9puwM03liFjjHHJIAiWkzXrS69cG/aJuyyDrU+
-	 wqTNIb/BfGiKqMGTZ4+HTXc1V8jJ1gFuZjuWrSFVkNj4t4EUJZAAXK8n0cvcde/ADAJSc
-	 LtgaE9ki7g9Exy03PheNWJ2822mCMlDSE+uMPQe1OYayPuCr4iwC2jQtAc+SDMhpPMghJ
-	 O7QzCQ13u59hLRj2Sb9x2vmhC8o+t1Eb+YfIg7wxWZAG1V3jYBlQfJwliHpV+iAdi02mQ
-	 D2sltHhE3H7c1VJ3xTIkojVFBFAuAu0iYsmGdIR1+8MYtrQUQm94LVWCBN5fzj1Dz0w==
+	t=1797528213;
+	b=Slii8IRW5+ZBzDGZEY7MzEx6SPjmTfVgrzXRZbArP2N63u4ZOl35gMshBw+G/mODrnTD
+	 I4mKfMv5Ejgf49UDxbOZJVooMAxFenIs0w3uuVUWl49raqQnseW0Qj+G1PWEU8WC65FjV
+	 sJ77SvEWuVvKJOLS/OttvEiPiTye3eMBxKLzExuuxkJfceE4efoZqU1sZ6lwlqml395Fu
+	 c+sFWWXWCM7XepOff4UYqaz3DDg3wNWfebaf/IXKCK/ohh2P8KM9DP+kPaCCekHATFZXn
+	 z6qDEvuMuppfF33qgvDnPcSAeK5W9YNfRF+Bz1XMpaDhFFas/0H7lbvbQrpqVoXF9nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797528189;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797528213;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Subject:User-Agent:Date:
 	 Message-ID:MIME-Version:Content-Type:X-GND-Sasl:X-GND-Score:
 	 X-GND-Cause:X-GND-State;
-	bh=F/U+OJpvMMx+I+AZF9OsObXmrpAtkY1VcwmfOYxxIcw=;
-	b=FGwsEP1Ah6rtfwt74jwwhRXfE1rBDp3qH++kIeLdnKd3+fUyn9wTf3FrqD22kveFAHM2
-	 7SHBO6/DUdY4Gf7d+qtMRxglZXjI6F3CwIiqBaU45zzyuGDLW2w9RDDt3s77+JdjuA9e7
-	 l76qt1wn3X+pQ+vYiB2rXtEehqSlt4uzeoS0QY/6XZ4IpqQISjJ1ibNb7saa/xRSgsh5W
-	 P0Yl/TwvdWdTE4X1bGd6MaGV1cb1AGQUXk6ygt7HEyXtJbNE3iT1ecOFK/QJS1I9qWgn7
-	 dXF5gVY9zkJMrzA4htC7+uoA8W0KKufRNUlbBGVb/EZa+2sgGCTG2gjuhOl71fx/ypQ==
+	bh=wuyEv5ee6SwkXHOV19byps1tlgk3HYEqG7PLhRlh/As=;
+	b=bnhwjVp70oSrG8QdfZ2HJ1S5hzMmtCaEqOhNFlJwugbWZezDIGWRcXB6MSt5tiymf3/f
+	 xvEmlp1vf3Jxonfv+cVd/sxGAf7hEmLZdgEz34A/DbwXYd9p/jBiDx9Mn3wkyVuRqjZWB
+	 coeyI96e26efjEprPajRs7R61+KiMrEm4zQg9qnd5lmezHdwt4c2an8Jrs8x28CljSssz
+	 BcLE5Jm0Uy0F3IKSYU08JSIIMFzf80LwIyeaQEnIh7FfHFZ3RPIrrjic5hnuZAMCtBPWD
+	 CJOg83YYbMo+4lOn/XoLVrxb/7WMlIfGjWNjm06V26BWVnVWnQS3UbvdjeT02f215vA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=xenomai.org;
 	spf=pass smtp.mailfrom=xenomai.org;
-	dkim=pass header.d=xenomai.org header.i=@xenomai.org header.a=rsa-sha256 header.s=gm1 header.b=k42J5RrI;
+	dkim=pass header.d=xenomai.org header.i=@xenomai.org header.a=rsa-sha256 header.s=gm1 header.b=X31aUAwN;
 	arc=none smtp.remote-ip=217.70.183.201
 Received: from relay8-d.mail.gandi.net (relay8-d.mail.gandi.net [217.70.183.201])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCD72606A33C
-	for <xenomai@lists.linux.dev>; Thu, 17 Dec 2026 17:23:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCD72606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A874606A33B
+	for <xenomai@lists.linux.dev>; Thu, 17 Dec 2026 17:23:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A874606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=xenomai.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xenomai.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=xenomai.org header.i=@xenomai.org header.a=rsa-sha256 header.s=gm1 header.b=k42J5RrI
-Received: by mail.gandi.net (Postfix) with ESMTPSA id E765F3F502
-	for <xenomai@lists.linux.dev>; Thu, 17 Dec 2026 17:23:05 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=xenomai.org header.i=@xenomai.org header.a=rsa-sha256 header.s=gm1 header.b=X31aUAwN
+Received: by mail.gandi.net (Postfix) with ESMTPSA id 0F8BC3F50C
+	for <xenomai@lists.linux.dev>; Thu, 17 Dec 2026 17:23:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=xenomai.org; s=gm1;
-	t=1797528186;
+	t=1797528211;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:mime-version:mime-version:content-type:content-type;
-	bh=F/U+OJpvMMx+I+AZF9OsObXmrpAtkY1VcwmfOYxxIcw=;
-	b=k42J5RrI88SrD9gNx40SNj+dQGZDwIN+aJN51JNLEuqBEHAjDIgxBrlsYhJ68z8cAl97As
-	SCXujML/miz8qTHzTqlZAspiMllvUewjTxNM9yFwJ5gPqcmiIPW2lVOFULTJtFuTuuSO5A
-	myFNtWVA1Z+O+SFbr1W/gJfXgItP9VdDvwhxwHuKTnnqgcAL91MsAJmBeHh7VAgfPAhl83
-	u93QRwxhwn65I8yIacIqWkSmplav6EKrfvRICdM0PKrOCyNBCfe4aT3h/czemjzlxF48t6
-	gEqL2yLcZwI7pgBbjsySGLif4do4Cb8x2nz9eBjkngai9j2MGfM6LF1/UEj3DQ==
+	bh=wuyEv5ee6SwkXHOV19byps1tlgk3HYEqG7PLhRlh/As=;
+	b=X31aUAwNTWh/qtIo/ucNc/dkalbPbEd9emszCmPbhULDiigtzVtl4le0Y3il+KleQ+IhIC
+	Gf+P1m59p72L7aU5TUIZ1KyZHu5p6Ss3IGnnBFBFkhWYNkWFbCirTRoI3bzZuQwmIa2OnK
+	axj+K3UDJLjQMLkfqwSa0V5rUqL+MuoN6vcVfXxHh8odb6SbfM9Gu6PSEX29XQDhemBTes
+	t9VfYY2WcGppxwv3CVKFRXA2r2QyAXfK+VBdex7S9ZZm8Ste+ZeG9le4vqCkr0qpmcthH3
+	RGnOuey6v2FIkzf2LqaRnVl+c+hY5LMN0jEA3bcJI2yBzKaDQDvsTTcgTz7TJA==
 From: Philippe Gerum <rpm@xenomai.org>
 To: Xenomai <xenomai@lists.linux.dev>
-Subject: [PATCH] entry: irq_pipeline: synchronize in-band irqs on user exit
+Subject: [PATCH] entry: irq_pipeline: don't check in-band state from oob
 User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Thu, 17 Dec 2026 16:01:03 +0100
-Message-ID: <87a4m3yg7a.fsf@xenomai.org>
+Date: Thu, 17 Dec 2026 18:02:40 +0100
+Message-ID: <871p7fyg6l.fsf@xenomai.org>
 X-Mailing-List: xenomai@lists.linux.dev
 List-Id: <xenomai.lists.linux.dev>
 List-Post: <mailto:xenomai@lists.linux.dev>
@@ -63,67 +63,35 @@ MIME-Version: 1.0
 Content-Type: text/plain
 X-GND-Sasl: rpm@xenomai.org
 X-GND-Score: 0
-X-GND-Cause: dmFkZTFPf0atxWYnGRcoyGNGDSULwddMzPVuTI3Pq+jBgQqPxJzenq5LyVDZtLs8KHGQOrgVQ1NzhbEs1KbAaoLrZ+Dm6qLGa+5cDg43GxwsB3xAh4OozTsVNMI05UccMIY5LntDhIOqDNf49nWAoHVhOAIMVij/7HFDWsLUi6zZvIZr05rTYYlOtG8/nQfbbGnj+DG9Qw9ILIUzgcV/uFKwOd7TSWUHeVJt1suoeZcjpeiwI156Tl8iN1TU092eU8LFXDEugz8e3zcKTvTlqz64Ig/fdnA38xNRE56oDBPG3TPaB/t/kVNErEjwTPb3aqB0B4v5HTmut9LkyZAvS/5Jd/BdXGXSnnFn0MKEvc/jBhYXHdaocxTcSpu9hemzQitI8UAjvJEi1P/FYoII2QEIv95FAdmsHWUYPZ823VOM953Lot8CAXjZycJMxlqXVnlyOx9bBrtyHZfBS6pKHCXO7230IcklUX2SJSe4/OVtO7qIzr/C+8ttapmzMgRPPMpeaJ0hyCm/tB8TfPAWCK467VoXCHSquKITh/H5tfCJnG8xeR+0aPTUw4MeTSnVvrzKeAy9KSg6qYz2yvhUsBzfewAPb06QFrmsERw9gN8E6+YryNqC3yYYAaa0pbWfDdDzlXdFELH9Wx7/16uwG89VL63WNbiFHgkOdqdS6KqLyjCtDA
+X-GND-Cause: dmFkZTE3Qw2W/zMR/fjNcVFMQ+F8CMr2TaiY4MMSEc21rsoEcxlf5GXccufePVws3Ui0t3HIjncKcfg2OjBQUFnvn5m2RSXdS7Kq43bTsf2tRydK6ppmCQRHspqdnJOuxaFW+iI7SWA3zukM+g6Em8fgcLDafBKZQp8jojBsJ/bPp5SHZ2X2gTEHihKqOytZWKJEcdeVS+MKYGIRbF68pUp9haYl/hiyWEf01l92QhPomojx2YcRxLdp8MjhVem/8uGj1Mu4ll2G3kU1a5N3k5EpcQUaA+F2FG2ikg3G9aXHaZvDFk3KPBd+Drqx7kKZF9lKUqapbAufALYgplUf8STiducLO9jGsxZ/Cv7fVHsdPh7pIDs3RQunoPxd6QVRX04BgR45mtPosVXVyC16eo4h/aQdKHmamAC5hTI02tPXeNAOYs6XVIW8zPHvkUkYc7dCHjK7q/51GQMB6Kcuc6aeQ5dJiCTHFfVCOetuXDs6UhG2tawolgTVD0HJ3WOWWpEka9v+T5LjB8Fp8CllD2zcxNu35MmTIcsEUVRyXtihPOyQHXwEEzmn/hmPHqN0hPBzOw08UQ0J6SVWybezdIxd0D+UDbMfg4VoGXfTH3vyDx01RwWEztLyaW57bMsgM/UnaDcrlg/58G99pL/izUlKfQ4qfOw9BkUIefWzDASLuuI9BA
 X-GND-State: clean
 
-In-band interrupts may be logged while the in-band stage is stalled
-with hard irqs on before returning to user mode. For instance, the
-core may turn hard irqs on from its RETUSER handler, with the in-band
-stage stalled.
-
-Synchronize the log on the exit path to user mode, the way we already
-do on return to kernel mode.
+This issue may cause false positive on user entry since the in-band
+state is not relevant in that case.
 
 Signed-off-by: Philippe Gerum <rpm@xenomai.org>
 ---
- include/linux/irq-entry-common.h | 24 +++++++++++++++++++++++-
- 1 file changed, 23 insertions(+), 1 deletion(-)
+ include/linux/irq-entry-common.h | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/include/linux/irq-entry-common.h b/include/linux/irq-entry-common.h
-index 5e91fbc60d502..1cc43d1cde3f1 100644
+index 1cc43d1cde3f1..eb1720d6c75a4 100644
 --- a/include/linux/irq-entry-common.h
 +++ b/include/linux/irq-entry-common.h
-@@ -179,6 +179,22 @@ void arch_do_signal_or_restart(struct pt_regs *regs);
- /* Handle pending TIF work */
- unsigned long exit_to_user_mode_loop(struct pt_regs *regs, unsigned long ti_work);
- 
-+/*
-+ * In-band interrupts may have been logged while the in-band stage was
-+ * stalled with hard irqs on, play them back before leaving to user
-+ * mode.
-+ */
-+static __always_inline void sync_inband_log(void) /* inband, hard irqs off */
-+{
-+#ifdef CONFIG_IRQ_PIPELINE
-+	if (unlikely(stage_irqs_pending(this_inband_staged()))) {
-+		hard_local_irq_enable();
-+		local_irq_enable();
-+		local_irq_disable_full();
-+	}
-+#endif
-+}
-+
- static __always_inline bool do_retuser(unsigned long ti_work)
+@@ -337,11 +337,11 @@ static __always_inline void exit_to_user_mode(void)
+  */
+ static __always_inline void irqentry_enter_from_user_mode(struct pt_regs *regs)
  {
- #ifdef CONFIG_DOVETAIL
-@@ -216,10 +232,16 @@ static __always_inline void __exit_to_user_mode_prepare(struct pt_regs *regs,
+-	WARN_ON_ONCE(irq_pipeline_debug() && irqs_disabled());
+-
+ 	if (running_oob())
+ 		return;
  
- 	lockdep_assert_irqs_disabled();
- 
-+again:
-+	/*
-+	 * Synchronize the interrupt log before the work flags are
-+	 * read, since an interrupt handler may ask for rescheduling.
-+	 */
-+	sync_inband_log();
++	WARN_ON_ONCE(irq_pipeline_debug() && irqs_disabled());
 +
- 	/* Flush pending rcuog wakeup before the last need_resched() check */
- 	tick_nohz_user_enter_prepare();
- 
--again:
- 	ti_work = read_thread_flags();
- 	if (unlikely(ti_work & work_mask)) {
- 		if (!hrtimer_rearm_deferred_user_irq(&ti_work, work_mask))
+ 	stall_inband_nocheck();
+ 	enter_from_user_mode(regs);
+ 	rseq_note_user_irq_entry();
 
 -- 
 Philippe.
