@@ -1,62 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.183.196
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.136.64.225
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797519322;
-	b=zyhaTcJ+6OL98o79cg6Uvmy3jozHqzMTsHDgV2onlQxTr5SeYoVm5PqJBMKen8dS7394
-	 g7WQn+thr/J5gVPg6L/hpx40F5979Pg9BvJE4gWHgaTi+hAN7FPZ09neugOFIg2w1PVGv
-	 ihqKEhquNTgRwnZ0BCqOf5if6pbS/x5d490/qa1NnGvQ+Kn97wYQbttyB4iQoc4feXxC5
-	 6DSe5FSPkBeX7tEPQ/cLCUgWNWTQ5Evll8IZiLBFv9hLedu+ZLWc4kSS4d7NBluaVaAfz
-	 AYa0fTYmsqMQtYnMvfYGrfwCAnVDTzZJQ5CM+Cwes/f5FxoG7+Iwp4kqjekzYWjeNHA==
+	t=1797524816;
+	b=R4YqUmbMaJvw/2ZAB7MHTC2WUb1foiqTcgteLZQ2ZTBLstSgpOjfpkWg8p6j5GMhihle
+	 iF06Ytkv3h2GcK3vc8K0JfmYVm56KDj4JkVbIitoOx3zIS8hH6uW4puM84uA5//7H24wd
+	 N9hUOTxt4zOJqyAhHSuPsr620pA7mpnbxLpSr+EcDoClVYxSnEY+bcRl91c5lMotCqBc3
+	 98KyYo1TgR0nSY0uySJ6aV2Aru8FOfg1YNJ+DXfraF5T2BAxVnjH+6GE12uYkjiqS8eoS
+	 xAg1UfbhkdIftI1TKtz5Ev9fDqSzNRpQk0EcFftefe/d4JcCcRmQcZfzudfSUJm3C4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797519322;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
-	 References:User-Agent:Date:Message-ID:MIME-Version:Content-Type:
-	 X-GND-Sasl:X-GND-Score:X-GND-Cause:X-GND-State;
-	bh=yGKg9D0qpgOS5zn+bHVc31JjVgRRllTYuNEaAD6gRUY=;
-	b=kWtG0AOwMF5PIXMSuep4dealS5oKUfl+LV42peKKzaIo9H4rSenDSV/op48HUZ9ScVgZ
-	 VjcVOJS09awUjMFET+Io4CNUeGGNPpidCJYiRH98R06Td2zSCS7gxKjNkG4uq1OuHc1XM
-	 yP9rZW862Pn3N6x6HC7zwtLg5qOosOVigNEVKgZdyGYJqDDUEaOtjXBU0jKgTXn2DmQWl
-	 rmueSVOPlunQUDJYtuk+zijFn9YtjsTLruo9hVlLhd8Hv4Y62mF5rMgAK0rfNvJo2VXkC
-	 Rpw69RIoHQwJ0Vs8nFjKoOEETesOWzqKeppcVtZusM9MU9bvQeYDnmCBaa3BXa/WyEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524816;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:X-Flowmailer-Platform:Feedback-ID;
+	bh=rtFZdSCuLBBuD8WBXtlqMuEUjLsDVj3upR9Hcj0OKyE=;
+	b=fHQnhXW+60pKM6qO9yALPP3G6HtNkFiio+ATgmJRr8m99RwqH6PpXYKkttHQbh1jHePR
+	 zNr0ahIMlpx4t2pnh043qaIiq/M26Un/SBSEnOo3y6cSdi7BFk3HyIPKe5pt1QwVZnYzX
+	 3ciXzPW9r+A0cS+DEuUggYPvnic6oZyeKJQ9WLY+beJPTRyni/Jl5GKqEyfb56D/c//ef
+	 QJs5Jba8z3p1X4yPpImRBXZQ9gWOe4h3ZPUAEAGrQCYZzAAF7HEmkc/scE/fPcPFsH55l
+	 bxgSvARPde+xfRmUxsz/5wDM5XG6FaIPmIb6miez7ptvZSrWKkgEJvW48d92QWcVCTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=xenomai.org;
-	spf=pass smtp.mailfrom=xenomai.org;
-	dkim=pass header.d=xenomai.org header.i=@xenomai.org header.a=rsa-sha256 header.s=gm1 header.b=lbaM+oXV;
-	arc=none smtp.remote-ip=217.70.183.196
-Received: from relay4-d.mail.gandi.net (relay4-d.mail.gandi.net [217.70.183.196])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=siemens.com;
+	spf=pass smtp.mailfrom=rts-flowmailer.siemens.com;
+	dkim=pass header.d=siemens.com header.i=florian.bezdeka@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=B5ziycGl;
+	arc=none smtp.remote-ip=185.136.64.225
+Received: from mta-64-225.siemens.flowmailer.net (mta-64-225.siemens.flowmailer.net [185.136.64.225])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1AF8606A31D
-	for <xenomai@lists.linux.dev>; Thu, 17 Dec 2026 14:55:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1AF8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=xenomai.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xenomai.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42984606A31D
+	for <xenomai@lists.linux.dev>; Thu, 17 Dec 2026 16:26:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42984606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rts-flowmailer.siemens.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=xenomai.org header.i=@xenomai.org header.a=rsa-sha256 header.s=gm1 header.b=lbaM+oXV
-Received: by mail.gandi.net (Postfix) with ESMTPSA id C50F53EDDE;
-	Thu, 17 Dec 2026 14:55:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=xenomai.org; s=gm1;
-	t=1797519314;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=yGKg9D0qpgOS5zn+bHVc31JjVgRRllTYuNEaAD6gRUY=;
-	b=lbaM+oXVMciEQBa/b5tea6IlSp5Z4397orpksqjshtuucasCDw1zF9vXeSJ6flRDNnpllW
-	h8/iRnyQLi4Mc+Pbd4MOxrdAzyGV7Yl/1LSlJ6VtmfpOStCJwmBgxqTh+/uicm6phucOio
-	0huojkT98TbUlrxLsGoPy+q3p12YKB5AWv2qx4etlRMkCoMByNQWcLnBYGzM2waVP2Nuu4
-	tHTDHvudWbV+NYiUe05pht7DGQC2iI+NDHRx06n3KwSRSOpa0HDkd3bFYCLwLGI5haTTQ+
-	+3HHBGaewaEQpyWMM/hGngNqXxRSZRKnQG7+mU4Zs/wvgJBGka4zJ51+Fsd3Nw==
-From: Philippe Gerum <rpm@xenomai.org>
-To: Florian Bezdeka <florian.bezdeka@siemens.com>
-Cc: Jan Kiszka <jan.kiszka@siemens.com>,  "xenomai@lists.linux.dev"
- <xenomai@lists.linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=florian.bezdeka@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=B5ziycGl
+Received: by mta-64-225.siemens.flowmailer.net with ESMTPSA id 20261217162651aeacdf9af800020767
+        for <xenomai@lists.linux.dev>;
+        Thu, 17 Dec 2026 17:26:51 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
+ d=siemens.com; i=florian.bezdeka@siemens.com;
+ h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
+ bh=rtFZdSCuLBBuD8WBXtlqMuEUjLsDVj3upR9Hcj0OKyE=;
+ b=B5ziycGlK2nPPfuFSo2Zyr4v1c/7RY8nptYozDVpSEEZ9kSeCfCLlJzXmIk/xHkh7JsIcS
+ WJ5J2bQRd1yzwDrZ/GHDS9VrdgT3qwffnjpqOz4bEl0dwDAhOez52tG25MOVd9OyhK0hU+X0
+ pCWKQVmX/vaPD3d1Ie/52+V8hxEVWr07dd2TpsU6TPDVKznZAAigdhAWISUAvozKGlFIAW3X
+ VA/u5hR2VByEIDpaUJBqfrKN6GvQStzkvfFcxIPOpaNfWy2lGlfJt9pYZMcPKUiN43k33Mkb
+ 2/EeUgZUc2FIzaXjFDyae10AY7jltYn7mUM9Zr2hbicQD3uksjwJpJag==;
+Message-ID: <a3ec7927f902dfd0a49d0c613fb9adc5d4e4f1a3.camel@siemens.com>
 Subject: Re: Dovetail: Possible inconsistencies in trap handling
-In-Reply-To: <7a4e528b7d85722f502dbaa3f8ea5ccdf3989f82.camel@siemens.com>
-	(Florian Bezdeka's message of "Fri, 11 Dec 2026 14:32:06 +0100")
+From: Florian Bezdeka <florian.bezdeka@siemens.com>
+To: Philippe Gerum <rpm@xenomai.org>
+Cc: Jan Kiszka <jan.kiszka@siemens.com>, "xenomai@lists.linux.dev"
+	 <xenomai@lists.linux.dev>, Tobias Schaffner <tobias.schaffner@siemens.com>
+Date: Thu, 17 Dec 2026 17:26:50 +0100
+In-Reply-To: <87bj6kyn1q.fsf@xenomai.org>
 References: <7a4e528b7d85722f502dbaa3f8ea5ccdf3989f82.camel@siemens.com>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Thu, 17 Dec 2026 15:55:13 +0100
-Message-ID: <87bj6kyn1q.fsf@xenomai.org>
+	 <87bj6kyn1q.fsf@xenomai.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: xenomai@lists.linux.dev
 List-Id: <xenomai.lists.linux.dev>
 List-Post: <mailto:xenomai@lists.linux.dev>
@@ -66,99 +65,55 @@ List-Unsubscribe: <mailto:xenomai+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:xenomai+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-GND-Sasl: rpm@xenomai.org
-X-GND-Score: -100
-X-GND-Cause: dmFkZTFPwyvZaZmnriB6Pv6BrWo14q7Uoq3WH+EFtrzGI3eTKVs89R4aFIoid41Hbpl1j7l5175qtqDdunYzu/EDN6nhSAJEJLTQzLubXPUKDoxJiTd/nMmzez6SnqM9qosAIsjrkeWPrF5Pvwy8vjWruNaeLWDZ7fQnUIEL7RtB0enBrAV7DcARJgQiH4qAO+OJ2Y5SwP0FthDKao0xm74DHKSudZL9WWsAiWA1bUCK+Fq61SkBFuDKIOPf9gvP2l8xBo/di4Pno/L/bu+2wEY4Jm5OJ6q2dU3X+PDTPLJYFi+fJghUZYoK91Gawg8ELi1G96cpnTJ3vX7FxDBlg543IbuaCAlOxqKGhdm0w4Ud9SR0yszFbkF4C/PhOYKFjcyIRF4rOwfgTQtv3mj8I62i9tws5ad7QL4sxna5igo7K2iBjj1Sjaj2SYgWJjyrAywoLTwQoiVWKeYkg+34wp0xXPhJrbCae8wkf8IkcJ4jO1D0OFZ+jzP7dGd0fwkX6n51pbaMZUymhgaKOD9vWcNzC/BHwBRZYEjiNq4A+XWX8pLhjsjbIJaytsTMr4WHwlsc9cVxvcDD/03qwCZmdvRdXr3J3gUZZS94bY2suHtPvCKSk5TTVW2LF9S3gBqYBxRY8kJIe7E+Dc3ChBnimE3/RCgdyq828XoT2tKLuKQAmN7hxg
-X-GND-State: clean
+X-Flowmailer-Platform: Siemens
+Feedback-ID: 519:519-68982:519-21489:flowmailer
+
+On Thu, 2026-12-17 at 15:55 +0100, Philippe Gerum wrote:
 
 
-Hi Florian,
+[snip]
 
-Florian Bezdeka <florian.bezdeka@siemens.com> writes:
+> >=20
+> > arm (and all archs not using the common entry code):
+> > =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D
+> > We enter/exit the kernel using kentry_{enter,exit}_pipelined(). First o=
+f
+> > all, when entering arch_kentry_clear_irq_state() is called only for
+> > inband, which is a problem in the demotion case. The AI finding reporte=
+d
+> > by Jan is real. Patch pending.
+> >=20
+>=20
+> Yep, saw that.
+>=20
+> > First, when comparing this implementation to the common entry code: Why
+> > do we skip processing the IRQ log on exit? Is that just missing or has
+> > it a=C2=A0 reason behind?
+> >=20
+>=20
+> It is missing. dovetail_fault_exit() should re-enable irqs
+> (hard+unstall+synchronize) if we were running in-band and unstalled on
+> entry.
 
-> Hi Philippe,
->
-> triggered by the thread [1] started by Jan, and also by some recent
-> "fixes" for riscv regarding the trap handling, I went and compared all
-> the entry paths.
->
-> Turned out all the archs do it slightly different, but I don't know why.
->
-> Here is what I found, handle all that with care, it's super easy to miss
-> one detail:
->
->
-> x86
-> ===
-> We use the common entry code, which stalls the inband stage. Later, when
-> calling mark_trap_entry() in the trap handlers, we will enable hard
-> IRQs, leaving the inband stage stalled.
->
-> I assume this is how it should be.
->
->
-> arm (and all archs not using the common entry code):
-> ====================================================
-> We enter/exit the kernel using kentry_{enter,exit}_pipelined(). First of
-> all, when entering arch_kentry_clear_irq_state() is called only for
-> inband, which is a problem in the demotion case. The AI finding reported
-> by Jan is real. Patch pending.
->
+Should it be in dovetail_fault_exit() or kentry_exit_pipelined()?
 
-Yep, saw that.
+I think - not fully tried it yet - that it should be possible to make
+mark_trap_{entry,exit}() look the same on all architectures, when the
+exit code would do it - means kentry_exit_pipelined() in the arm case.
 
-> First, when comparing this implementation to the common entry code: Why
-> do we skip processing the IRQ log on exit? Is that just missing or has
-> it a  reason behind?
->
+It might be possible to get rid of dovetail_fault_{enter,exit} at the
+end, which is arm specifc.
 
-It is missing. dovetail_fault_exit() should re-enable irqs
-(hard+unstall+synchronize) if we were running in-band and unstalled on
-entry.
+Be careful, that was just a 5 min compare between different arch code.
+Might be that I missed something.
 
-> Second, we never touch any hard IRQ mask, nor stall/unstall the inband
-> stage. Just missing, or reason behind?
->
-
-reason: bug, see above.
-
->
-> arm64
-> =====
-> Same entry code as x86, but unstalling the inband stage when the parent
-> context had hard IRQs enabled. That looks strange to me. See
-> arm64_enter_from_kernel_mode(), which is only called for traps as soon
-> as pipelining is enabled.
-
-Mm, that looks fishy indeed. If we took an IRQ in kernel mode while
-stalled but unmasked, we certainly can't pretend that we have been
-running unstalled so far. It's almost certainly fallout from adapting to
-a major code churn in the sysentry path that went upstream last year.
-
->
-> In addition, the arm64 implementation of mark_cond_trap_entry() does not
-> enable hard IRQs (which the x86 does...), so I assume the unstall
-> operation has no real effect - besides possibly corrupting/correcting
-> the inband IRQ state.
->
-
-Enabling hard irqs before calling oob_trap_notify() is useless because
-the latter turns them off when forwarding the trap event to the core. At
-best, hard irqs were already on and this would be a nop, at worst irqs
-should have stayed off, enabling them would open a race window we don't
-want.
-
->
-> riscv
-> =====
-> Skipped for now. We followed the x86 implementation, but a couple of
-> fixes are pending already.
->
-
-I had some issues with the riscv port (qemu) while working on
-SCHED_QUOTA as well, all related to the interrupt state on traps, I
-guess we saw the same. I'll wait for your patch series then.
-
--- 
-Philippe.
+>=20
+> > Second, we never touch any hard IRQ mask, nor stall/unstall the inband
+> > stage. Just missing, or reason behind?
+> >=20
+>=20
+> reason: bug, see above.
+>=20
+>=20
