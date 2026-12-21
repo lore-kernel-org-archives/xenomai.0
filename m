@@ -1,90 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.29
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797866704;
-	b=DJbuG6lBIgXRn24ock72uZda1nGAZf5tQXJ4lYVGfMirO4baB5Rcle3qVrckX8y2P1JN
-	 CyE8yIbgiKOx/wTJP6a2g9n94goeLFeM3PZMluwDlrXhpByvYYMDoG5x1YR6QWV1qVQRY
-	 d54hN/V2GERWGHR+EUkATyL75IN+NEfqjFKNjd9PEVfLS2ep/KFsfWoDqxEpQ0yUclYXc
-	 23Kghij5MX2iAUTVV4m4fE1MV6amNJ+qvb+y42k5BwlwoSbNHTXlZ3l+elANTzGCSr4II
-	 QurRx2+0NZQmYPDFbhu+O+nY8z7WuNbAsRmfMLSs/emwgv8w09nt1/2Mf8PlJjAs4sA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797866704;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=79v71jMJaaz697LjiBPFpxJ9MJ9M6tQXvqE1lTsNyTI=;
-	b=lkQlo0E0R2QN6lPdnRSZew5Q5SCX+aDKIWPRlFT7mirhPq8Q1ZfQqEVV4YotYJ1j5G7h
-	 +iBe6mGZTpT5k0N6MKq4RHi8TSRECjCpI9tjNg5LwTu4R+m5fvEmz5Og23o+yuXAU1zdr
-	 yzw9YJOGwrCdg1VvMi3XcCx3f2Xiyo38Gu1Tj3uIZKTqTrXr4dmUn3ROffizHt2qVH29g
-	 T5oi51oP4rnSzUA5R9t4EfLXZIEpeWbozRyBb+mwTJo2HNDubqeK0uOUbL2yw8zPQmhDq
-	 iVUSvr2Ru+nIijYviKdWkgaJQXS+6DziN06yeSx6e7sge2wHZ5+GnIXxe0q1dUiS/+Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=siemens.com;
-	spf=pass smtp.mailfrom=siemens.com;
-	dkim=pass header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b="A/fAQUR7";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.29
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013029.outbound.protection.outlook.com [52.101.72.29])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.178.232
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797873271;
+	b=RD5GJLvhon36fJKxg9VWBqXUyfo19lM73aU7fRILhYQEk/t7w/5BvKoRnX/tQk9BOjTz
+	 qQWqUIDwu/MB/x1kaCuuFk0PYaXfStDmPxlnZYbdB/Qckkp/LhRUnC6KXLAdXe1c7aS1I
+	 y4jVaxHqWlHSXRIEmrlFmFnLMjtbSxYBVxoPTI/eSBLSECPD0HWtAN8Y0BIfmPiSBVG/d
+	 Hrk5VFfzAKSGH9AJiNcQzWzB6KcaCwqbYMafjk0e/pQXuU1AbR+kGwvOlMN4We6wvTzmi
+	 aPDH5NJL1MHDiSX978AGsk1M16voD5qBqwPSrXRRrjD7ywvKUjCWxZEMVMiIOf4s+Gg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873271;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:X-GND-State:X-GND-Score:X-GND-Cause;
+	bh=zs7+rwtnfsCOIV1HZzCzeoQmOA+yDODFwKTHm4WTfsI=;
+	b=n+4HB6Ntsp+eQqkJEhnKkQbCU849QgeZh0dl/lsYz+L8zCfXXk7bjDQ2TcNxlG8AltnD
+	 v5XgpdEnTMlVceW4qGh/j/BHCuMjOitrXxNMy0DxeVn7PhC6S+hLwcj14h1DYEjTWnqvh
+	 EKgdMTKKydUkaXzDKzcO0fnfPgZ48NYlLcSovt0FRdThcwqTBNFjBrocs9nXfIl9KTu+9
+	 hB4rAUDqRnNxIgvb05BQ57QgJh8ezw+3Yl2DPhceOoDet4ByYxNfQA1BD1ZYXxIzNoZCD
+	 PX2WPjqmQ48yC51tR5Eclpc224d2S6tMknHalySaGwR5uqEUqxDOVOv2zSQcqVEnEUQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=xenomai.org;
+	spf=pass smtp.mailfrom=redirect.mail.gandi.net;
+	dkim=pass header.d=xenomai.org header.i=@xenomai.org header.a=rsa-sha256 header.s=gm1 header.b=a6WjqnFl;
+	arc=none smtp.remote-ip=217.70.178.232
+Received: from redirect.mail.gandi.net (relay12.mail.gandi.net [217.70.178.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C606606A31A
-	for <xenomai@lists.linux.dev>; Mon, 21 Dec 2026 15:25:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C606606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=siemens.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 804C560A3804
+	for <xenomai@lists.linux.dev>; Mon, 21 Dec 2026 17:14:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 804C560A3804
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=xenomai.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redirect.mail.gandi.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=A/fAQUR7
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=sxFiYNUZW7d2n+onlnshP1O7QxSyZIH3MnCgWZ7iK8OVXU2hz71nd47ZdStR3EufH3rzqG5StHElxdCYVIyXSi7aYOwyVz6g7gbPiNf0p+u+M3Y+OJkv7JWkomZ3jJFqrvrxzINKDTR2KZcnUZy77Tl/SyR6giShc09rHLVcduTbvgSEm/dz9gYFpwp2r0l9ryE91o5uNr7yoxWPd9Lmdji4l/Zsl++S5KD/Lx1sG+DC5MXgYhtu2fxZ8FnvhkgxDsE/0S04OsS2+qsqZK8OmHNl0p4XbQ6+HRVUr7BsVVMrQz9J7HljXLIGOIVo5AobcWU3HITrVA/Uye6eHnoKAg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=79v71jMJaaz697LjiBPFpxJ9MJ9M6tQXvqE1lTsNyTI=;
- b=XugPYDR1WW1VGnHreIv+V4N9CSZqkszVFfMeUghtxDao6brOLBG/oeMKdgWjzhCJdNskxlnYkNtJjbf+7vJIHvAwLkgvufCjHjLWI7I9tn6mX7m9D/Tn7pV/PcoxIy7hRCfbwPkn4rscgenR/6pNA4IYntwEibg8tFVxktSQVw7kgfJ5n07xagSKGR8r81eG3O2F4zRylXFIkCWOYHfXAR9/+AuHpftSIBDaOH2f3z4g1Se3nrYYYva9nbfNDRvDdBLFP4TcUH1Zu0CEjgbv6RDTLPRm9EHiRWxHTM3qx21K3QT77JHVnLqTghNzEcaDpHI+gyluVIYSwukfkK+6VA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=siemens.com; dmarc=pass action=none header.from=siemens.com;
- dkim=pass header.d=siemens.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=siemens.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=79v71jMJaaz697LjiBPFpxJ9MJ9M6tQXvqE1lTsNyTI=;
- b=A/fAQUR7YRbjg1l8kYcyYA6LRQR6e/npbB8b5SjkMbZmzK3zZnqeeYNyrN3Nxr0RpGl7WjBL4qPtlgjc58IwbRbmhSHksYufXp7oALN4V7j++Qx9qVOaFzFqcvugftYxSsBvYQMYBMsnYqCzghk3DQc7C3CkK1OZgszb8IHzarcO+if4Pl3ksRmzEz/EswAIIe2Bj+jVOtZhVqrpYEiahAVOsxlwUWnEwPsUqSxerg50R7DGmv/DPgqAQRc6OLks/Izj9riuezZjYEmI1LyaErTQGAUjqapGvv2l3+fERwWlDC1AKOYLqd8V8UDTot19wfG8AOkN+rfJQyuYDl79GA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=siemens.com;
-Received: from DB8PR10MB3178.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:10:113::12)
- by VI1PR10MB7714.EURPRD10.PROD.OUTLOOK.COM with HTTP via P2P; Mon, 21 Dec
- 2026 15:24:58 +0000
-Received: from DB8PR10MB3178.EURPRD10.PROD.OUTLOOK.COM
- ([fe80::ae26:d131:7cff:4001]) by DB8PR10MB3178.EURPRD10.PROD.OUTLOOK.COM
- ([fe80::ae26:d131:7cff:4001%2]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 15:24:58 +0000
-From: Quirin Gylstorff <quirin.gylstorff@siemens.com>
-To: xenomai@lists.linux.dev
-Cc: jan.kiszka@siemens.com
-Subject: [PATCH v4 2/4] scripts: add run-qemu-lava-tests.sh
-Date: Mon, 21 Dec 2026 16:24:49 +0100
-Message-ID: <20261221152451.899315-3-quirin.gylstorff@siemens.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261221152451.899315-1-quirin.gylstorff@siemens.com>
-References: <20261221152451.899315-1-quirin.gylstorff@siemens.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: FR4P281CA0085.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:cd::10) To DB8PR10MB3178.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:10:113::12)
+	dkim=pass (2048-bit key, unprotected) header.d=xenomai.org header.i=@xenomai.org header.a=rsa-sha256 header.s=gm1 header.b=a6WjqnFl
+Received: from spool.mail.gandi.net (spool1.mail.gandi.net [217.70.178.210])
+	by relay12.mail.gandi.net (Postfix) with ESMTPS id DE60C43AB8
+	for <xenomai@lists.linux.dev>; Mon, 21 Dec 2026 17:14:22 +0000 (UTC)
+Received: from relay6-d.mail.gandi.net (relay6-d.mail.gandi.net [IPv6:2001:4b98:dc4:8::226])
+	by spool.mail.gandi.net (Postfix) with ESMTPS id 884D0C004F2
+	for <xenomai@xenomai.org>; Mon, 21 Dec 2026 17:14:22 +0000 (UTC)
+Authentication-Results: spool.mail.gandi.net;
+	dkim=pass header.d=xenomai.org header.s=gm1 header.b=a6WjqnFl;
+	spf=pass (spool.mail.gandi.net: domain of rpm@xenomai.org designates 2001:4b98:dc4:8::226 as permitted sender) smtp.mailfrom=rpm@xenomai.org;
+	dmarc=pass (policy=none) header.from=xenomai.org
+Received: by mail.gandi.net (Postfix) with ESMTPSA id 2305B3ED79;
+	Mon, 21 Dec 2026 17:14:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=xenomai.org; s=gm1;
+	t=1797873262;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=zs7+rwtnfsCOIV1HZzCzeoQmOA+yDODFwKTHm4WTfsI=;
+	b=a6WjqnFlbGcFtqxaHFnCnJp9xmgqD3V1xRQCFrWaOiIsz7bo8hA9tLRX6U4z+OnY8Kk9ij
+	aWzDNaN9RcUsLTHOSUXMS1EohyScOmumJYznUedKJbeSEa/n5qZUWii1yIB/vWONYDv2qv
+	L84SEe32r6hzMWo3Zk5xTfDfL97t5+EKh6sA0hDn8tOA+sKkbdlud5A2CwwsvEp5g+hNls
+	XoNoYQkXLcaU6sOaRbvafm6dWsICx3Al9sl9CiZedTDvn7Y3NGOVuehnb0YVoZWKvur+no
+	0JcoxXaCEBUbmVzUF7Ez0hLVY3qH9wMwu04yqxmLOzBpOH6yr50GmF4vxSrEoA==
+From: Philippe Gerum <rpm@xenomai.org>
+To: Florian Bezdeka <florian.bezdeka@siemens.com>
+Cc: Jan Kiszka <jan.kiszka@siemens.com>,  xenomai@xenomai.org
+Subject: Re: [dovetail][PATCH 3/4] ARM: dovetail: Notify the core about
+ undefined instruction traps from user mode
+In-Reply-To: <15ead3358fc738f2048c92ed970b37f817d60873.camel@siemens.com>
+	(Florian Bezdeka's message of "Thu, 03 Dec 2026 17:01:54 +0100")
+References: <cover.1794208364.git.jan.kiszka@siemens.com>
+	<d425108b1f1a00c99f9dc474ff5a3f72d58806c0.1794208364.git.jan.kiszka@siemens.com>
+	<15ead3358fc738f2048c92ed970b37f817d60873.camel@siemens.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Mon, 21 Dec 2026 18:14:20 +0100
+Message-ID: <877bh2y2s3.fsf@xenomai.org>
 X-Mailing-List: xenomai@lists.linux.dev
 List-Id: <xenomai.lists.linux.dev>
 List-Post: <mailto:xenomai@lists.linux.dev>
@@ -94,137 +78,143 @@ List-Unsubscribe: <mailto:xenomai+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:xenomai+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: DB8PR10MB3178:EE_|VI1PR10MB7714:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 7d035732-b637-4023-b0e5-07adcc3b0cb2
-request-id: faebea4f-5371-4c28-c2cd-08df5f7692cd
-X-MS-Office365-Filtering-Correlation-Id: faebea4f-5371-4c28-c2cd-08df5f7692cd
-X-MS-Exchange-AtpMessageProperties: SA
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|22082099003|18002099003|55112099003|10067099003|261021133027099003|261026130827099003|261021121427099003|261026121527099003|261102123227099003|261022105027099003|261028144727099003|261022115727099003|261021135927099003|261021130227099003|261021123027099003|261026140227099003|261026135527099003|261022075727099003|261102130727099003|261022113327099003|261009223027099003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	JHNvnRVHkUdxMSQOv1l8hzmm80NxkpBWICnLeJBrRQc0GoyldDbvhq0OdfOnfrlVHpYWKdC+UzGHV6c1D5VnL2YSqYaRZwfTexVKzqTYzr8v/0jEWOHrwe8CFS3inxxFZdLNDXnfRrSw/jGw9E/oT74F9klc1dWPPkJOmlVxclvpQ/RSVm7x0jfntfv17/NlQQVrrhJ0n1UhMon1vNd8MR7NXXnwMrgxPKlytt9+NT2Di9G48r1EDU3MfcX3dim1lt3hKJVD2kr5SPSyQgZ5q1SkB++N3xiUwJ4EEijxBnN0YwkurbExz6Uz2HVzXMD2OyiDXVD7YAPJQBCFgLuy6ur43DZfhIeVu1ZuKG8rcHQUBj0QZOgvMlOAgVuJab76XpGwufA9iXlHDSyTHP1GOTk5rkKeiHAAFSWCFU/AW7v1LZgyslTh8rYWHwd4GQrhfIndG6PMbO9EpIFUi6Wh6sgN3hM/gCbbQYwafQ7KTJ9G6AR5ZXCQ0J4LW1ZA0tqXu5wN4hKS15FK48miYdfCE8Kqi+hc1Y+9Xhe1h7amzqOB+87x2QnRLFlVtzTS6s1uORppxh6RT+HSuXZFU98YtRK6qqPJhoQi3ASRoMRUpXKIr3JPIeda6/eEeeiLvkVv
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(22082099003)(18002099003)(55112099003)(10067099003)(261021133027099003)(261026130827099003)(261021121427099003)(261026121527099003)(261102123227099003)(261022105027099003)(261028144727099003)(261022115727099003)(261021135927099003)(261021130227099003)(261021123027099003)(261026140227099003)(261026135527099003)(261022075727099003)(261102130727099003)(261022113327099003)(261009223027099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?RFuCXwII1bIbhP3eXFxZQIC+jmD63NABK3nIEqTYKvIHeN7HCRhBOPmNu0Wy?=
- =?us-ascii?Q?uODQQbTfylbcy9HdRW9u7aORAumaAovoVG1sknGkmxmTlmGui4RIJ7xO3ZIO?=
- =?us-ascii?Q?ZxcG/HlEUIp0hIDv02fv0yuRPGK4unmuYIk4rx8qJAd8ZGLQk4fdV53TDUJf?=
- =?us-ascii?Q?QlQCqz9SmVxmuyTpnRMjCn2ki10gEQlNGnLh2Lr8xiUyCxB0mvrW9cFNya6y?=
- =?us-ascii?Q?qUhdl3I2bIxW8SI7NAyu8yF5lBKtaX4T9uQaMoJ4NvNKusNMFBwXtbTHLsk2?=
- =?us-ascii?Q?Iz2egOgdcaK/u+7KBz88r/bku0ZiuBC2AwKI1IrK6mWNY2aG4SCAK+N2OlqP?=
- =?us-ascii?Q?OLZI7EArdHWyjCbWLiK4Rk5O5A98eDZeMEO8v9/TQwdy9h47GnTnA+dCjXw1?=
- =?us-ascii?Q?I/mnCk3m0q3UANFXSKyS7koLJ6s8K8PslOW6T5LOXrjx60lOMhUFQ6wq8g7W?=
- =?us-ascii?Q?WXHqYacSA5jbDXOlF9UE4O3U3bprLyrd4pkYqze71WxZw796uaWp+9Ss/aqG?=
- =?us-ascii?Q?RW5jFERXooWBWYUuuYO28iqyIxeLlR9neY2EaTpeiNx2QxT5oTzh5p4PWLLV?=
- =?us-ascii?Q?zp0VGdig3bS9WaakMnJmv5A901yPM774jchjvq1pVkNFQymlZbcKuJG1LFo6?=
- =?us-ascii?Q?1oXjmbIIh0p/bLunn4WGQh+h6BxnM5MHoy+2O5nSOqWFAc0D1nHsyyEIUdHR?=
- =?us-ascii?Q?gA/5wMV+lwP5ZgQq1NR7gEkYM06puPRWkR7FDznHeKvsBQc68POj7FlQFeJu?=
- =?us-ascii?Q?pl0ubk8Un1ctLt+S8UTLeSWY4jJUHjG6c/T3AJ7tWIuDhi91ZkeJCpe/fdy/?=
- =?us-ascii?Q?BFStSG192j0Vs7sAcNlsknfZ0xwF20V5S6hH5ULep0FdN4ytVzkJ1Y9qd5SV?=
- =?us-ascii?Q?WkJNZ+CxcxPng2zjVPZ382wvrR24xKKBiErojNqCWmjskfSDAIeEmEwCQ5T1?=
- =?us-ascii?Q?33IklJ7sUKhW/3gGITFsPyTcHYUKF7tFCgPcq7AHpghEq14MYVvmJsazSHPy?=
- =?us-ascii?Q?zEQyFKw5XRZp0Qs08So/wHawL4KHz/y4McgqwcGemA5hgvj75BpXioh4XjOu?=
- =?us-ascii?Q?20cPlhIujy/p5MSELTytxUEXvNKTSicnf/tJVB4lJKe29wAA2NL/J7G9CoCv?=
- =?us-ascii?Q?azjqZp3dQqbtjJNtwc8fVNkoZBugpIFjzF1iwBuC96vroTjKg3DiD0Uv62FS?=
- =?us-ascii?Q?WsWgKwsPOA2exLxwL5J6S26cCmWp5AC44967rrT0xm/Rsh2nsBi6w7ovBhjz?=
- =?us-ascii?Q?glClR3YlLha1IFfhiPajGkRGx5RJf1EwevG84v5DcaGLt0YT1UtnLPCSlVKH?=
- =?us-ascii?Q?Jax4MIFdyZXKnMqcAy8Tcn3VqDhhaOZz3gcOOK/1qovo2k/kJsQ12IpLKG9A?=
- =?us-ascii?Q?djdOkvlkAQ26e9PcJ0JzQX3IETKtlil6DueuOb0YSMTwn/vaAWkf62Fpyfg2?=
- =?us-ascii?Q?D00zakM0DJl/AB09GsLgaL9w/kylN7HmyduUiAE29UZsSGY7EU5BThWy1jyv?=
- =?us-ascii?Q?eUCUNIKG+8p/z4urQKxj4zWjzoh8kZOD5RTtr1FgMllYIIXMeXgmgv2ab1sP?=
- =?us-ascii?Q?9uOTWuLGpXIg+oOUfqEcqx3cwr9b2t/waI6kTELEjLTd86av51eUIvy3oDqx?=
- =?us-ascii?Q?oVRy1RknGxmh3TtnK4ajxUV52DMloLcv/YCqwN4zNJUj7LM0jFUIYlIl7FqA?=
- =?us-ascii?Q?LdTWAehkIzsrlwGhNZtd3SDch8VwzhG4rBcCz+D6ax+Dy49rkYHXLjRS8yFU?=
- =?us-ascii?Q?W2YQDzOdGsvlSnPWoTpiAOzNpEUOAAY=3D?=
-X-OriginatorOrg: siemens.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: faebea4f-5371-4c28-c2cd-08df5f7692cd
-X-MS-Exchange-CrossTenant-AuthSource: DB8PR10MB3178.EURPRD10.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 15:24:58.4964
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 38ae3bcd-9579-4fd4-adda-b42e1495d55a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: YKanLgUiCIeX0FgcTvpe8g1SoZUPTz8dobPuU9Pxsqrr85oNqqXPyeDzP2t1Le3rrMcPYPsyd/YlC6LpGMZSOTKMELUBBUkzNUsmjOs5oJM=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR10MB7714
+Content-Type: text/plain
+X-GND-State: clean
+X-GND-Score: -100
+X-GND-Cause: dmFkZTENuMb+ETEOwZce5Z2YdW08USXnAD2ajD6MpS500y2lZGQM9rqAgovDR0AdD1qKJRfmYWPsdrvbCukH9sgRv9+bzAtcWv3I8tKOsZQDszJQmvOY2SoA33HxV8OHrZiiAx/ANaJZ/GBcVZZ5rDTEkAYWR6M1Qjd0VEJtrtX0T0LVpzWmL2qtmsu4NjdVtIhAHjDaK2EsYXK8D6LGkdPDF+tJX1Uo0hYvfOJ8pfp0YzSWcpaFFFfq/70uT3X5JkkwaMVQiSt58F68f28LSgK91wGlNJdoqA1ILADyWxY3wl8pNRnDkSS/lxLCmDWZVX7sLL2O89P6QpoUXZN5MWSuZ6U6Ke9I7TupjGvND7xmOL5lux9YM98I6thrv6q32xl3s2982q5DzJGcGPyeWGfJCJeXlNEUSJE9I+AKGT18HAnokfB89VohUc4A8tO/5+LG/xKa6/wxdeh8oaLsjfe5fHd55tZYsW4Bl6+sSrAqV4KLwT3BlpuMwYkzikvSTREVxlV9x7Lkon9PZJeEbq0fshWrFNi756w/kCCWjxFxp6aPCOuZLaMNg9ufhiRsJS+tiT3ByOp/p8FMdl1whYPgcBwYuCohRNrNMR5VVu+lAkXrsC+ixmcYI0W6YjI9DgUDllcHSIKxYw2wYLmYDf+5l8uQVY/XnYm4oSL6/PM6ccOuwg
 
-Run the QEMU test jobs on the CI runner instead of submitting them to
-a LAVA worker. Boards cannot be run this way as they need hardware.
+Florian Bezdeka <florian.bezdeka@siemens.com> writes:
 
-The script runs the job with lava-run on the machine it is started on,
-without LAVA server and worker. It is limited to QEMU jobs, as the
-lava-ci container only provides the QEMU device types and emulators.
-Jobs for boards, e.g. the Raspberry Pi, would need a local lava-worker
-with the board attached, which this script does not cover.
+> On Mon, 2026-11-09 at 08:12 +0100, Jan Kiszka wrote:
+>> From: Jan Kiszka <jan.kiszka@siemens.com>
+>> 
+>> Unlike the kernel mode entry (__und_svc), the user mode undefined
+>> instruction path does not inform the companion core at all. This is
+>> intended for the undef hooks which must stay oob-capable, like the
+>> lazy VFP state restore in vfp_support_entry(), but leaves the in-band
+>> fallbacks of that path unannotated, so an oob thread may run them
+>> from the oob stage:
+>> 
+>> - do_undefinstr() raising SIGILL when no hook claimed the instruction
+>>   or the instruction could not be read from user memory,
+>> 
+>> - swp_handler() emulating SWP{B}, which accesses user memory (and may
+>>   fault in pages), takes the mmap lock and raises SIGSEGV on errors,
+>> 
+>> - uprobe_trap_handler(), which depends on the in-band return to user
+>>   path for running the probe handlers, a path an oob thread skips.
+>> 
+>> Annotate them. do_undefinstr() uses the conditional form, since the
+>> companion core may want to handle an undefined instruction of an oob
+>> thread entirely from the oob stage, in which case it does not demote
+>> the thread and we must not inject the in-band signal (this is the
+>> behavior arm64 implements in do_el0_undef()). Kernel mode faults are
+>> already covered by the notification issued from __und_svc, don't
+>> notify twice.
+>> 
+>> swp_handler() and uprobe_trap_handler() are restricted to user mode
+>> by their hook descriptors and always need the in-band stage, so they
+>> use the strict form like break_trap() does.
+>> 
+>> Assisted-by: opencode:Fable-5.1
+>> Signed-off-by: Jan Kiszka <jan.kiszka@siemens.com>
+>> ---
+>>  arch/arm/kernel/swp_emulate.c  | 22 ++++++++++++++++++----
+>>  arch/arm/kernel/traps.c        | 12 ++++++++++++
+>>  arch/arm/probes/uprobes/core.c | 10 ++++++++++
+>>  3 files changed, 40 insertions(+), 4 deletions(-)
+>> 
+>> diff --git a/arch/arm/kernel/swp_emulate.c b/arch/arm/kernel/swp_emulate.c
+>> index fdce83c95acb0..39b45c598f7f0 100644
+>> --- a/arch/arm/kernel/swp_emulate.c
+>> +++ b/arch/arm/kernel/swp_emulate.c
+>> @@ -23,6 +23,7 @@
+>>  #include <linux/sched/mm.h>
+>>  #include <linux/syscalls.h>
+>>  #include <linux/perf_event.h>
+>> +#include <linux/dovetail.h>
+>>  
+>>  #include <asm/opcodes.h>
+>>  #include <asm/system_info.h>
+>> @@ -161,6 +162,14 @@ static int swp_handler(struct pt_regs *regs, unsigned int instr)
+>>  {
+>>  	unsigned int address, destreg, data, type;
+>>  	unsigned int res = 0;
+>> +	int ret = 0;
+>> +
+>> +	/*
+>> +	 * Dovetail: emulating the access may fault on user memory,
+>> +	 * and failures are reported by signal. We need to run
+>> +	 * in-band for this, have the companion core demote us.
+>> +	 */
+>> +	mark_trap_entry(ARM_TRAP_UNDEFINSTR, regs);
+>>  
+>>  	perf_sw_event(PERF_COUNT_SW_EMULATION_FAULTS, 1, regs, regs->ARM_pc);
+>>  
+>> @@ -171,12 +180,14 @@ static int swp_handler(struct pt_regs *regs, unsigned int instr)
+>>  	case ARM_OPCODE_CONDTEST_FAIL:
+>>  		/* Condition failed - return to next instruction */
+>>  		regs->ARM_pc += 4;
+>> -		return 0;
+>> +		goto out;
+>>  	case ARM_OPCODE_CONDTEST_UNCOND:
+>>  		/* If unconditional encoding - not a SWP, undef */
+>> -		return -EFAULT;
+>> +		ret = -EFAULT;
+>> +		goto out;
+>>  	default:
+>> -		return -EINVAL;
+>> +		ret = -EINVAL;
+>> +		goto out;
+>>  	}
+>>  
+>>  	if (current->pid != previous_pid) {
+>> @@ -220,7 +231,10 @@ static int swp_handler(struct pt_regs *regs, unsigned int instr)
+>>  		set_segfault(regs, address);
+>>  	}
+>>  
+>> -	return 0;
+>> +out:
+>> +	mark_trap_exit(ARM_TRAP_UNDEFINSTR, regs);
+>> +
+>> +	return ret;
+>>  }
+>>  
+>>  /*
+>> diff --git a/arch/arm/kernel/traps.c b/arch/arm/kernel/traps.c
+>> index 8ca5ba26d2598..059a1dc900431 100644
+>> --- a/arch/arm/kernel/traps.c
+>> +++ b/arch/arm/kernel/traps.c
+>> @@ -483,6 +483,16 @@ asmlinkage void do_undefinstr(struct pt_regs *regs)
+>>  		return;
+>>  
+>>  die_sig:
+>> +	/*
+>> +	 * Dovetail: the companion core may handle an undefined
+>> +	 * instruction raised by an oob thread entirely from the oob
+>> +	 * stage, in which case it does not demote us to in-band and
+>> +	 * we must not apply the in-band fixup. The kernel mode case
+>> +	 * was notified from __und_svc already.
+>> +	 */
+>> +	if (user_mode(regs) &&
+>> +	    !mark_cond_trap_entry(ARM_TRAP_UNDEFINSTR, regs))
+>> +		return;
+>
+> Jan, that is the patch referenced in the other thread. That is most
+> likely where the AI put the mark_cond_trap_entry() pattern from.
+>
+> Question - especially regarding the comment above, which is right -
+> targeting Philippe:
+>
+> Why do we have that split? In supervisor mode (exception over kernel) we
+> notify the co-kernel from assembly already (__und_svc), while we delay
+> the notification to do_undefinstr() over user mode.
+>
 
-Signed-off-by: Quirin Gylstorff <quirin.gylstorff@siemens.com>
----
- scripts/run-qemu-lava-tests.sh | 52 ++++++++++++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100755 scripts/run-qemu-lava-tests.sh
+Off the top of my head: we may do this because a user-space trap is
+deemed fixable, while taking such trap from supervisor can't be right.
+For this reason, do_undefinstr() might skip the notification if
+call_undef_hook() was able to handle the event successfully.
 
-diff --git a/scripts/run-qemu-lava-tests.sh b/scripts/run-qemu-lava-tests.sh
-new file mode 100755
-index 0000000..78386d0
---- /dev/null
-+++ b/scripts/run-qemu-lava-tests.sh
-@@ -0,0 +1,52 @@
-+#!/bin/sh
-+#
-+# Xenomai Real-Time System
-+#
-+# Copyright (c) Siemens AG, 2026
-+#
-+# Authors:
-+#  Quirin Gylstorff <quirin.gylstorff@siemens.com>
-+#
-+# SPDX-License-Identifier: MIT
-+#
-+# Run a LAVA qemu job definition from tests/jobs on this machine with
-+# lava-run (see ci/lava-ci) instead of submitting it to a LAVA server.
-+#
-+set -e
-+TARGET=$1
-+if [ -z "${TARGET}" ]; then
-+    echo "no target was given"
-+    exit 1
-+fi
-+
-+test_definition="tests/jobs/xenomai-${TARGET}.yml"
-+if [ ! -f "${test_definition}" ]; then
-+    echo "no test definition '${test_definition}' for target '${TARGET}'"
-+    exit 1
-+fi
-+
-+# S3 artifacts, same location as used by run-lava-tests.sh
-+artifact_url="${LAVA_ARTIFACTS_URL:-https://d1a54g2tyy2hl.cloudfront.net/artifacts}"
-+: "${CI_PIPELINE_ID:?CI_PIPELINE_ID is required}"
-+: "${BUILD_IDENTIFIER:?BUILD_IDENTIFIER is required}"
-+DEPLOY_URL="${artifact_url}/${CI_PIPELINE_ID}/${BUILD_IDENTIFIER}"
-+export DEPLOY_URL
-+
-+: "${TEST_RUNTIME_SECONDS:?TEST_RUNTIME_SECONDS is required}"
-+: "${ADDITIONAL_TEST_TIMEOUT_MINUTES:?ADDITIONAL_TEST_TIMEOUT_MINUTES is required}"
-+TEST_TIMEOUT_MINUTES=$((TEST_RUNTIME_SECONDS / 60 + ADDITIONAL_TEST_TIMEOUT_MINUTES))
-+export TEST_TIMEOUT_MINUTES
-+export ISAR_IMAGE ISAR_DISTRIBUTION TARGET TEST_COMMAND
-+
-+echo "Deploy artifacts from '${DEPLOY_URL}'"
-+
-+tmp_dir=$(mktemp -d)
-+trap 'rm -rf "${tmp_dir}"' EXIT
-+job="${tmp_dir}/job_${TARGET}.yml"
-+# only substitute the variables of the template, the job contains shell code
-+envsubst '${DEPLOY_URL} ${TEST_TIMEOUT_MINUTES} ${ISAR_IMAGE} ${ISAR_DISTRIBUTION} ${TARGET} ${TEST_COMMAND}' \
-+    < "${test_definition}" > "${job}"
-+
-+out_dir="${CI_PROJECT_DIR:-$PWD}"
-+LAVA_OUT="${out_dir}/lava-out" JUNIT_REPORT="${out_dir}/report.xml" \
-+    lava-qemu-ci-run "${job}"
 -- 
-2.56.1
-
+Philippe.
