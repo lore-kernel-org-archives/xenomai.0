@@ -1,95 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797638299;
-	b=fIPv93UvSJKxUrEPxbOfZO9BO+jKZEAckctvgyPRxk27JenIbv1KhNaRGAY1+S5DiI+C
-	 cSIaOym0CnfGSErTVnf20vmB2AizYpccn/Wy8lV8AZKA+bbv10UsNqqlBSz3ZU4IgBTZa
-	 gfIOeeaPt4LkkedhxP9Qxvh8jcxuJY5LPiWZjXI5xPQn1LnUYmRhdi5uy3EFWEHeI+rUD
-	 HMIlZ6QoLgo68Lkkkij6Y3WIbJwoS5ICYry6KX51ySUofDuaK9fGAdw8Vck274C4mplDA
-	 j+m8rW2JDaAVw1gWCqNnbfYV/udYxg8QmHauqqQrN8cIIIXL/U5FWd2mP2uiuhT5wgg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797638299;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Fbupk+LmZ5D7eI2lMEDIa+RYUeKGAC25l04LAI9BEno=;
-	b=esrMHNXkGt5imOU7n648+Ih/seOGtzUtjp+P/E6Bak3UEpZXtPKKFVLGML8LQvkecTRh
-	 l7idGPVT26JPCjdCtLQq64p/8BC4qcgpvRIC7R2jNbwBwvo/cSajDLmJsXbK0i90O4sH+
-	 7EgBkEv8xDec5NJyEO0w2fkeNRILXtmOfy0EWx5FaKt2XK/k5PPWf/OXPbnj3aw8+x9hF
-	 ymC68VuT+nVwChYqOqWP850xUPJ/Fj0WUzIssFoVmiIP/At0qnYiBU+ZYp6JH8OPOasqW
-	 S5pqR8IxQ+L6YlJ22/fPpjQ5CkPNqnei/b0PDUCpw+mlU6EoxUBlut9bkCk7O7Wxw6w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=googlemail.com;
-	spf=pass smtp.mailfrom=googlemail.com;
-	dkim=pass header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=p0QPbAH4;
-	arc=none smtp.remote-ip=209.85.208.43
-Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.23
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797866701;
+	b=g10ub4eeNj7DIE4rk1H1xhEx1+ryDesU/FMXsIOjqaSVbnnIycipErVPyZaDgj2wMZjT
+	 Ve44y6F2xcqiFghOhrWdyLd8Fsn5Q00i6poWXutL3Vp4SXYO14lFaTNzYuleVb2dvHvih
+	 egkVV70PMnADgk9YJbHl3NitA2IzUCcWQYuuQfA0faTljkx/+8tSKplpuFZgNVbASzMAc
+	 EMNQ0qbCVX3YAGGR2Nd+qZnH9uGQRSiGAlirruAqyZH+P9aJNrXEGPhUyYcnKNYNJCW8U
+	 /7rLzMPKY0qDs6Nav1rbZ8OFZ+KpYldMsGknHcd+Wu/+myKxtz/4SAKlyX5Ob94XV6A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797866701;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=OK+IRSjYNX3xoq3agsFiVIfqSvSQkB0aTzavl8jup5o=;
+	b=I1qlyXuNZLaqaiR1S3KS+K0HAcvGX6Y0F4m96u9omZcMpswaof5O/irHZXe6qGlydMOs
+	 J2apR8kuriKVLeutJDXRcjWOd5R1oBCzWiREBIYRK3HkZFmXcW3yiCP8FWHTL/0CTyR+l
+	 LxuTr+lxBqPezIaJQ/2yVFcQ8SL15sW9GKDu9nsBRCTJhHnuVCFm1ZfTlDONzxp8EhxwQ
+	 +1zf+6O8QdapkPm85Nhicnv71KoEopdOKpVG1yTJlDTXMkRuZ53qmZGWVi8z3D3IwIL3u
+	 cup/R3dfI4HlctHwjQomFTCTq3Tupb6NuQRyXZheO0YhEIhZFoVlTKZBjm5Vc0NxTng==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=siemens.com;
+	spf=pass smtp.mailfrom=siemens.com;
+	dkim=pass header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=llzS2pEZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.23
+Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013023.outbound.protection.outlook.com [52.101.72.23])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F4A9606A32D
-	for <xenomai@lists.linux.dev>; Fri, 18 Dec 2026 23:58:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F4A9606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=googlemail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=googlemail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2ACA606A31A
+	for <xenomai@lists.linux.dev>; Mon, 21 Dec 2026 15:25:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2ACA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=siemens.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=siemens.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=p0QPbAH4
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6c94d1ef71fso2475148a12.2
-        for <xenomai@lists.linux.dev>; Fri, 18 Dec 2026 15:58:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=googlemail.com; s=20260707; t=1797638298; x=1798243098; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Fbupk+LmZ5D7eI2lMEDIa+RYUeKGAC25l04LAI9BEno=;
-        b=p0QPbAH4fWb1000/QlnN7TLYK15ZFV1tZLN8CjFTGXo2Ov8RquRclfduWoMpBKsgad
-         xylZjqNghR2k7PeuzX6pYaTQyxi3BpzsAbv94rYhe0BC1BwZ9VTdt7ziKElzjTIULghh
-         VdPJTfeVofLYf5C91+Q6WPKmp15fJVrsVBESqlYAyGh8nZYN/henSHVCJTtoIpkzymm8
-         h/GXo0sjCbx3R8wcOvHaUb7j3bpwoDSFB+/ZomePj9uTKx/8HYcyxIImi2yTfGqt6z8x
-         NVkReq+sBivslcXEDVp0ayLJJ96vIcBu/FG7aKbOkLUK3aZDdJ9Y3m6hZ3iMQMWm/dug
-         8dCg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797638298; x=1798243098;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Fbupk+LmZ5D7eI2lMEDIa+RYUeKGAC25l04LAI9BEno=;
-        b=1qGupshyMuMHsCWIUerA8Qi6Qg/GfljZgoaw2OyYO9ZChPkfAcjQYu69y4ev0+UtMe
-         vFJujoPfllmay0b8QGQ69FL6cu/flsv34GE3LbUxq0c+wKBbiKlj2kwoMj71xOT7BA1Y
-         ObnfoCWwhZ0rFENfJgx72HnxZF0TBYVdziulw214btYdHXglibULAXfGlgGZYvKwOFqu
-         G9e0ndtYetyQjK7J3Xdnm+BHAIco/koMSLXIkyPs/UiOUtlUV2NgvmAXRMG5yxqOY9wJ
-         1rEY+B5deNTfFF45YCZcdsXecbCJGbm1zcasyWCuhS6pCSXHFb4Fr3wROQnjADR/7IBR
-         qGUA==
-X-Forwarded-Encrypted: i=1; AL+hErG1fApujhWcacrG+9NCyHdB3WcL1IglmU2/FfQt5U7/yQiye0uvEvF/aPFYey+bOiIaGFgZaTEU@lists.linux.dev
-X-Gm-Message-State: AB4q+uHG4gBxNlAQ8ozZnM5CKIpx+T/PddlRqrJfTN2JjQBNo4VxhTzc
-	MDYYLA7HIkinCr5osqXZH6wSNdy1Xx7WhYn73VPyuHRu4Ir+jHh7S7ai
-X-Gm-Gg: AZFdTZf3x3/eXyVwcGvRWaJZdVI4cF0AU6mycU590FoxgJjBKaYBNtR7Wsdd590BTR+
-	lIVebke4hpruCtRXkeAGFLCrrM1QQePNMXbSZiKpN1t7YI/011kfVQCujrddeWcSCrOgIrlrjsl
-	SkpYty4e9P1sqh12WHV0vaBaIkThGZxnvXbLUxm8Asyf7LBl2hwuHTREhzs2wL7qhJFuAqxD6vQ
-	msD0yJKUoDaGatZnVHKn95OhE07N7wob+36GI+JO8Qqt0/jB6Oiijx0e2Hf42ZXC9vW/6dR5Nvw
-	lwjrGQ8lbODtkztSIezEpPumIQnpNzpt2j4ra/t6iek6oM/pwSBXn87UZkp7YnO3XR/hsU4bxUr
-	I18gtPTyn/flksm4byrBnPCrwcdq7F2cb1CeA0GagKbVRQgVcxCS9HsE/GSvFi+BCRfcwRmycze
-	JutNZZlOo1HfAyamiDl8E712rXZBssempETLVtVEfqTK8R08p8dcZgZRiHt5fjFrIfbPp8oWtlk
-	WKHDg6aKtFg/45mkJ7wTptfw0LMXfKxY/ve+jECJIt5drSlzZf5/uIgTmmAT+Q8vvglDoQG7FwY
-	oQKvFFXGAMt18iQCmPjJnGy5l1wEjNytu3Ot/q3vCKq8exO4TXkaAzSdmgnOkW43TVsJ8RNZeKP
-	XURK568NgU4pnuAbFZQouUHMjhBOVfaQWK00aKQmFPrg0GT2ejxY=
-X-Received: by 2002:a05:6402:1e91:b0:6c1:e2ba:70e0 with SMTP id 4fb4d7f45d1cf-6cb3576d43cmr4505595a12.32.1797638297618;
-        Fri, 18 Dec 2026 15:58:17 -0800 (PST)
-Received: from development2.visionsystems.local (mail.visionsystems.de. [213.209.99.202])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ce43f60b14sm22775a12.10.2026.12.18.15.58.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 15:58:17 -0800 (PST)
-From: Yegor Yefremov <yegorslists@googlemail.com>
-To: Jan Kiszka <jan.kiszka@siemens.com>
-Cc: Yegor Yefremov <yegorslists@googlemail.com>,
-	xenomai@lists.linux.dev,
-	Florian Bezdeka <florian.bezdeka@siemens.com>
-Subject: Re: [PATCH v3 0/5] Cobalt build and time64 fixes for uClibc-ng
-Date: Sat, 19 Dec 2026 00:58:16 +0100
-Message-Id: <20261218235816.2290071-1-yegorslists@googlemail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <f0ff8b21-e6a4-47ee-a46c-c83407f28c71@siemens.com>
-References: <20261130094412.1802041-1-yegorslists@googlemail.com> <f0ff8b21-e6a4-47ee-a46c-c83407f28c71@siemens.com>
+	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=@siemens.com header.a=rsa-sha256 header.s=selector2 header.b=llzS2pEZ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=kR6kef8AAt/7/+1YtRZvkERIb7d6DiVFFxC3J3ZumpAZSFmHPFG8DvwCCLJkzlm4KlJ8R0VWWcZs60QjuoCIxOSjYRPLVL4/brBZ5WfZyTG1v7LXfcI19bdKxUlsz7PXV30dmc6ONgB9M8KKbdDQsDzdrrPvKcfbQh/+xLtbCcPQNWP4HQDn/0QRh5y57rts8hFjBb+XQbl7/KnLkq8CYuVt6/KAaYqnB9TCtBpxM+1nEkWkzgKuN15E5Ef/xKfI/KbBwmqBmt0JMCBMTq3vxpoPkc8oyN/mgtVPy0cBjTPO1Mbb23zb1YwcOz2b1O7MIUJ8X//GwoQCBB5tKOpPqA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=OK+IRSjYNX3xoq3agsFiVIfqSvSQkB0aTzavl8jup5o=;
+ b=t0SV6p+mKrZGT0S/3ZDHLE+nIV0aVfw5qyaYIVAk0zSR4uOhWRaahtpXy8rewlYES+y+2gyZRgKOXDuxJ7YYpgpcZmPZC1Yc5r21oLW4103nfETXaW9qTchV4wbRZGCExBw+5y5HzFwYFlkahn3z67Zc+3h+9HP90fzZNPII5fh1g+yLgrDWD09prLCpdkgd1htHKtBdLdQZP2+axD5AChQZH14euk8Yi1YVFtEhgzM/wnjRFcvYQxKFmeWOwi2i0sgeTB+rI/+5WiHEfW3ekqgG5W0sfiGRxhPjIlnp9LkQ0Kbgw/Sogq5JISAj7bnvCOIKIjAvagn6VaKSQYniAw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=siemens.com; dmarc=pass action=none header.from=siemens.com;
+ dkim=pass header.d=siemens.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=siemens.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=OK+IRSjYNX3xoq3agsFiVIfqSvSQkB0aTzavl8jup5o=;
+ b=llzS2pEZkyPu5i3yPkZ5tUJbe7dSpaN+ix1/JfBqbYZYr9cKfTDMqrkb1dQACQbm6sJRDzOR6QJI26MSZPO4XO4ScGVwKam4DSl40AC6FCbzkP5hsqbVLEASasvlVpld1V5Ja6ya1ahT1krHGs8BP3yCd4+IQIBSPKGiCG+LpF8xfEAt0wb6OMtA69t/56dNHQ57UT3zSbZnb7MxCXd4cIu5HpvGh/8ugh9XJszQ8uC76voXWUbE9pNkrY1EY13b60z+b0pXzOLz7eVBj1+n3UY9tUrwg5kJRM6RZia8/ReemS9BcWhCaecO1AVeyFD5egvIip5JHNlk4WzMDBkhrw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=siemens.com;
+Received: from DB8PR10MB3178.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:10:113::12)
+ by GV1PR10MB6442.EURPRD10.PROD.OUTLOOK.COM with HTTP via P2P; Mon, 21 Dec
+ 2026 15:24:57 +0000
+Received: from DB8PR10MB3178.EURPRD10.PROD.OUTLOOK.COM
+ ([fe80::ae26:d131:7cff:4001]) by DB8PR10MB3178.EURPRD10.PROD.OUTLOOK.COM
+ ([fe80::ae26:d131:7cff:4001%2]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
+ 15:24:57 +0000
+From: Quirin Gylstorff <quirin.gylstorff@siemens.com>
+To: xenomai@lists.linux.dev
+Cc: jan.kiszka@siemens.com
+Subject: [PATCH v4 0/4] Run QEMU tests with LAVA on the GitLab runner
+Date: Mon, 21 Dec 2026 16:24:47 +0100
+Message-ID: <20261221152451.899315-1-quirin.gylstorff@siemens.com>
+X-Mailer: git-send-email 2.56.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: FR4P281CA0085.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:cd::10) To DB8PR10MB3178.EURPRD10.PROD.OUTLOOK.COM
+ (2603:10a6:10:113::12)
 X-Mailing-List: xenomai@lists.linux.dev
 List-Id: <xenomai.lists.linux.dev>
 List-Post: <mailto:xenomai@lists.linux.dev>
@@ -99,27 +92,123 @@ List-Unsubscribe: <mailto:xenomai+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:xenomai+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: DB8PR10MB3178:EE_|GV1PR10MB6442:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 88bce1a8-dc67-41c7-8640-42f6be48a22e
+request-id: 4e659103-1993-4b1e-aaa5-08df5f76922b
+X-MS-Office365-Filtering-Correlation-Id: 4e659103-1993-4b1e-aaa5-08df5f76922b
+X-MS-Exchange-AtpMessageProperties: SA
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|18002099003|55112099003|10067099003|260925022911599003|260925021311599003|261022105027099003|261022113327099003|261022115727099003|260925021911599003|261028144727099003|261021123027099003|261022075727099003|261026140227099003|261026135527099003|261026130827099003|261021121427099003|261021133027099003|261021130227099003|261026121527099003|261102123227099003|261021135927099003|261009223027099003|56012099006|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	tfq8YUrkeWLq2wCVPtikLppN+4MAKFOEJkbMVzrreHYLiZ0ByKpEfgqCOjfVHvzo8p9LyTmiNwZHNNYj8X/Cl+dsUHmQQyjLgWkPmjoaVhRDIaeLY53RdWSOo1g8uHDdCmITavqAdzG4KIkJTkKhbXxUiCaYhs0fKQpaPRbGTXaSfog3+CmHXy2CHZr3wyoBNv7jcm+WMzIWd9+g18A/7onqDRpkGVVC9ANBGJRsNNKubSedn2o83Omcry2rRNxD3UsEhsezQcNtm6x99qVAShIVrLH4BSc9oLPSq4jSn6eL/IcxViiNcSE7PmrwNNRH0TJHFY8y1fQdKa7BaGP5HwFuEeJ2kFWmhGRoehjuXAdvc01rGOA3wHDUnoKAGcLfnqHN8wLHdqUccSA2tWl5TYNVo35v1jL/wGdn09bRD2t4lJl5GjePu/Sm3xac1pB/6llVHUArJlJRsc5Cs5x57iRNlNje9duYx93bKS0iIHWdeyYUjDXjq7wW9gEQmfKysY2Zqw3GikUtmA71rA6TEqIEiMgHmHvMdghR0DJoJFUJpeWFfO6/crAqEyGcYYMNrPeWv5GHO2P6HBZjdT+c0VK2Myx0gzdO8IC1U64DVPy0c5b8FzkWgywVO9gUMa5U7FCMdAYP/PtklVJO0B90AWoQKfFUbn+XvrskPUmPfoQ=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(18002099003)(55112099003)(10067099003)(260925022911599003)(260925021311599003)(261022105027099003)(261022113327099003)(261022115727099003)(260925021911599003)(261028144727099003)(261021123027099003)(261022075727099003)(261026140227099003)(261026135527099003)(261026130827099003)(261021121427099003)(261021133027099003)(261021130227099003)(261026121527099003)(261102123227099003)(261021135927099003)(261009223027099003)(56012099006)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?gqVTLfBYE2bKPKxOlkUDA7rz5GjafZeii7WtXUAaEScajbiV58XVNjnRiJy1?=
+ =?us-ascii?Q?XueKIRrMmdFewmRlDcOFJ0/wgl9un/ldMaB7/oOmjrgCa/fTEgXew1v8Hync?=
+ =?us-ascii?Q?/5HZH8O49DnlcGs4GoEM8Q7jney8jJrskI8s0n+UmdZDN1Wy/ECcImEpTZr+?=
+ =?us-ascii?Q?Ty8BxcoHgCKcIc8BHfhmv0VJvRBvECvLzBukXIxghSzg5H9AskMLqPika8SC?=
+ =?us-ascii?Q?5FB7erUzPKGh6JeZscftoyfx1AwYbvriuEmkmNAkodgYlZigQVcTCqyuisiT?=
+ =?us-ascii?Q?8644IRJaCMlrKR3ytsAImMOmjqYqjyoaomhsiMjh8Tw5qiLSPuaxEbUtFjTx?=
+ =?us-ascii?Q?exv19UOcXNfZOA1iq7guUTh9FnbyejrU8Qt3DqTEKgI6bZrsotU5uOn0kg0h?=
+ =?us-ascii?Q?j9o58CX8fm2ZYrqdNfeJx9ArNqCyFH92j6g4tfRoYsW5e5GiawKalCMATD7M?=
+ =?us-ascii?Q?l1pKA6JKUlk0AqdqwxwC6GQrZR+Uu2ReK1aL7sUoMktEeKWNqUVUZx+NpER+?=
+ =?us-ascii?Q?6dK4Gl9HrRBw+bXg/lxlBrIBzUVqDc1Dru8DAg0o1veZYRjSVeIlZrrwiV6M?=
+ =?us-ascii?Q?lTiSzxqN8LeK2SwGDochmgWTHJaJL+1kSNdN2XGN4uu9CEpgCO/qSN/Lageq?=
+ =?us-ascii?Q?uMgGcXpZOq4QD9xcZNC00dMDG0o4I/awuE4CagUMuTO70Gl6BqrpxdOXs4Xi?=
+ =?us-ascii?Q?x04VF6g4L3I73rrzNMQBq5jbkXaXe4ZzJNmm0qBNZh0WqKv2hwKsH1IvKOuh?=
+ =?us-ascii?Q?+em5JRLNI0xmWn/0bYf8diz3P488YiO4p30G01pqq2+q4rZFv+DEmMtkz/zX?=
+ =?us-ascii?Q?dDdLDSdUXTbKxtuAjIVL9GlQw0pq//hFjLeSCNa3Gc+TOxLu+GgeqDJCvd26?=
+ =?us-ascii?Q?wd+Gs/wH2PwLosR/hTvheigsLUOUdRCdal1cgnKUihv6XyBWK3V/PO7zYZl9?=
+ =?us-ascii?Q?qb6huii8OrkT2AHa7EPIgbixouzfBa40MtYQw/P5TRHuRS9541AAm4HE35OF?=
+ =?us-ascii?Q?U1/xjRSVG4qcJawN8eQ8QFUXGWOYLZ0fq8uCv993+HK1AjIQWa1ygTz9Udmw?=
+ =?us-ascii?Q?JPiLwgKmoUdDpnMlCDU7tIxVOLDOSmZnpWcswMopK1b5BdFiHdAK4b7AiUYv?=
+ =?us-ascii?Q?CHQwfvT0W5JhcAFkjEYwSfpquPiis1U4u1eHTTaFrahCHD0iNnvpO0l6g8KL?=
+ =?us-ascii?Q?Wr3MQYVq0kEAf+CB/iwr9oY71ofAmAN2l+WTvKl6L9no/J3ZjO00NmAp8747?=
+ =?us-ascii?Q?4sDVr04smQ2xPzfVQCj8xxOKmNEwq6PSS78yHE6uXkuJL3aLliaR819qWZCX?=
+ =?us-ascii?Q?oovDJR8yCT50im8E6imyNjgIpfbfNnctnkEnOCPYnOhfyfqDnXS6l17FLLOB?=
+ =?us-ascii?Q?/uJwUOdD3M87StOOyWwpUOqKHF/RTOdm1yw8EtoNY/0H03D3B3fbj/STM7En?=
+ =?us-ascii?Q?1wKoTyGfvmLy8Yc8AhyuJeQVX1z5K+XpwOJLzMFhaiRZ6DXgiP47aywjkxUm?=
+ =?us-ascii?Q?Eu2bqNw6kGb/Mhn6QmfLVIzdmGty4yIiyQRnFQdrLD+R3homWxluRriM//5e?=
+ =?us-ascii?Q?p5CQ/XWj+GPfdJmxB+uLYuQeN2nE57Kl6up8n5hKqOvwb6m77q+cwCPuwQiH?=
+ =?us-ascii?Q?+GyymQWYrHjl8YIh+X7nCfbeAUMDsonsngj93wKcefaN08PY09UGezo6CaXQ?=
+ =?us-ascii?Q?zlyGuVZPbUmTqVsvu9Y1MfAILfNTyY9woRaA0mcOZdw1cYnB/djm3GFccquo?=
+ =?us-ascii?Q?UdB305MWDELao3gz+37f+/wXqw0Y8GY=3D?=
+X-OriginatorOrg: siemens.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4e659103-1993-4b1e-aaa5-08df5f76922b
+X-MS-Exchange-CrossTenant-AuthSource: DB8PR10MB3178.EURPRD10.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 15:24:57.4347
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 38ae3bcd-9579-4fd4-adda-b42e1495d55a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: p0j/pVMMsTWPh/7k3lf1DTRXXd+A9jZDCUr31GUmgOoSrDkj/aq4Hg9GzWPjDAYuctvY40qJG9CbR+XAu/gT39wvEIglgV7A4axC/8W/0GY=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR10MB6442
 
-Hi Jan,
+The main reason for running the QEMU tests on the CI runner is the
+instability of the QEMU jobs on the shared LAVA workers. It also reduces
+the time waiting for the workers, as currently only two QEMU instances
+are available and the workers have limited hardware resources and are
+often busy with other jobs.
 
-On 18.12.26 14:47, Jan Kiszka wrote:
-> Thanks again for this. Lost track: Where are we standing?
+The QEMU tests are run with lava-run in the lavacli container on the
+CI runner, without LAVA server and worker. The boards still use the
+remote LAVA server.
 
-Florian reviewed v3 on Dec 3. He wants a single define, XN_USE_TIME64,
-that replaces all __USE_TIME_BITS64 users at once, with 3/5 and 4/5
-folded into 2/5, and he questioned the select() fallback. The same day
-I asked him which meaning XN_USE_TIME64 should have [1]: "time_t is
-64-bit" (__USE_TIME_BITS64, which is also set on 64-bit glibc) or
-"time64 on a 32-bit target" (what the __TIMESIZE == 32 checks are
-for). I haven't heard back yet. Once that's settled I'll send v4.
+Changes in v4:
+    - Rebase to origin/next
+    - rename lavacli to lava-ci
+    - rename lava-ci-run to lava-qemu-ci-run
+    - rename run-local-lava-tests.sh to run-qemu-lava-tests.sh
+    - keep .lava-test:* instead of lava-local-test:*
 
-1/5 (__OPEN_NEEDS_MODE) and 5/5 (ADJ_SETOFFSET) don't depend on that
-question and still apply to next, so they could go in now if you like.
+Changes in v3:
+    - Rebase to origin/next
+    - switch to plain debian and install lava-dispatcher from bpo
 
-[1] https://lore.kernel.org/xenomai/20261203154733.2377095-1-yegorslists@googlemail.com/
+Changes in v2:
+ - Extend the existing lavacli container instead of adding a second
+   lava-ci container, so only one container needs to be maintained and
+   built. ci/Dockerfile.lavacli is removed.
+ - Drop DEPLOY_URL_OVERRIDE, as suggested by Jan. The optional needs
+   of the test jobs, which only existed for it, are dropped as well.
+ - Fix typos in the commit messages.
 
-Regards,
-Yegor
+For preliminary results of the patchset see [1].
 
-(Status summary drafted with help from Claude.)
+[1]: https://gitlab.com/Xenomai/xenomai-images/-/pipelines/3153294423/
+
+
+Quirin Gylstorff (4):
+  ci: extend container to run LAVA QEMU jobs on the runner
+  scripts: add run-qemu-lava-tests.sh
+  ci: run QEMU tests with lava-run on the runner
+  ci: use correct sstate location
+
+ .gitlab-ci.yml                      |  6 +--
+ ci/Dockerfile.lavacli               | 17 ------
+ ci/lava-ci/Dockerfile               | 44 +++++++++++++++
+ ci/lava-ci/junit.py                 | 75 ++++++++++++++++++++++++++
+ ci/lava-ci/lava-qemu-ci-run         | 83 +++++++++++++++++++++++++++++
+ ci/lava-ci/render-device.py         | 45 ++++++++++++++++
+ ci/lava-ci/trixie-backports.sources |  5 ++
+ ci/lib/gitlab-ci-base.yml           | 26 +++++++--
+ scripts/run-qemu-lava-tests.sh      | 52 ++++++++++++++++++
+ tests/README.md                     | 42 +++++++++++++--
+ 10 files changed, 367 insertions(+), 28 deletions(-)
+ delete mode 100644 ci/Dockerfile.lavacli
+ create mode 100644 ci/lava-ci/Dockerfile
+ create mode 100755 ci/lava-ci/junit.py
+ create mode 100755 ci/lava-ci/lava-qemu-ci-run
+ create mode 100755 ci/lava-ci/render-device.py
+ create mode 100644 ci/lava-ci/trixie-backports.sources
+ create mode 100755 scripts/run-qemu-lava-tests.sh
+
+-- 
+2.56.1
+
